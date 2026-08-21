@@ -1,0 +1,2 @@
+// Hazards feature placeholder
+export {};

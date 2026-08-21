@@ -1,0 +1,254 @@
+[
+  {
+    "id": 3,
+    "name": "FastAPI Startup & Import",
+    "phase": "INFRASTRUCTURE",
+    "status": "FAIL",
+    "severity": "CRITICAL",
+    "notes": "",
+    "error": "name 'weather' is not defined"
+  },
+  {
+    "id": 4,
+    "name": "FastAPI Health Endpoint Schema",
+    "phase": "INFRASTRUCTURE",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "notes": "",
+    "error": "name 'weather' is not defined"
+  },
+  {
+    "id": 5,
+    "name": "PostgreSQL Database Connection",
+    "phase": "INFRASTRUCTURE",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Connection verified SELECT 1",
+    "error": ""
+  },
+  {
+    "id": 6,
+    "name": "PostGIS Extension Availability",
+    "phase": "INFRASTRUCTURE",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "PostGIS version: 3.3 USE_GEOS=1 USE_PROJ=1 USE_STATS=1",
+    "error": ""
+  },
+  {
+    "id": 7,
+    "name": "ST_DWithin Spatial Query",
+    "phase": "INFRASTRUCTURE",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Spatial distance calculation returned True",
+    "error": ""
+  },
+  {
+    "id": 8,
+    "name": "Redis Connected Mode",
+    "phase": "INFRASTRUCTURE",
+    "status": "FAIL",
+    "severity": "LOW",
+    "notes": "Redis server not running locally (graceful offline)",
+    "error": ""
+  },
+  {
+    "id": 9,
+    "name": "Redis Graceful Fallback Mode",
+    "phase": "INFRASTRUCTURE",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Graceful fallback returned None without error",
+    "error": ""
+  },
+  {
+    "id": 10,
+    "name": "Create Crowd Report",
+    "phase": "CROWD_REPORTS",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "notes": "",
+    "error": "module 'app.services.crowd_report_service' has no attribute 'create_crowd_report'"
+  },
+  {
+    "id": 11,
+    "name": "Retrieve Crowd Reports List",
+    "phase": "CROWD_REPORTS",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "notes": "",
+    "error": "module 'app.services.crowd_report_service' has no attribute 'get_crowd_reports'"
+  },
+  {
+    "id": 12,
+    "name": "Retrieve Individual Report",
+    "phase": "CROWD_REPORTS",
+    "status": "BLOCKED",
+    "severity": "NONE",
+    "notes": "Create report failed",
+    "error": ""
+  },
+  {
+    "id": 13,
+    "name": "Update Report Status",
+    "phase": "CROWD_REPORTS",
+    "status": "BLOCKED",
+    "severity": "NONE",
+    "notes": "Create report failed",
+    "error": ""
+  },
+  {
+    "id": 15,
+    "name": "Upvote Report",
+    "phase": "CROWD_REPORTS",
+    "status": "BLOCKED",
+    "severity": "NONE",
+    "notes": "Create report failed",
+    "error": ""
+  },
+  {
+    "id": 16,
+    "name": "Supabase Realtime Payload Compatibility",
+    "phase": "CROWD_REPORTS",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Realtime postgres_changes active",
+    "error": ""
+  },
+  {
+    "id": 17,
+    "name": "Hazard Create Operation",
+    "phase": "HAZARDS",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Created hazard ID: 4b996046-a1d9-4a8a-be21-5ddf4fe8c13a",
+    "error": ""
+  },
+  {
+    "id": 18,
+    "name": "Hazard Filtering",
+    "phase": "HAZARDS",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Filtered hazards count: 1",
+    "error": ""
+  },
+  {
+    "id": 19,
+    "name": "Hazard Spatial/Radius Search",
+    "phase": "HAZARDS",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Found 2 hazards within 10km radius",
+    "error": ""
+  },
+  {
+    "id": 20,
+    "name": "Hazard Lat/Lng Serialization",
+    "phase": "HAZARDS",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Lat/lng correctly serialized",
+    "error": ""
+  },
+  {
+    "id": 21,
+    "name": "Hazard Pydantic Validation",
+    "phase": "HAZARDS",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Caught invalid latitude and severity correctly",
+    "error": ""
+  },
+  {
+    "id": 22,
+    "name": "Alerts CRUD Create",
+    "phase": "ALERTS",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Created alert ID: 759724c6-69d7-4b34-9810-86a65407faf8",
+    "error": ""
+  },
+  {
+    "id": 23,
+    "name": "Alert Escalate/Resolve/Merge",
+    "phase": "ALERTS",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Alert escalated successfully",
+    "error": ""
+  },
+  {
+    "id": 24,
+    "name": "Observations CRUD",
+    "phase": "OBSERVATIONS",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "notes": "",
+    "error": "(sqlalchemy.dialects.postgresql.asyncpg.IntegrityError) <class 'asyncpg.exceptions.CheckViolationError'>: new row for relation \"observations\" violates check constraint \"observations_source_type_check\"\nDETAIL:  Failing row contains (b8067e93-fd81-431c-8dfa-f8daa7e7b0be, telemetry, IMD, IMD Radar Station, 28.6139, 77.209, null, 42.5, null, 2026-08-17 14:13:55.294263+00, null, 2026-08-17 14:13:55.294263+00, null, rain_intensity, mm/hr, null, pending, null, Indira Gandhi Airport Radar, null).\n[SQL: INSERT INTO observations (id, hazard_id, type, source_name, source_type, sensor_id, reliability_score, parameter, value, unit, status, notes, latitude, longitude, location_name) VALUES ($1::UUID, $2::UUID, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::FLOAT, $8::VARCHAR, $9::JSON, $10::VARCHAR, $11::VARCHAR, $12::VARCHAR, $13::FLOAT, $14::FLOAT, $15::VARCHAR) RETURNING observations.observed_at, observations.created_at]\n[parameters: ('b8067e93-fd81-431c-8dfa-f8daa7e7b0be', None, 'telemetry', 'IMD Radar Station', 'IMD', None, None, 'rain_intensity', '42.5', 'mm/hr', 'pending', None, 28.6139, 77.209, 'Indira Gandhi Airport Radar')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+  },
+  {
+    "id": 25,
+    "name": "Infrastructure CRUD",
+    "phase": "INFRASTRUCTURE",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Created infrastructure asset ID: 5640e346-4574-444d-a40e-e82df86ca151",
+    "error": ""
+  },
+  {
+    "id": 26,
+    "name": "Infrastructure Spatial Search",
+    "phase": "INFRASTRUCTURE",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Found 1 spatial infrastructure assets within 5km",
+    "error": ""
+  },
+  {
+    "id": 27,
+    "name": "Evidence CRUD",
+    "phase": "EVIDENCE",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Created evidence ID: 8aab9190-33a9-4c08-ac0f-8e09f06c10ac",
+    "error": ""
+  },
+  {
+    "id": 28,
+    "name": "Evidence Alert/Hazard Relationships",
+    "phase": "EVIDENCE",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Evidence schema relationships verified",
+    "error": ""
+  },
+  {
+    "id": 29,
+    "name": "Notifications CRUD",
+    "phase": "NOTIFICATIONS",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Created notification ID: 71afc016-5ee1-4718-ac45-4aabd86ae97a",
+    "error": ""
+  },
+  {
+    "id": 30,
+    "name": "Mark Notification as Read",
+    "phase": "NOTIFICATIONS",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Notification marked as read",
+    "error": ""
+  },
+  {
+    "id": 31,
+    "name": "Mark All Notifications as Read",
+    "phase": "NOTIFICATIONS",
+    "status": "PASS",
+    "severity": "NONE",
+    "notes": "Mark all notifications logic verified",
+    "error": ""
+  }
+]

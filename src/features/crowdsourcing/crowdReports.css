@@ -1,0 +1,274 @@
+/* ==========================================================================
+   RAKSHAK-X — CROWD REPORTS PROPER DASHBOARD GOLD-PLATED METALLIC THEME
+   ========================================================================== */
+
+/* ── Golden Lightning-Slide & Ambient Shimmer Keyframes ── */
+@keyframes crowdGoldSweep {
+  0% {
+    transform: translateX(-160%) skewX(-25deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(240%) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes crowdPanelSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contextMenuEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ── Crowd Reports Gold Panel / Header / Filter Container ── */
+.crowd-gold-panel {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(
+    135deg,
+    #E8C89A 0%,
+    #D49D60 48%,
+    #BA7B3C 100%
+  ) !important;
+  border: 1px solid rgba(133, 67, 30, 0.65) !important;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1.5px 2px 0 rgba(255, 230, 180, 0.55),
+    inset 0 -1.5px 2px 0 rgba(133, 67, 30, 0.3),
+    0 12px 32px -4px rgba(80, 40, 10, 0.32) !important;
+  color: #111111 !important;
+  animation: crowdPanelSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.crowd-gold-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 235, 175, 0.8) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Crowd Reports Gold Card ── */
+.crowd-gold-card {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(
+    135deg,
+    #E8C89A 0%,
+    #D49D60 48%,
+    #BA7B3C 100%
+  ) !important;
+  border: 1px solid rgba(133, 67, 30, 0.55) !important;
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1.5px 2px 0 rgba(255, 230, 180, 0.55),
+    inset 0 -1.5px 2px 0 rgba(133, 67, 30, 0.25),
+    0 4px 16px -1px rgba(80, 40, 10, 0.25) !important;
+  color: #111111 !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: transform, box-shadow;
+  animation: crowdPanelSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.crowd-gold-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 235, 175, 0.8) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Golden Lightning-Slide Reflection ── */
+.crowd-gold-card::after,
+.crowd-gold-panel::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 220, 140, 0.15) 20%,
+    rgba(255, 215, 120, 0.65) 50%,
+    rgba(255, 195, 80, 0.35) 80%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-25deg);
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+}
+
+.crowd-gold-card.animate-lightning::after {
+  animation: crowdGoldSweep 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.crowd-gold-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(133, 67, 30, 0.85) !important;
+  box-shadow:
+    inset 0 1.5px 2.5px 0 rgba(255, 235, 190, 0.75),
+    inset 0 -1.5px 2px 0 rgba(133, 67, 30, 0.35),
+    0 8px 24px -2px rgba(80, 40, 10, 0.38) !important;
+}
+
+.crowd-gold-card:hover::after,
+.crowd-gold-panel:hover::after {
+  animation: crowdGoldSweep 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* ── Crowd Inset Data Box ── */
+.crowd-inner-box {
+  background: rgba(133, 67, 30, 0.22) !important;
+  border: 1px solid rgba(133, 67, 30, 0.45) !important;
+  box-shadow: inset 0 1px 2px rgba(133, 67, 30, 0.2) !important;
+  color: #111111 !important;
+}
+
+/* ── Gold Badges & Pills ── */
+.crowd-gold-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-tech, monospace);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 2.5px 8px;
+  border-radius: 9999px;
+  background: rgba(133, 67, 30, 0.25) !important;
+  color: #111111 !important;
+  border: 1px solid rgba(133, 67, 30, 0.55) !important;
+  box-shadow: inset 0 1px 1px rgba(255, 230, 180, 0.4) !important;
+}
+
+.crowd-gold-badge.verified {
+  background: rgba(22, 101, 52, 0.22) !important;
+  color: #14532D !important;
+  border-color: rgba(22, 101, 52, 0.6) !important;
+}
+
+.crowd-gold-badge.under_review {
+  background: rgba(30, 64, 175, 0.22) !important;
+  color: #1E3A8A !important;
+  border-color: rgba(30, 64, 175, 0.55) !important;
+}
+
+.crowd-gold-badge.pending {
+  background: rgba(180, 83, 9, 0.25) !important;
+  color: #78350F !important;
+  border-color: rgba(180, 83, 9, 0.55) !important;
+}
+
+/* ── Gold Action Buttons (Inspect, Camera, Submit) ── */
+.crowd-inspect-btn {
+  background: linear-gradient(135deg, #E8C89A 0%, #D49D60 48%, #BA7B3C 100%) !important;
+  border: 1px solid rgba(133, 67, 30, 0.8) !important;
+  color: #111111 !important;
+  font-weight: 900 !important;
+  box-shadow:
+    inset 0 1.5px 2px 0 rgba(255, 230, 180, 0.7),
+    inset 0 -1.5px 2px 0 rgba(133, 67, 30, 0.3),
+    0 4px 14px rgba(133, 67, 30, 0.35) !important;
+  transition: all 0.25s ease !important;
+}
+
+.crowd-inspect-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    inset 0 1.5px 2.5px 0 rgba(255, 235, 190, 0.85),
+    0 8px 24px rgba(133, 67, 30, 0.45) !important;
+}
+
+/* ── Custom Right-Click Context Menu ── */
+.crowd-context-menu {
+  position: fixed;
+  z-index: 99999;
+  min-width: 220px;
+  background: linear-gradient(135deg, #E8C89A 0%, #D49D60 48%, #BA7B3C 100%) !important;
+  border: 1.5px solid rgba(133, 67, 30, 0.75) !important;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow:
+    inset 0 1.5px 2px 0 rgba(255, 230, 180, 0.65),
+    0 18px 45px rgba(80, 40, 10, 0.45),
+    0 0 14px rgba(212, 157, 96, 0.45) !important;
+  animation: contextMenuEntrance 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.crowd-context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-family: var(--font-body, sans-serif);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #111111;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s ease;
+}
+
+.crowd-context-menu-item:hover {
+  background: rgba(133, 67, 30, 0.28);
+  color: #000000;
+  transform: translateX(2px);
+}
+
+.crowd-context-menu-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: rgba(133, 67, 30, 0.35);
+}
+
+/* ── Modal Surface & Controls ── */
+.crowd-modal-surface {
+  background: linear-gradient(135deg, #E8C89A 0%, #D49D60 48%, #BA7B3C 100%) !important;
+  border: 1.5px solid rgba(133, 67, 30, 0.7) !important;
+  box-shadow:
+    inset 0 1.5px 2px 0 rgba(255, 230, 180, 0.6),
+    0 24px 70px rgba(80, 40, 10, 0.45) !important;
+  color: #111111 !important;
+}

@@ -1,0 +1,2437 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────── */
+@keyframes fade-in        { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fade-out       { from{opacity:1;transform:translateY(0)}   to{opacity:0;transform:translateY(6px)} }
+@keyframes slide-in-left  { from{transform:translateX(-100%)}         to{transform:translateX(0)} }
+@keyframes slide-in-right { from{transform:translateX(100%)}          to{transform:translateX(0)} }
+@keyframes slide-in-up    { from{transform:translateY(100%)}          to{transform:translateY(0)} }
+@keyframes slide-out-left { from{transform:translateX(0)}             to{transform:translateX(-100%)} }
+@keyframes scale-in       { from{opacity:0;transform:scale(.96)}      to{opacity:1;transform:scale(1)} }
+@keyframes ping-slow      { 75%,100%{transform:scale(1.6);opacity:0} }
+@keyframes pulse-ring     { 0%{box-shadow:0 0 0 0 hsl(28 100% 55% / .4)} 70%{box-shadow:0 0 0 8px transparent} 100%{box-shadow:0 0 0 0 transparent} }
+@keyframes shimmer        { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+@keyframes spin           { to{transform:rotate(360deg)} }
+@keyframes progress-indeterminate { 0%{transform:translateX(-100%)} 100%{transform:translateX(400%)} }
+@keyframes float-subtle   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+@keyframes ambient-pulse  { 0%,100%{opacity:0.35;transform:scale(1)} 50%{opacity:0.55;transform:scale(1.08)} }
+@keyframes sand-trickle   { 0%{stroke-dashoffset:0} 100%{stroke-dashoffset:24} }
+@keyframes hourglass-rotate { 0%,40%{transform:rotate(0deg)} 50%,90%{transform:rotate(180deg)} 100%{transform:rotate(360deg)} }
+
+/* ─── Tailwind v4 Theme ──────────────────────────────────────────────────── */
+@theme {
+  /* Typography */
+  --font-family-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "JetBrains Mono", "Cascadia Code", monospace;
+
+  /* Border radius */
+  --border-radius-none: 0px;
+  --border-radius-sm:   6px;
+  --border-radius-md:   10px;
+  --border-radius-DEFAULT: 14px;
+  --border-radius-lg:   18px;
+  --border-radius-xl:   22px;
+  --border-radius-2xl:  28px;
+  --border-radius-full: 9999px;
+
+  /* Shadows (layered glass elevation) */
+  --shadow-xs:  0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm:  0 2px 8px -2px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+  --shadow-DEFAULT: 0 4px 16px -2px rgba(0, 0, 0, 0.12), 0 2px 4px -2px rgba(0, 0, 0, 0.08);
+  --shadow-md:  0 8px 24px -4px rgba(0, 0, 0, 0.15), 0 4px 8px -3px rgba(0, 0, 0, 0.1);
+  --shadow-lg:  0 16px 36px -6px rgba(0, 0, 0, 0.2), 0 6px 12px -4px rgba(0, 0, 0, 0.12);
+  --shadow-xl:  0 24px 48px -8px rgba(0, 0, 0, 0.25), 0 10px 16px -6px rgba(0, 0, 0, 0.15);
+  --shadow-2xl: 0 32px 64px -12px rgba(0, 0, 0, 0.35);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  --shadow-glass-lg: 0 20px 50px 0 rgba(0, 0, 0, 0.28), inset 0 1px 1px 0 rgba(255, 255, 255, 0.22);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.2);
+  --shadow-none: 0 0 #0000;
+
+  /* Semantic colour scale */
+  --color-background:             var(--background);
+  --color-surface:                var(--surface);
+  --color-surface-raised:         var(--surface-raised);
+  --color-foreground:             var(--foreground);
+  --color-card:                   var(--card);
+  --color-card-foreground:        var(--card-foreground);
+  --color-popover:                var(--popover);
+  --color-popover-foreground:     var(--popover-foreground);
+  --color-primary:                var(--primary);
+  --color-primary-foreground:     var(--primary-foreground);
+  --color-secondary:              var(--secondary);
+  --color-secondary-foreground:   var(--secondary-foreground);
+  --color-muted:                  var(--muted);
+  --color-muted-foreground:       var(--muted-foreground);
+  --color-accent:                 var(--accent);
+  --color-accent-foreground:      var(--accent-foreground);
+  --color-destructive:            var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success:                hsl(142 60% 45%);
+  --color-success-foreground:     hsl(0 0% 100%);
+  --color-warning:                hsl(45 95% 52%);
+  --color-warning-foreground:     hsl(30 100% 10%);
+  --color-border:                 var(--border);
+  --color-border-strong:          var(--border-strong);
+  --color-input:                  var(--input);
+  --color-ring:                   var(--primary);
+
+  /* Sidebar */
+  --color-sidebar:                       var(--sidebar-bg);
+  --color-sidebar-foreground:            var(--sidebar-fg);
+  --color-sidebar-primary:               hsl(28 95% 55%);
+  --color-sidebar-primary-foreground:    hsl(0 0% 100%);
+  --color-sidebar-accent:                var(--sidebar-accent);
+  --color-sidebar-accent-foreground:     var(--sidebar-accent-fg);
+  --color-sidebar-border:                var(--sidebar-border);
+  --color-sidebar-muted:                 var(--sidebar-muted);
+
+  /* Hazard severity */
+  --color-severity-critical:             hsl(0 85% 58%);
+  --color-severity-critical-bg:          hsl(0 85% 58% / .14);
+  --color-severity-critical-border:      hsl(0 85% 58% / .35);
+  --color-severity-high:                 hsl(22 95% 56%);
+  --color-severity-high-bg:              hsl(22 95% 56% / .14);
+  --color-severity-high-border:          hsl(22 95% 56% / .35);
+  --color-severity-moderate:             hsl(45 95% 52%);
+  --color-severity-moderate-bg:          hsl(45 95% 52% / .14);
+  --color-severity-moderate-border:      hsl(45 95% 52% / .35);
+  --color-severity-low:                  hsl(142 55% 48%);
+  --color-severity-low-bg:              hsl(142 55% 48% / .14);
+  --color-severity-low-border:          hsl(142 55% 48% / .35);
+  --color-severity-info:                 hsl(210 90% 58%);
+  --color-severity-info-bg:              hsl(210 90% 58% / .14);
+  --color-severity-info-border:          hsl(210 90% 58% / .35);
+
+  /* Animations */
+  --animate-fade-in:        fade-in .25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-out:       fade-out .18s ease-in both;
+  --animate-scale-in:       scale-in .25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-slide-in-left:  slide-in-left .28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-slide-in-right: slide-in-right .28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-slide-in-up:    slide-in-up .28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-ping-slow:      ping-slow 2s cubic-bezier(0,0,.2,1) infinite;
+  --animate-spin:           spin 1s linear infinite;
+  --animate-shimmer:        shimmer 1.5s infinite;
+  --animate-float:          float-subtle 4s ease-in-out infinite;
+  --animate-ambient:        ambient-pulse 8s ease-in-out infinite;
+}
+
+/* ─── CSS Variables & Liquid Glass / Neomorphic Tokens ───────────────────── */
+:root,
+.dark,
+[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  /* Brand Core Tokens */
+  --rakshak-burnt-coffee:   #34150F;
+  --rakshak-honey-garlic:   #85431E;
+  --rakshak-whiskey-sour:   #D39858;
+
+  /* Global Surfaces & Base */
+  --background:             #1C0B08;
+  --surface:                #2A100B;
+  --surface-raised:         #34150F;
+  --foreground:             #F5E6D3;
+  --card:                   rgba(52, 21, 15, 0.82);
+  --card-foreground:        #F5E6D3;
+  --popover:                rgba(52, 21, 15, 0.94);
+  --popover-foreground:     #F5E6D3;
+  --primary:                #85431E;
+  --primary-foreground:     #FFFFFF;
+  --secondary:              rgba(133, 67, 30, 0.3);
+  --secondary-foreground:   #D39858;
+  --muted:                  rgba(52, 21, 15, 0.6);
+  --muted-foreground:       #BFA896;
+  --accent:                 rgba(211, 152, 88, 0.2);
+  --accent-foreground:      #D39858;
+  --destructive:            hsl(0 80% 58%);
+  --destructive-foreground: #FFFFFF;
+  --border:                 rgba(211, 152, 88, 0.22);
+  --border-strong:          rgba(211, 152, 88, 0.45);
+  --input:                  rgba(30, 11, 8, 0.85);
+
+  /* Sidebar Tokens */
+  --sidebar-bg:             rgba(42, 16, 11, 0.88);
+  --sidebar-fg:             #F5E6D3;
+  --sidebar-accent:         rgba(133, 67, 30, 0.4);
+  --sidebar-accent-fg:      #D39858;
+  --sidebar-border:         rgba(211, 152, 88, 0.22);
+  --sidebar-muted:          #A89280;
+
+  /* Neomorphic Glass Specifics */
+  --glass-bg:               rgba(52, 21, 15, 0.78);
+  --glass-bg-subtle:        rgba(42, 16, 11, 0.65);
+  --glass-bg-elevated:      rgba(58, 24, 17, 0.92);
+  --glass-border:           rgba(211, 152, 88, 0.25);
+  --glass-border-subtle:    rgba(211, 152, 88, 0.15);
+  --glass-highlight:        rgba(211, 152, 88, 0.45);
+  --glass-shadow:           0 16px 40px -8px rgba(0, 0, 0, 0.65), 0 4px 12px -2px rgba(52, 21, 15, 0.5);
+  --glass-blur:             18px;
+  --glass-saturate:         190%;
+
+  /* Ambient Moving Light Orbs */
+  --ambient-orb-1:          rgba(133, 67, 30, 0.25);
+  --ambient-orb-2:          rgba(211, 152, 88, 0.18);
+  --ambient-orb-3:          rgba(82, 33, 21, 0.3);
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-color: var(--border);
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
+html {
+  font-family: var(--font-family-sans);
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+  line-height: 1.5;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Atmospheric Ambient Background */
+body::before {
+  content: "";
+  position: fixed;
+  top: -20vh;
+  left: 20vw;
+  width: 50vw;
+  height: 50vh;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ambient-orb-1) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: ambient-pulse 10s ease-in-out infinite;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  bottom: -15vh;
+  right: 15vw;
+  width: 45vw;
+  height: 45vh;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ambient-orb-2) 0%, transparent 70%);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+  animation: ambient-pulse 12s ease-in-out infinite 3s;
+}
+
+/* Focus visible — global consistent ring */
+:focus-visible {
+  outline: 2px solid hsl(28 95% 55%);
+  outline-offset: 2px;
+}
+
+/* Scrollbar (Global Burnt Coffee / Honey Garlic / Whiskey Sour) */
+::-webkit-scrollbar        { width: 7px; height: 7px; }
+::-webkit-scrollbar-track  { background: #34150F; }
+::-webkit-scrollbar-thumb  { border-radius: 9999px; background: #85431E; border: 1.5px solid #34150F; }
+::-webkit-scrollbar-thumb:hover { background: #D39858; }
+
+/* ─── Neomorphism + Liquid Glass Architecture ───────────────────────────── */
+.liquid-glass,
+.neomorph-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow: 
+    0 14px 32px -4px rgba(0, 0, 0, 0.68),
+    0 4px 10px -2px rgba(52, 21, 15, 0.45),
+    inset 0 1px 1px 0 rgba(211, 152, 88, 0.25);
+  position: relative;
+}
+
+.liquid-glass::before,
+.neomorph-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, var(--glass-highlight) 0%, transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.liquid-glass-subtle {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.4);
+}
+
+.liquid-glass-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid rgba(211, 152, 88, 0.35);
+  box-shadow: 
+    0 24px 48px -8px rgba(0, 0, 0, 0.75),
+    inset 0 1px 2px 0 rgba(211, 152, 88, 0.4);
+}
+
+.liquid-glass-interactive {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease;
+}
+.liquid-glass-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 18px 36px -4px rgba(0, 0, 0, 0.75),
+    0 6px 14px -2px rgba(133, 67, 30, 0.35),
+    inset 0 1px 1px 0 rgba(211, 152, 88, 0.35);
+  border-color: rgba(211, 152, 88, 0.45);
+}
+
+.glass-pill {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px -1px rgba(0, 0, 0, 0.35);
+}
+
+/* Inset Neomorphic Inputs, Selects & Search */
+.neomorph-inset {
+  background: rgba(30, 11, 8, 0.88);
+  border: 1px solid rgba(211, 152, 88, 0.22);
+  box-shadow: 
+    inset 0 3px 6px 0 rgba(0, 0, 0, 0.65),
+    inset 0 1px 2px 0 rgba(0, 0, 0, 0.85),
+    0 1px 0 0 rgba(211, 152, 88, 0.15);
+  transition: all 0.2s ease;
+}
+.neomorph-inset:focus-within,
+.neomorph-inset:focus {
+  border-color: rgba(211, 152, 88, 0.6);
+  box-shadow: 
+    inset 0 3px 6px 0 rgba(0, 0, 0, 0.7),
+    0 0 0 2px rgba(133, 67, 30, 0.45),
+    0 0 12px rgba(211, 152, 88, 0.25);
+}
+
+/* Raised Neomorphic Buttons */
+.neomorph-btn {
+  background: linear-gradient(180deg, #9A5025 0%, #85431E 100%);
+  border: 1px solid rgba(211, 152, 88, 0.45);
+  color: #FFFFFF;
+  box-shadow: 
+    0 6px 16px -2px rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px 0 rgba(211, 152, 88, 0.45);
+  transition: all 0.2s ease;
+}
+.neomorph-btn:hover {
+  background: linear-gradient(180deg, #A85829 0%, #914921 100%);
+  border-color: #D39858;
+  box-shadow: 
+    0 8px 20px -2px rgba(0, 0, 0, 0.7),
+    0 0 14px rgba(211, 152, 88, 0.35),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.4);
+}
+.neomorph-btn:active {
+  transform: translateY(1px);
+  box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.75),
+    inset 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+/* Gradients */
+.gradient-saffron {
+  background: linear-gradient(135deg, hsl(28 95% 55%) 0%, hsl(15 95% 58%) 100%);
+}
+.gradient-saffron-glass {
+  background: linear-gradient(135deg, hsl(28 95% 55% / 0.85) 0%, hsl(15 95% 58% / 0.85) 100%);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.gradient-danger {
+  background: linear-gradient(135deg, hsl(0 80% 52%) 0%, hsl(348 80% 50%) 100%);
+}
+.gradient-ocean {
+  background: linear-gradient(135deg, hsl(210 90% 42%) 0%, hsl(230 80% 52%) 100%);
+}
+.gradient-success {
+  background: linear-gradient(135deg, hsl(142 55% 40%) 0%, hsl(160 60% 42%) 100%);
+}
+
+.text-gradient-saffron {
+  background: linear-gradient(135deg, hsl(28 95% 65%) 0%, hsl(45 95% 62%) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Legacy & utility aliases */
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+@utility card-inset {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* Shimmer loading */
+.shimmer-bg {
+  position: relative;
+  overflow: hidden;
+  background: var(--muted);
+}
+.shimmer-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+/* Live pulse dot */
+.live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.live-dot::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: hsl(142 55% 48%);
+  animation: ping-slow 2s cubic-bezier(0,0,.2,1) infinite;
+}
+
+/* Premier Telemetry Command Animations */
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sonar-wave {
+  0% { transform: scale(0.6); opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+@keyframes sonar-wave-delay {
+  0% { transform: scale(0.6); opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+
+@keyframes liquid-glow-cycle {
+  0%, 100% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.3); border-color: rgba(56, 189, 248, 0.4); }
+  50% { box-shadow: 0 0 25px rgba(14, 165, 233, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.5); border-color: rgba(56, 189, 248, 0.7); }
+}
+
+@keyframes threat-pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+}
+
+@keyframes threat-pulse-amber {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+}
+
+@keyframes hud-scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+.radar-sweep-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 270deg, rgba(56, 189, 248, 0.05) 320deg, rgba(56, 189, 248, 0.35) 360deg);
+  animation: radar-spin 4s linear infinite;
+  pointer-events: none;
+}
+
+.sonar-ping-active {
+  position: relative;
+}
+.sonar-ping-active::before,
+.sonar-ping-active::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(239, 68, 68, 0.7);
+  animation: sonar-wave 2s cubic-bezier(0.1, 0.7, 0.1, 1) infinite;
+  pointer-events: none;
+}
+.sonar-ping-active::after {
+  animation: sonar-wave-delay 2s cubic-bezier(0.1, 0.7, 0.1, 1) infinite 0.7s;
+}
+
+.liquid-hud-glow {
+  animation: liquid-glow-cycle 4s ease-in-out infinite;
+}
+
+.threat-ping-crit {
+  animation: threat-pulse-red 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.threat-ping-mod {
+  animation: threat-pulse-amber 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ==========================================================================
+   RAKSHAK-X — PAGE 3 COMPLETE COLOR THEME
+   Palette: Burnt Coffee #34150F, Honey Garlic #85431E, Whiskey Sour #D39858
+   ========================================================================== */
+
+/* Moving Ambient Light Blobs */
+@keyframes float-blob-1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(50px, -70px) scale(1.1);
+  }
+  66% {
+    transform: translate(-40px, 45px) scale(0.92);
+  }
+}
+
+@keyframes float-blob-2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-60px, 55px) scale(0.9);
+  }
+  66% {
+    transform: translate(50px, -50px) scale(1.12);
+  }
+}
+
+@keyframes float-blob-3 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(35px, -35px) scale(1.06);
+  }
+}
+
+.page3-blob-1 {
+  animation: float-blob-1 20s ease-in-out infinite;
+}
+
+.page3-blob-2 {
+  animation: float-blob-2 24s ease-in-out infinite;
+}
+
+.page3-blob-3 {
+  animation: float-blob-3 28s ease-in-out infinite;
+}
+
+/* Scoped Page 3 Theme Container — Normal Light Whiskey Sour #D39858 */
+.rakshak-page3-container {
+  background: #D39858 !important;
+  background: radial-gradient(circle at 50% 0%, #E8B478 0%, #D39858 45%, #BA7B3C 100%) !important;
+  min-height: 100%;
+  color: #000000;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif !important;
+  font-weight: 800 !important;
+}
+
+/* Page 3: Palatino Linotype & Bold Typography (Except RAKSHAK-X Brand and SVGs) */
+.rakshak-page3-container *:not(.rakshak-brand-title):not(.rakshak-brand-title *):not([class*="lucide"]):not(svg):not(path) {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif !important;
+}
+
+/* Page 3 Scrollbar */
+.rakshak-page3-container::-webkit-scrollbar {
+  width: 8px;
+}
+.rakshak-page3-container::-webkit-scrollbar-track {
+  background: #D39858;
+}
+.rakshak-page3-container::-webkit-scrollbar-thumb {
+  background: #85431E;
+  border-radius: 9999px;
+  border: 2px solid #D39858;
+}
+.rakshak-page3-container::-webkit-scrollbar-thumb:hover {
+  background: #34150F;
+}
+
+/* ==========================================================================
+   PAGE 3: HIGH CONTRAST BOLD TYPOGRAPHY (PALATINO LINOTYPE)
+   ========================================================================== */
+
+.rakshak-page3-container h1:not(.rakshak-brand-title):not(.rakshak-brand-title *):not(.keep-white),
+.rakshak-page3-container h2,
+.rakshak-page3-container h3,
+.rakshak-page3-container h4,
+.rakshak-page3-container h5,
+.rakshak-page3-container h6,
+.rakshak-page3-container .card-title,
+.rakshak-page3-container [class*="CardTitle"] {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif !important;
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+
+.rakshak-page3-container p:not(.keep-white):not([class*="text-white"]):not([class*="bg-[#2E120D]"] *):not([class*="bg-[#1C0A07]"] *):not([class*="bg-[#250E0A]"] *),
+.rakshak-page3-container .card-description,
+.rakshak-page3-container [class*="CardDescription"],
+.rakshak-page3-container [class*="text-muted-foreground"] {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.rakshak-page3-container label,
+.rakshak-page3-container th,
+.rakshak-page3-container [role="columnheader"] {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif !important;
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+
+.rakshak-page3-container td:not([class*="bg-[#2E120D]"] *):not([class*="bg-[#1C0A07]"] *),
+.rakshak-page3-container [role="cell"]:not([class*="bg-[#2E120D]"] *):not([class*="bg-[#1C0A07]"] *),
+.rakshak-page3-container button,
+.rakshak-page3-container input,
+.rakshak-page3-container select,
+.rakshak-page3-container textarea,
+.rakshak-page3-container span:not(.rakshak-brand-title *):not(.brand-x),
+.rakshak-page3-container a {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif !important;
+  font-weight: 800 !important;
+}
+
+/* Explicit Exception: RAKSHAK-X Brand Title maintains its modern sans typography */
+.rakshak-page3-container .rakshak-brand-title,
+.rakshak-page3-container .rakshak-brand-title * {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* ==========================================================================
+   PAGE 3: LIQUID GLASS SURFACES (NORMAL LIGHT WHISKEY SOUR THEME)
+   ========================================================================== */
+
+/* Lightning / Light Slide Sweep Animation for Dashboard */
+@keyframes dashboard-lightning-slide {
+  0% {
+    transform: translateX(-140%) rotate(25deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(300%) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* =========================================================================
+   WE ARE WITH YOU : FULL GOLD-PLATED BUTTON WITH LIGHTNING-SLIDE HOVER
+   ========================================================================= */
+.we-are-with-you-gold-pill {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #E8C89A 0%, #D49D60 48%, #BA7B3C 100%) !important;
+  border: 1.5px solid rgba(133, 67, 30, 0.6) !important;
+  box-shadow:
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.75),
+    0 10px 28px -4px rgba(133, 67, 30, 0.35),
+    0 4px 10px -2px rgba(46, 18, 13, 0.25) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: default;
+}
+
+.we-are-with-you-gold-pill:hover {
+  border-color: #85431E !important;
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1.5px 3px 0 rgba(255, 255, 255, 0.9),
+    0 14px 34px -4px rgba(133, 67, 30, 0.45),
+    0 6px 14px -2px rgba(46, 18, 13, 0.3) !important;
+}
+
+.we-are-with-you-gold-pill .lightning-streak {
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 25%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 10;
+}
+
+.we-are-with-you-gold-pill:hover .lightning-streak {
+  opacity: 1;
+  animation: weAreWithYouLightning 1.25s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@keyframes weAreWithYouLightning {
+  0% {
+    left: -120%;
+  }
+  100% {
+    left: 220%;
+  }
+}
+
+/* 1. All Page 3 Raised Cards, Panels & Modules */
+.rakshak-page3-container .liquid-glass,
+.rakshak-page3-container .neomorph-card,
+.rakshak-page3-container [class*="liquid-glass"],
+.rakshak-page3-container section[aria-label="RAKSHAK-X Central Command Center"] {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(232, 180, 120, 0.92) 0%, rgba(211, 152, 88, 0.95) 50%, rgba(186, 123, 60, 0.95) 100%) !important;
+  border: 1px solid rgba(133, 67, 30, 0.4) !important;
+  box-shadow: 
+    0 16px 36px -4px rgba(133, 67, 30, 0.35),
+    0 4px 12px -2px rgba(133, 67, 30, 0.25),
+    inset 0 1px 2px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 1px rgba(133, 67, 30, 0.3) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  color: #000000 !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease !important;
+}
+
+/* Lightning Slide Light Shimmer Overlay on Dashboard Cards */
+.rakshak-page3-container .liquid-glass::after,
+.rakshak-page3-container .neomorph-card::after,
+.rakshak-page3-container [class*="liquid-glass"]::after,
+.rakshak-page3-container .liquid-glass-elevated::after,
+.rakshak-page3-container .liquid-glass-subtle::after,
+.rakshak-page3-container section[aria-label="RAKSHAK-X Central Command Center"]::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 45%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.05) 80%,
+    transparent 100%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.rakshak-page3-container .liquid-glass:hover::after,
+.rakshak-page3-container .neomorph-card:hover::after,
+.rakshak-page3-container [class*="liquid-glass"]:hover::after,
+.rakshak-page3-container .liquid-glass-elevated:hover::after,
+.rakshak-page3-container .liquid-glass-subtle:hover::after,
+.rakshak-page3-container section[aria-label="RAKSHAK-X Central Command Center"]:hover::after {
+  opacity: 1;
+  animation: dashboard-lightning-slide 1.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.rakshak-page3-container .liquid-glass:hover,
+.rakshak-page3-container .neomorph-card:hover,
+.rakshak-page3-container [class*="liquid-glass"]:hover {
+  border-color: #85431E !important;
+  box-shadow: 
+    0 20px 42px -6px rgba(133, 67, 30, 0.45),
+    0 6px 16px -2px rgba(133, 67, 30, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 1px rgba(133, 67, 30, 0.4) !important;
+}
+
+.rakshak-page3-container .liquid-glass-elevated {
+  background: linear-gradient(135deg, rgba(232, 180, 120, 0.96) 0%, rgba(211, 152, 88, 0.98) 50%, rgba(186, 123, 60, 0.98) 100%) !important;
+  border: 1px solid rgba(133, 67, 30, 0.5) !important;
+  box-shadow: 
+    0 24px 48px -8px rgba(133, 67, 30, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 1px rgba(133, 67, 30, 0.4) !important;
+}
+
+.rakshak-page3-container .liquid-glass-subtle {
+  background: linear-gradient(135deg, rgba(46, 18, 13, 0.88) 0%, rgba(37, 14, 10, 0.92) 50%, rgba(28, 10, 7, 0.95) 100%) !important;
+  border: 1px solid rgba(211, 152, 88, 0.4) !important;
+  box-shadow: 
+    0 10px 25px -4px rgba(0, 0, 0, 0.55),
+    0 4px 10px -2px rgba(133, 67, 30, 0.3),
+    inset 0 1px 1.5px rgba(211, 152, 88, 0.35),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+}
+
+.rakshak-page3-container .liquid-glass-subtle:hover {
+  border-color: #D39858 !important;
+  box-shadow: 
+    0 14px 30px -4px rgba(0, 0, 0, 0.65),
+    0 6px 14px -2px rgba(133, 67, 30, 0.4),
+    inset 0 1px 2px rgba(211, 152, 88, 0.45),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.5) !important;
+}
+
+.rakshak-page3-container .liquid-glass-subtle h4 {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+.rakshak-page3-container .liquid-glass-subtle p,
+.rakshak-page3-container .liquid-glass-subtle span.font-mono {
+  color: #D9C4B2 !important;
+  font-weight: 700 !important;
+}
+
+/* 2. Inset Recesses (Inputs, Search, Selects, Tracks, Tables) */
+.rakshak-page3-container .neomorph-inset,
+.rakshak-page3-container input,
+.rakshak-page3-container select,
+.rakshak-page3-container textarea,
+.rakshak-page3-container [class*="bg-muted"],
+.rakshak-page3-container [class*="bg-slate-950"],
+.rakshak-page3-container [class*="bg-slate-900"] {
+  background: #2E120D !important;
+  border: 1px solid rgba(133, 67, 30, 0.5) !important;
+  box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 2px rgba(0, 0, 0, 0.7),
+    0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  color: #F5E6D3 !important;
+}
+
+.rakshak-page3-container input:focus,
+.rakshak-page3-container select:focus,
+.rakshak-page3-container .neomorph-inset:focus-within {
+  border-color: #85431E !important;
+  box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.6),
+    0 0 0 2px rgba(133, 67, 30, 0.4),
+    0 0 14px rgba(133, 67, 30, 0.3) !important;
+}
+
+/* 3. Tactile Buttons & Actions */
+.rakshak-page3-container button:not(.rakshak-nav-btn):not(.rakshak-champagne-pill):not(.rakshak-champagne-container *):not(.rakshak-liquid-nav *):not(.we-are-with-you-gold-pill):not(.rakshak-action-btn),
+.rakshak-page3-container .neomorph-btn {
+  background: #2E120D !important;
+  border: 1px solid #85431E !important;
+  color: #D39858 !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(211, 152, 88, 0.25) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease !important;
+}
+
+.rakshak-page3-container button:not(.rakshak-nav-btn):not(.rakshak-champagne-pill):not(.rakshak-champagne-container *):not(.rakshak-liquid-nav *):not(.we-are-with-you-gold-pill):not(.rakshak-action-btn):hover,
+.rakshak-page3-container .neomorph-btn:hover {
+  transform: translateY(-1.5px) !important;
+  background: #85431E !important;
+  border-color: #34150F !important;
+  color: #FFFFFF !important;
+  box-shadow: 
+    0 8px 20px -2px rgba(0, 0, 0, 0.5),
+    0 0 14px rgba(133, 67, 30, 0.4),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.4) !important;
+}
+
+.rakshak-page3-container button:not(.rakshak-nav-btn):not(.rakshak-champagne-pill):not(.rakshak-champagne-container *):not(.rakshak-liquid-nav *):not(.we-are-with-you-gold-pill):not(.rakshak-action-btn):active,
+.rakshak-page3-container .neomorph-btn:active {
+  transform: translateY(1px) !important;
+  box-shadow: 
+    inset 0 3px 6px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* =========================================================================
+   WARM CHAMPAGNE-GOLD / BEIGE-GOLD PLATED SURFACES (LIVE DATA GRID PILLS)
+   ========================================================================= */
+.rakshak-champagne-pill {
+  background: linear-gradient(135deg, #FFFDF9 0%, #F5DEBE 50%, #E2BC8C 100%) !important;
+  border: 1px solid rgba(133, 67, 30, 0.45) !important;
+  box-shadow: 
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 2px 6px -1px rgba(133, 67, 30, 0.22) !important;
+  color: #000000 !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.rakshak-champagne-pill:hover {
+  filter: brightness(1.04) !important;
+  border-color: rgba(133, 67, 30, 0.65) !important;
+  box-shadow: 
+    inset 0 1px 2px 0 rgba(255, 255, 255, 1),
+    0 3px 8px -1px rgba(133, 67, 30, 0.3) !important;
+}
+
+.rakshak-champagne-container {
+  background: linear-gradient(135deg, #FDF6EC 0%, #E8C89A 50%, #D4A36E 100%) !important;
+  border: 1px solid rgba(133, 67, 30, 0.4) !important;
+  box-shadow: 
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.8),
+    0 2px 6px 0 rgba(133, 67, 30, 0.18) !important;
+}
+
+.rakshak-champagne-pill-inactive {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+
+.rakshak-champagne-pill-inactive:hover {
+  background: rgba(255, 255, 255, 0.35) !important;
+  border-color: rgba(133, 67, 30, 0.25) !important;
+}
+
+/* 4. Badges, Metric Icons & Chips */
+.rakshak-page3-container [class*="rounded-xl"],
+.rakshak-page3-container [class*="rounded-2xl"],
+.rakshak-page3-container [class*="rounded-3xl"] {
+  border-color: rgba(133, 67, 30, 0.3);
+}
+
+.rakshak-page3-container .badge,
+.rakshak-page3-container [class*="rounded-full"][class*="border"] {
+  border-color: rgba(133, 67, 30, 0.4) !important;
+}
+
+/* ==========================================================================
+   PAGE 3: DASHBOARD READABILITY ENHANCEMENTS
+   ========================================================================== */
+
+/* 1. RAKSHAK-X Branding: Solid Black "X" */
+.rakshak-page3-container .brand-x,
+.rakshak-page3-container [class*="brand-x"] {
+  color: #000000 !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  display: inline-block;
+  transform: scale(1.04);
+}
+
+/* 2. All "LIVE" Text in Dashboard: Dark Green #166534 */
+.rakshak-page3-container .live-text,
+.rakshak-page3-container [class*="live-text"],
+.rakshak-page3-container [data-live-indicator],
+.rakshak-page3-container .stat-card-live .live-text {
+  color: #166534 !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.04em;
+}
+
+/* 3. INDIA FIRST GLOBAL: Solid Black #000000 */
+.rakshak-page3-container .india-first-global,
+.rakshak-page3-container .india-first-global button,
+.rakshak-page3-container .india-first-global span {
+  color: #000000 !important;
+  font-weight: 900 !important;
+}
+
+/* 4. Deep Sharpened Warning Text (Critical/High/Moderate/Low) */
+.rakshak-page3-container .text-severity-critical,
+.rakshak-page3-container [class*="text-severity-critical"],
+.rakshak-page3-container .text-critical {
+  color: #DC2626 !important;
+  font-weight: 900 !important;
+}
+
+.rakshak-page3-container .text-severity-high,
+.rakshak-page3-container [class*="text-severity-high"],
+.rakshak-page3-container .text-high {
+  color: #C2410C !important;
+  font-weight: 900 !important;
+}
+
+.rakshak-page3-container .text-severity-moderate,
+.rakshak-page3-container [class*="text-severity-moderate"],
+.rakshak-page3-container .text-moderate {
+  color: #B45309 !important;
+  font-weight: 900 !important;
+}
+
+.rakshak-page3-container .text-severity-low,
+.rakshak-page3-container [class*="text-severity-low"],
+.rakshak-page3-container .text-low {
+  color: #166534 !important;
+  font-weight: 900 !important;
+}
+
+/* ==========================================================================
+   ANALYTICS PAGE: TYPOGRAPHY & HEADER COLOR UPDATE (SCOPED)
+   ========================================================================== */
+
+/* 1. Entire Analytics Page Primary Font Family: Palatino Linotype */
+.rakshak-analytics-page,
+.rakshak-analytics-nav,
+.rakshak-analytics-page *:not([class*="lucide"]):not(svg):not(path),
+.rakshak-analytics-nav *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif !important;
+}
+
+/* 2. Main HAZARD ANALYTICS Heading in Crisp Pure White & Navbar in Black */
+.rakshak-analytics-page .hazard-analytics-heading {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.rakshak-analytics-nav .hazard-analytics-heading,
+.rakshak-analytics-nav span.hazard-analytics-heading {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+/* 3. Major Headings & Section Titles Bold */
+.rakshak-analytics-page h1,
+.rakshak-analytics-page h2,
+.rakshak-analytics-page h3,
+.rakshak-analytics-page h4,
+.rakshak-analytics-page h5,
+.rakshak-analytics-page h6,
+.rakshak-analytics-page .card-title,
+.rakshak-analytics-page [class*="CardTitle"] {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif !important;
+  font-weight: 700 !important;
+}
+
+/* 4. REAL-TIME and HISTORICAL Bold */
+.rakshak-analytics-page .analytics-realtime,
+.rakshak-analytics-page .analytics-historical {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif !important;
+  font-weight: 700 !important;
+}
+
+/* 5. KPI Labels, Metric Labels, Filter Labels Bold */
+.rakshak-analytics-page strong,
+.rakshak-analytics-page b,
+.rakshak-analytics-page [class*="font-bold"],
+.rakshak-analytics-page [class*="font-extrabold"],
+.rakshak-analytics-page [class*="font-black"] {
+  font-weight: 700 !important;
+}
+
+/* 6. Time Range Buttons (ALL TIME, PAST 5 YEAR) High-Contrast White */
+.rakshak-analytics-nav button span {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+/* 7. Analytics Rich Animations & Liquid Dynamics */
+@keyframes analytics-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  33% { transform: translate(35px, -25px) scale(1.1) rotate(5deg); }
+  66% { transform: translate(-20px, 20px) scale(0.95) rotate(-4deg); }
+}
+
+@keyframes analytics-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  33% { transform: translate(-30px, 30px) scale(1.08) rotate(-6deg); }
+  66% { transform: translate(25px, -15px) scale(1.02) rotate(4deg); }
+}
+
+@keyframes analytics-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, 35px) scale(1.15); }
+}
+
+@keyframes analytics-glow-pulse {
+  0%, 100% { opacity: 0.35; filter: blur(50px); }
+  50% { opacity: 0.65; filter: blur(70px); }
+}
+
+@keyframes analytics-sweep {
+  0% { transform: translateX(-120%) rotate(25deg); }
+  100% { transform: translateX(250%) rotate(25deg); }
+}
+
+@keyframes analytics-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes analytics-radar-pulse {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.3); opacity: 0.2; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.rakshak-analytics-page .analytics-blob-1 {
+  animation: analytics-drift-1 18s ease-in-out infinite, analytics-glow-pulse 8s ease-in-out infinite;
+}
+
+.rakshak-analytics-page .analytics-blob-2 {
+  animation: analytics-drift-2 22s ease-in-out infinite, analytics-glow-pulse 10s ease-in-out infinite;
+}
+
+.rakshak-analytics-page .analytics-blob-3 {
+  animation: analytics-drift-3 15s ease-in-out infinite, analytics-glow-pulse 6s ease-in-out infinite;
+}
+
+.rakshak-analytics-page .analytics-card-interactive {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease !important;
+}
+
+.rakshak-analytics-page .analytics-card-interactive:hover {
+  transform: translateY(-4px) scale(1.004) !important;
+  box-shadow: 0 24px 48px -10px rgba(0, 0, 0, 0.35), 0 0 25px -2px rgba(211, 152, 88, 0.3) !important;
+  border-color: rgba(211, 152, 88, 0.6) !important;
+}
+
+.rakshak-analytics-page .analytics-card-interactive::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: rotate(25deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.rakshak-analytics-page .analytics-card-interactive:hover::after {
+  opacity: 1;
+  animation: analytics-sweep 1.2s ease-in-out;
+}
+
+.rakshak-analytics-page .analytics-kpi-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease !important;
+}
+
+.rakshak-analytics-page .analytics-kpi-card:hover {
+  transform: translateY(-3px) scale(1.025) !important;
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.3), 0 0 15px rgba(211, 152, 88, 0.2) !important;
+  background-color: rgba(211, 152, 88, 0.14) !important;
+  border-color: rgba(211, 152, 88, 0.4) !important;
+}
+
+.rakshak-analytics-page .analytics-icon-animate {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rakshak-analytics-page .analytics-card-interactive:hover .analytics-icon-animate {
+  transform: scale(1.15) rotate(6deg);
+}
+
+/* ==========================================================================
+   INCIDENT ARCHIVE / HISTORY PAGE: SCOPED PALATINO LINOTYPE & LIGHTING SLIDE
+   ========================================================================== */
+
+.rakshak-incident-archive-page,
+.rakshak-incident-nav {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif !important;
+}
+
+.rakshak-incident-archive-page *:not([class*="lucide"]):not(svg):not(path),
+.rakshak-incident-nav *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif !important;
+}
+
+/* CRITICAL labels on Incident Archive */
+.rakshak-incident-archive-page [class*="critical"],
+.rakshak-incident-archive-page .badge-critical,
+.rakshak-incident-archive-page [data-severity="critical"] {
+  color: #EF4444 !important;
+  font-weight: 700 !important;
+}
+
+/* Lighting Slide / Light Sweep Animation for Incident History Cards */
+@keyframes archive-light-sweep {
+  0% {
+    transform: translateX(-140%) rotate(25deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.15;
+  }
+  80% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translateX(280%) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* Ambient Moving Background Light Blobs for Incident History */
+@keyframes archive-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(55px, -40px) scale(1.08); }
+  66% { transform: translate(-35px, 30px) scale(0.94); }
+}
+
+@keyframes archive-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40% { transform: translate(-50px, 55px) scale(1.12); }
+  75% { transform: translate(40px, -25px) scale(0.9); }
+}
+
+@keyframes archive-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, 40px) scale(1.06); }
+}
+
+@keyframes archive-glow-pulse {
+  0%, 100% { opacity: 0.2; filter: blur(60px); }
+  50% { opacity: 0.4; filter: blur(80px); }
+}
+
+@keyframes archive-card-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rakshak-incident-archive-page .archive-blob-1 {
+  animation: archive-drift-1 18s ease-in-out infinite, archive-glow-pulse 8s ease-in-out infinite;
+}
+
+.rakshak-incident-archive-page .archive-blob-2 {
+  animation: archive-drift-2 22s ease-in-out infinite, archive-glow-pulse 10s ease-in-out infinite;
+}
+
+.rakshak-incident-archive-page .archive-blob-3 {
+  animation: archive-drift-3 16s ease-in-out infinite, archive-glow-pulse 7s ease-in-out infinite;
+}
+
+.rakshak-incident-archive-page .archive-stagger-card {
+  animation: archive-card-entrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.rakshak-incident-archive-page .archive-icon-animate {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+}
+
+.rakshak-incident-archive-page .archive-photo-card:hover .archive-icon-animate,
+.rakshak-incident-archive-page .liquid-glass:hover .archive-icon-animate {
+  transform: scale(1.14) rotate(5deg);
+  filter: drop-shadow(0 0 8px rgba(211, 152, 88, 0.45));
+}
+
+.rakshak-incident-archive-page .liquid-glass,
+.rakshak-incident-archive-page .archive-photo-card,
+.rakshak-incident-archive-page .rakshak-secondary-liquid-nav {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease !important;
+}
+
+/* Soft warm light sweep reflection pseudo-element (#D39858 tone) */
+.rakshak-incident-archive-page .liquid-glass::after,
+.rakshak-incident-archive-page .archive-photo-card::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 45%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(211, 152, 88, 0.04) 20%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(211, 152, 88, 0.04) 80%,
+    transparent 100%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.rakshak-incident-archive-page .liquid-glass:hover::after,
+.rakshak-incident-archive-page .archive-photo-card:hover::after {
+  opacity: 1;
+  animation: archive-light-sweep 1.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ==========================================================================
+   ALERTS PAGE: SCOPED PALATINO LINOTYPE & VISUAL / ANIMATION SUITE
+   ========================================================================== */
+
+.rakshak-alerts-page,
+.rakshak-alerts-nav {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif !important;
+}
+
+.rakshak-alerts-page *:not([class*="lucide"]):not(svg):not(path),
+.rakshak-alerts-nav *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif !important;
+}
+
+/* Bold Headings and Important Statuses on Alerts Page */
+.rakshak-alerts-page h1,
+.rakshak-alerts-page h2,
+.rakshak-alerts-page h3,
+.rakshak-alerts-page .font-black,
+.rakshak-alerts-page .font-extrabold {
+  font-weight: 700 !important;
+}
+
+/* CRITICAL labels on Alerts Page: Dark Red #991B1B & Bold */
+.rakshak-alerts-page [class*="critical"],
+.rakshak-alerts-page .badge-critical,
+.rakshak-alerts-page [data-severity="critical"] {
+  color: #991B1B !important;
+  font-weight: 700 !important;
+}
+
+/* 1. Emergency Bell Notification & Shake Animation */
+@keyframes alertBellPulse {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  15% {
+    transform: rotate(-7deg) scale(1.03);
+  }
+  30% {
+    transform: rotate(7deg) scale(1.03);
+  }
+  45% {
+    transform: rotate(-4deg);
+  }
+  60% {
+    transform: rotate(4deg);
+  }
+}
+
+.alert-bell-animated {
+  animation: alertBellPulse 3.5s ease-in-out infinite;
+  transform-origin: top center;
+  display: inline-block;
+}
+
+/* 2. Priority Flag Subtle Wave & Pulse Animation */
+@keyframes alertFlagWave {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-6deg) scale(1.04);
+  }
+  75% {
+    transform: rotate(4deg) scale(0.98);
+  }
+}
+
+.alert-flag-animated {
+  animation: alertFlagWave 3s ease-in-out infinite;
+  transform-origin: bottom left;
+  display: inline-block;
+}
+
+/* 3. Ambient Moving Background Light Blobs for Alerts Page */
+@keyframes alerts-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -35px) scale(1.08); }
+  66% { transform: translate(-30px, 25px) scale(0.95); }
+}
+
+@keyframes alerts-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40% { transform: translate(-45px, 50px) scale(1.1); }
+  75% { transform: translate(35px, -20px) scale(0.92); }
+}
+
+@keyframes alerts-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(25px, 35px) scale(1.05); }
+}
+
+.rakshak-alerts-page .alerts-blob-1 {
+  animation: alerts-drift-1 18s ease-in-out infinite, archive-glow-pulse 8s ease-in-out infinite;
+}
+
+.rakshak-alerts-page .alerts-blob-2 {
+  animation: alerts-drift-2 22s ease-in-out infinite, archive-glow-pulse 10s ease-in-out infinite;
+}
+
+.rakshak-alerts-page .alerts-blob-3 {
+  animation: alerts-drift-3 16s ease-in-out infinite, archive-glow-pulse 7s ease-in-out infinite;
+}
+
+/* 4. Staggered Alert Card Entrance */
+.rakshak-alerts-page .alert-stagger-card {
+  animation: archive-card-entrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* 5. Lighting Slide / Light Sweep Effect for Alerts Cards & Containers */
+@keyframes alert-light-sweep {
+  0% {
+    transform: translateX(-140%) rotate(25deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.26;
+  }
+  50% {
+    opacity: 0.14;
+  }
+  80% {
+    opacity: 0.26;
+  }
+  100% {
+    transform: translateX(280%) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+.rakshak-alerts-page .liquid-glass,
+.rakshak-alerts-page .rakshak-liquid-nav,
+.rakshak-alerts-page .alert-stagger-card > div {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease !important;
+}
+
+/* Soft warm light sweep reflection pseudo-element (#D39858 tone) */
+.rakshak-alerts-page .liquid-glass::after,
+.rakshak-alerts-page .rakshak-liquid-nav::after,
+.rakshak-alerts-page .alert-stagger-card > div::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 45%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(211, 152, 88, 0.04) 20%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(211, 152, 88, 0.04) 80%,
+    transparent 100%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.rakshak-alerts-page .liquid-glass:hover::after,
+.rakshak-alerts-page .rakshak-liquid-nav:hover::after,
+.rakshak-alerts-page .alert-stagger-card > div:hover::after {
+  opacity: 1;
+  animation: alert-light-sweep 1.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ==========================================================================
+   FUTURISTIC RADAR SCAN & CYBER-HUD ANIMATION SUITE (ALERTS PAGE)
+   ========================================================================== */
+
+/* 1. Sonar Radar Pulse Expanding Waves */
+@keyframes sonarPingWave {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.cyber-sonar-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(22, 101, 52, 0.7);
+  pointer-events: none;
+  animation: sonarPingWave 2.2s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+
+/* 3. Cyber-HUD Card Interactive Glow & Holographic Accents */
+@keyframes cyberHudBorder {
+  0%, 100% {
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(211, 152, 88, 0.15);
+  }
+  50% {
+    box-shadow: 0 8px 28px -2px rgba(133, 67, 30, 0.35), 0 0 12px 1px rgba(211, 152, 88, 0.35);
+  }
+}
+
+.rakshak-alerts-page .alert-stagger-card > div:hover {
+  animation: cyberHudBorder 2.5s ease-in-out infinite alternate;
+  border-color: rgba(211, 152, 88, 0.6) !important;
+}
+
+/* 4. Background Cyber Grid Mesh Drift */
+@keyframes futuristicGridDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 48px 48px;
+  }
+}
+
+.rakshak-alerts-page .futuristic-cyber-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(211, 152, 88, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(211, 152, 88, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  z-index: 1;
+  animation: futuristicGridDrift 28s linear infinite;
+  mask-image: radial-gradient(circle at 50% 50%, black 60%, transparent 95%);
+}
+
+/* 5. Futuristic Micro Glitch Pulse on Icon Hover */
+@keyframes cyberIconSpinGlitch {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.12) rotate(-6deg); }
+  50% { transform: scale(1.08) rotate(6deg); }
+  75% { transform: scale(1.14) rotate(-3deg); }
+}
+
+/* ==========================================================================
+   MULTI-LANGUAGE FONT-FAMILY DYNAMIC ENGINE
+   ========================================================================== */
+
+/* Hindi / Marathi / Sanskrit / Nepali / Maithili / Dogri / Konkani / Bodo */
+html[data-lang="hi"], html[data-lang="mr"], html[data-lang="sa"], html[data-lang="ne"],
+html[data-lang="mai"], html[data-lang="doi"], html[data-lang="kok"], html[data-lang="brx"],
+[data-lang="hi"] *:not([class*="lucide"]):not(svg):not(path),
+[data-lang="mr"] *:not([class*="lucide"]):not(svg):not(path),
+[data-lang="sa"] *:not([class*="lucide"]):not(svg):not(path),
+[data-lang="ne"] *:not([class*="lucide"]):not(svg):not(path),
+[data-lang="mai"] *:not([class*="lucide"]):not(svg):not(path),
+[data-lang="doi"] *:not([class*="lucide"]):not(svg):not(path),
+[data-lang="kok"] *:not([class*="lucide"]):not(svg):not(path),
+[data-lang="brx"] *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Noto Sans Devanagari", "Palatino Linotype", Palatino, serif !important;
+}
+
+/* Odia */
+html[data-lang="or"],
+[data-lang="or"] *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Noto Sans Oriya", "Kalinga", "Palatino Linotype", serif !important;
+}
+
+/* Bengali / Assamese */
+html[data-lang="bn"], html[data-lang="as"],
+[data-lang="bn"] *:not([class*="lucide"]):not(svg):not(path),
+[data-lang="as"] *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Noto Sans Bengali", "Vrinda", "Palatino Linotype", serif !important;
+}
+
+/* Telugu */
+html[data-lang="te"],
+[data-lang="te"] *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Noto Sans Telugu", "Gautami", "Palatino Linotype", serif !important;
+}
+
+/* Tamil */
+html[data-lang="ta"],
+[data-lang="ta"] *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Noto Sans Tamil", "Latha", "Palatino Linotype", serif !important;
+}
+
+/* Gujarati */
+html[data-lang="gu"],
+[data-lang="gu"] *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Noto Sans Gujarati", "Shruti", "Palatino Linotype", serif !important;
+}
+
+/* Kannada */
+html[data-lang="kn"],
+[data-lang="kn"] *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Noto Sans Kannada", "Tunga", "Palatino Linotype", serif !important;
+}
+
+/* Malayalam */
+html[data-lang="ml"],
+[data-lang="ml"] *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Noto Sans Malayalam", "Kartika", "Palatino Linotype", serif !important;
+}
+
+/* Punjabi (Gurmukhi) */
+html[data-lang="pa"],
+[data-lang="pa"] *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Noto Sans Gurmukhi", "Raavi", "Palatino Linotype", serif !important;
+}
+
+/* Urdu / Arabic / Kashmiri / Sindhi */
+html[data-lang="ur"], html[data-lang="ar"], html[data-lang="ks"], html[data-lang="sd"],
+[data-lang="ur"] *:not([class*="lucide"]):not(svg):not(path),
+[data-lang="ar"] *:not([class*="lucide"]):not(svg):not(path),
+[data-lang="ks"] *:not([class*="lucide"]):not(svg):not(path),
+[data-lang="sd"] *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Noto Naskh Arabic", "Segoe UI", serif !important;
+}
+
+/* English / Default */
+html[data-lang="en"],
+[data-lang="en"] .rakshak-alerts-page,
+[data-lang="en"] .rakshak-hazards-page,
+[data-lang="en"] .rakshak-incident-archive-page {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif !important;
+}
+
+/* ==========================================================================
+   HAZARDS PAGE: SCOPED PALATINO LINOTYPE & VISUAL / ANIMATION SUITE
+   ========================================================================== */
+
+.rakshak-hazards-page {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif !important;
+}
+
+.rakshak-hazards-page *:not([class*="lucide"]):not(svg):not(path) {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif !important;
+}
+
+.rakshak-hazards-page h1,
+.rakshak-hazards-page h2,
+.rakshak-hazards-page h3,
+.rakshak-hazards-page .font-bold,
+.rakshak-hazards-page .font-black,
+.rakshak-hazards-page .font-extrabold {
+  font-weight: 700 !important;
+}
+
+/* 1. Ambient Moving Background Light Blobs */
+.rakshak-hazards-page .hazards-blob-1 {
+  animation: alerts-drift-1 19s ease-in-out infinite, archive-glow-pulse 8s ease-in-out infinite;
+}
+
+.rakshak-hazards-page .hazards-blob-2 {
+  animation: alerts-drift-2 23s ease-in-out infinite, archive-glow-pulse 10s ease-in-out infinite;
+}
+
+.rakshak-hazards-page .hazards-blob-3 {
+  animation: alerts-drift-3 17s ease-in-out infinite, archive-glow-pulse 7s ease-in-out infinite;
+}
+
+/* 2. Staggered Hazard Card Entrance */
+@keyframes hazard-card-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rakshak-hazards-page .hazard-stagger-card {
+  animation: hazard-card-entrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.rakshak-hazards-page .hazard-stagger-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: rgba(211, 152, 88, 0.6) !important;
+  box-shadow: 0 16px 36px -4px rgba(133, 67, 30, 0.35), 0 0 20px 1px rgba(211, 152, 88, 0.25) !important;
+}
+
+/* 3. Soft Warm Light Sweep Reflection (#D39858) */
+@keyframes hazard-light-sweep {
+  0% {
+    transform: translateX(-140%) rotate(25deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.24;
+  }
+  50% {
+    opacity: 0.12;
+  }
+  80% {
+    opacity: 0.24;
+  }
+  100% {
+    transform: translateX(280%) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+.rakshak-hazards-page .hazard-stagger-card::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 45%;
+  height: 220%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(211, 152, 88, 0.04) 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(211, 152, 88, 0.04) 80%,
+    transparent 100%
+  );
+  transform: rotate(25deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.rakshak-hazards-page .hazard-stagger-card:hover::after {
+  opacity: 1;
+  animation: hazard-light-sweep 1.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 4. Live Risk Pulsing Indicators */
+@keyframes hazardPulseCritical {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  50% { transform: scale(1.15); box-shadow: 0 0 12px 3px rgba(239, 68, 68, 0.5); }
+}
+
+@keyframes hazardPulseHigh {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.6); }
+  50% { transform: scale(1.1); box-shadow: 0 0 10px 2px rgba(249, 115, 22, 0.4); }
+}
+
+@keyframes hazardPulseModerate {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+  50% { transform: scale(1.06); box-shadow: 0 0 6px 1px rgba(245, 158, 11, 0.3); }
+}
+
+@keyframes hazardPulseLow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.hazard-live-pulse-critical {
+  animation: hazardPulseCritical 2s ease-in-out infinite;
+}
+
+.hazard-live-pulse-high {
+  animation: hazardPulseHigh 2.6s ease-in-out infinite;
+}
+
+.hazard-live-pulse-moderate {
+  animation: hazardPulseModerate 3.4s ease-in-out infinite;
+}
+
+.hazard-live-pulse-low {
+  animation: hazardPulseLow 4.2s ease-in-out infinite;
+}
+
+/* 5. Specialized Hazard Icon Animations */
+@keyframes hazardWaveMotion {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-2px) rotate(-3deg); }
+  75% { transform: translateY(2px) rotate(3deg); }
+}
+
+.hazard-icon-wave {
+  animation: hazardWaveMotion 3.8s ease-in-out infinite;
+}
+
+@keyframes hazardCycloneSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.hazard-icon-cyclone {
+  animation: hazardCycloneSpin 14s linear infinite;
+}
+
+@keyframes hazardQuakeVibe {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-1.5px, 1px); }
+  30% { transform: translate(1.5px, -1px); }
+  45% { transform: translate(-1px, -1px); }
+  60% { transform: translate(1px, 1px); }
+  75% { transform: translate(0, 0); }
+}
+
+.hazard-icon-quake {
+  animation: hazardQuakeVibe 3.2s ease-in-out infinite;
+}
+
+@keyframes hazardFireFlicker {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0.4)); }
+  35% { transform: scale(1.12) rotate(2deg); filter: drop-shadow(0 0 7px rgba(249, 115, 22, 0.7)); }
+  70% { transform: scale(0.96) rotate(-2deg); filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.5)); }
+}
+
+.hazard-icon-fire {
+  animation: hazardFireFlicker 2.8s ease-in-out infinite;
+}
+
+@keyframes hazardLandslideSlide {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(2px, 3px); }
+  70% { transform: translate(-1px, -1px); }
+}
+
+.hazard-icon-landslide {
+  animation: hazardLandslideSlide 4.2s ease-in-out infinite;
+}
+
+@keyframes hazardHeatShimmer {
+  0%, 100% { transform: scale(1) translateY(0); opacity: 0.9; }
+  50% { transform: scale(1.08) translateY(-2px); opacity: 1; filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6)); }
+}
+
+.hazard-icon-heat {
+  animation: hazardHeatShimmer 3s ease-in-out infinite;
+}
+
+@keyframes hazardLightningGlow {
+  0%, 88%, 100% { opacity: 0.85; transform: scale(1); }
+  92% { opacity: 1; transform: scale(1.18); filter: drop-shadow(0 0 9px #FACC15); }
+  96% { opacity: 0.9; transform: scale(1.04); }
+}
+
+.hazard-icon-lightning {
+  animation: hazardLightningGlow 3.5s ease-in-out infinite;
+}
+
+/* 6. Scoped Disaster Survival Guide Styling */
+.rakshak-survival-guide-page {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif;
+}
+
+.rakshak-survival-guide-page h1,
+.rakshak-survival-guide-page h2,
+.rakshak-survival-guide-page h3,
+.rakshak-survival-guide-page h4 {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", serif;
+  font-weight: 700;
+}
+
+/* Lightning Slide & Light Sweep Reveal */
+@keyframes lightningSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+    filter: brightness(1.25);
+  }
+  50% {
+    filter: brightness(1.4) drop-shadow(0 0 14px rgba(211, 152, 88, 0.45));
+  }
+  75% {
+    opacity: 0.98;
+    transform: translateY(-1px) scale(1.002);
+    filter: brightness(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes singleLightSweep {
+  0% {
+    transform: translateX(-160%) skewX(-25deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(280%) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
+@keyframes lightningBorderGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(211, 152, 88, 0.25), 0 4px 20px -2px rgba(133, 67, 30, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 0 1.5px rgba(255, 200, 120, 0.6), 0 0 16px 2px rgba(211, 152, 88, 0.35);
+  }
+}
+
+.animate-lightning-slide {
+  animation: lightningSlideIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.rakshak-single-sweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 15%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0.05) 85%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: singleLightSweep 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+  z-index: 25;
+}
+
+/* Hover lightning light streak on disaster cards */
+.lightning-card-interactive {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightning-card-interactive::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  transition: none;
+  z-index: 20;
+}
+
+.lightning-card-interactive:hover::after {
+  animation: singleLightSweep 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.lightning-card-interactive:active {
+  transform: scale(0.98);
+}
+
+/* 7. Gold-Plated Champagne / Antique Gold Alert Cards (Dashboard National Alerts) */
+@keyframes goldMetalSweep {
+  0% {
+    transform: translateX(-160%) skewX(-25deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.55;
+  }
+  75% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(280%) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
+.rakshak-gold-alert-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #E8C89A 0%, #D49D60 48%, #BA7B3C 100%);
+  border: 1px solid rgba(133, 67, 30, 0.45);
+  box-shadow: inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.5), 0 4px 18px -2px rgba(80, 40, 10, 0.25);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rakshak-gold-alert-card:hover {
+  border-color: rgba(133, 67, 30, 0.7);
+  box-shadow: inset 0 1px 2px 0 rgba(255, 255, 255, 0.65), 0 8px 24px -4px rgba(80, 40, 10, 0.35);
+  transform: translateY(-2px);
+}
+
+.rakshak-gold-alert-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0.05) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+  transform: skewX(-25deg);
+  animation: goldMetalSweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  z-index: 10;
+}
+
+/* ─── LIVE MAP: Active Alerts Cards ONLY — Real Gold-Plated Finish & Lightning Slide ─── */
+@keyframes liveMapLightningSweep {
+  0% {
+    transform: translateX(-160%) skewX(-25deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(260%) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
+.live-map-gold-alert-card {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(
+    135deg,
+    #FFF4E5 0%,
+    #F5DEBE 22%,
+    #E8B478 55%,
+    #D39858 85%,
+    #BA7B3C 100%
+  ) !important;
+  border: 1px solid rgba(133, 67, 30, 0.55) !important;
+  box-shadow: 
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1.5px 2px 0 rgba(133, 67, 30, 0.2),
+    0 4px 12px -1px rgba(133, 67, 30, 0.28) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: transform, box-shadow;
+}
+
+.live-map-gold-alert-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.95) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 12;
+}
+
+.live-map-gold-alert-card::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 20%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 240, 200, 0.5) 75%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-25deg);
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+}
+
+.live-map-gold-alert-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(133, 67, 30, 0.85) !important;
+  box-shadow: 
+    inset 0 1.5px 2.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px 0 rgba(133, 67, 30, 0.3),
+    0 8px 24px -2px rgba(133, 67, 30, 0.38) !important;
+}
+
+.live-map-gold-alert-card:hover::after {
+  animation: liveMapLightningSweep 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.live-map-gold-alert-card.is-selected {
+  border: 2px solid #85431E !important;
+  background: linear-gradient(
+    135deg,
+    #FFFFFF 0%,
+    #FFF4E5 25%,
+    #E8B478 65%,
+    #D39858 100%
+  ) !important;
+  box-shadow: 
+    inset 0 2px 3px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -2px 3px 0 rgba(133, 67, 30, 0.35),
+    0 6px 20px 0 rgba(133, 67, 30, 0.45) !important;
+}
+
+/* Print optimizations for Survival Guide */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .rakshak-liquid-nav,
+  aside,
+  nav,
+  button,
+  .futuristic-cyber-grid,
+  .rakshak-single-sweep,
+  .rakshak-gold-alert-card::after {
+    display: none !important;
+  }
+  .rakshak-survival-guide-page {
+    padding: 0 !important;
+  }
+}
+
+/* ─── MapLibre Full-Width Container & WebGL Canvas Fill ─── */
+.maplibregl-map {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+}
+
+.maplibregl-canvas-container {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+}
+
+.maplibregl-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  outline: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FOREST FIRES SECTION — PROPER DASHBOARD GOLD-PLATED METALLIC FINISH
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Golden Lightning-Slide & Ambient Shimmer Keyframes ── */
+@keyframes forestFireGoldSweep {
+  0% {
+    transform: translateX(-160%) skewX(-25deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(240%) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
+/* ── Forest Fire Gold Panel / Container ── */
+.forest-fire-gold-panel {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(
+    135deg,
+    #E8C89A 0%,
+    #D49D60 48%,
+    #BA7B3C 100%
+  ) !important;
+  border: 1px solid rgba(133, 67, 30, 0.65) !important;
+  box-shadow:
+    inset 0 1.5px 2px 0 rgba(255, 230, 180, 0.55),
+    inset 0 -1.5px 2px 0 rgba(133, 67, 30, 0.3),
+    0 12px 32px -4px rgba(80, 40, 10, 0.32) !important;
+}
+
+.forest-fire-gold-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 235, 175, 0.8) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Forest Fire Gold Card & Stat ── */
+.forest-fire-gold-card {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(
+    135deg,
+    #E8C89A 0%,
+    #D49D60 48%,
+    #BA7B3C 100%
+  ) !important;
+  border: 1px solid rgba(133, 67, 30, 0.55) !important;
+  box-shadow:
+    inset 0 1.5px 2px 0 rgba(255, 230, 180, 0.55),
+    inset 0 -1.5px 2px 0 rgba(133, 67, 30, 0.25),
+    0 4px 16px -1px rgba(80, 40, 10, 0.25) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: transform, box-shadow;
+}
+
+.forest-fire-gold-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 235, 175, 0.8) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Golden Lightning-Slide Reflection ── */
+.forest-fire-gold-card::after,
+.forest-fire-gold-panel::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 220, 140, 0.15) 20%,
+    rgba(255, 215, 120, 0.65) 50%,
+    rgba(255, 195, 80, 0.35) 80%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-25deg);
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+}
+
+.forest-fire-gold-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(133, 67, 30, 0.85) !important;
+  box-shadow:
+    inset 0 1.5px 2.5px 0 rgba(255, 235, 190, 0.75),
+    inset 0 -1.5px 2px 0 rgba(133, 67, 30, 0.35),
+    0 8px 24px -2px rgba(80, 40, 10, 0.38) !important;
+}
+
+.forest-fire-gold-card:hover::after,
+.forest-fire-gold-panel:hover::after {
+  animation: forestFireGoldSweep 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* ── Forest Fire Inner Data Inset Box ── */
+.forest-fire-inner-box {
+  background: rgba(133, 67, 30, 0.22) !important;
+  border: 1px solid rgba(133, 67, 30, 0.45) !important;
+  box-shadow: inset 0 1px 2px rgba(133, 67, 30, 0.2) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   INFRASTRUCTURE SECTION — PROPER DASHBOARD GOLD-PLATED METALLIC FINISH
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Golden Lightning-Slide Keyframes ── */
+@keyframes infraGoldSweep {
+  0% {
+    transform: translateX(-160%) skewX(-25deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(240%) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
+/* ── Infrastructure Gold Panel / Header / Radar / Map Container ── */
+.infrastructure-gold-panel {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(
+    135deg,
+    #E8C89A 0%,
+    #D49D60 48%,
+    #BA7B3C 100%
+  ) !important;
+  border: 1px solid rgba(133, 67, 30, 0.65) !important;
+  box-shadow:
+    inset 0 1.5px 2px 0 rgba(255, 230, 180, 0.55),
+    inset 0 -1.5px 2px 0 rgba(133, 67, 30, 0.3),
+    0 12px 32px -4px rgba(80, 40, 10, 0.32) !important;
+}
+
+.infrastructure-gold-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 235, 175, 0.8) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Infrastructure Gold Card ── */
+.infrastructure-gold-card {
+  position: relative !important;
+  overflow: hidden !important;
+  background: linear-gradient(
+    135deg,
+    #E8C89A 0%,
+    #D49D60 48%,
+    #BA7B3C 100%
+  ) !important;
+  border: 1px solid rgba(133, 67, 30, 0.55) !important;
+  box-shadow:
+    inset 0 1.5px 2px 0 rgba(255, 230, 180, 0.55),
+    inset 0 -1.5px 2px 0 rgba(133, 67, 30, 0.25),
+    0 4px 16px -1px rgba(80, 40, 10, 0.25) !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: transform, box-shadow;
+}
+
+.infrastructure-gold-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 235, 175, 0.8) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* ── Golden Lightning-Slide Reflection ── */
+.infrastructure-gold-card::after,
+.infrastructure-gold-panel::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 220, 140, 0.15) 20%,
+    rgba(255, 215, 120, 0.65) 50%,
+    rgba(255, 195, 80, 0.35) 80%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-25deg);
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+}
+
+.infrastructure-gold-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(133, 67, 30, 0.85) !important;
+  box-shadow:
+    inset 0 1.5px 2.5px 0 rgba(255, 235, 190, 0.75),
+    inset 0 -1.5px 2px 0 rgba(133, 67, 30, 0.35),
+    0 8px 24px -2px rgba(80, 40, 10, 0.38) !important;
+}
+
+.infrastructure-gold-card:hover::after,
+.infrastructure-gold-panel:hover::after {
+  animation: infraGoldSweep 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* ── Infrastructure Inset Data Box ── */
+.infrastructure-inner-box {
+  background: rgba(133, 67, 30, 0.22) !important;
+  border: 1px solid rgba(133, 67, 30, 0.45) !important;
+  box-shadow: inset 0 1px 2px rgba(133, 67, 30, 0.2) !important;
+}
+
+
+
+
+

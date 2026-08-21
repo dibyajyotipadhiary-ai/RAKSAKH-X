@@ -1,0 +1,2 @@
+// Seismic feature placeholder
+export {};

@@ -1,0 +1,226 @@
+/* =========================================================================
+   RAKSHAK-X : APPLE-STYLE FULL GOLD-PLATED HELP & GETTING STARTED GUIDE
+   ========================================================================= */
+
+@keyframes helpGuideBackdropIn {
+  0% {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+@keyframes helpGuideModalScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.93) translateY(20px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.008) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes helpGuideLightningEdge {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes helpGuideSlideForward {
+  0% {
+    opacity: 0;
+    transform: translateX(24px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes helpGuideSlideBackward {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes helpGuideLightSweep {
+  0% {
+    transform: translateX(-150%) skewX(-25deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.35;
+  }
+  60% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(250%) skewX(-25deg);
+    opacity: 0;
+  }
+}
+
+/* Backdrop */
+.help-guide-backdrop {
+  animation: helpGuideBackdropIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Main Panel */
+.help-guide-panel {
+  position: relative;
+  background: linear-gradient(135deg, #E8C89A 0%, #D49D60 48%, #BA7B3C 100%);
+  border: 1.5px solid rgba(133, 67, 30, 0.45);
+  box-shadow: 
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.7),
+    0 25px 65px -12px rgba(46, 18, 13, 0.7),
+    0 8px 24px -4px rgba(133, 67, 30, 0.35);
+  animation: helpGuideModalScaleIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle edge lightning gold border */
+.help-guide-panel::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 226, 190, 0.7),
+    rgba(133, 67, 30, 0.85),
+    rgba(255, 255, 255, 0.95),
+    rgba(211, 152, 88, 0.95),
+    rgba(133, 67, 30, 0.85),
+    rgba(255, 226, 190, 0.7)
+  );
+  background-size: 300% 300%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: helpGuideLightningEdge 7s ease infinite;
+  z-index: 20;
+}
+
+/* Metallic surface sweep */
+.help-guide-sweep {
+  position: absolute;
+  inset: -30% -50%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 20%,
+    rgba(255, 255, 255, 0.36) 50%,
+    rgba(255, 255, 255, 0.06) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: helpGuideLightSweep 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  z-index: 10;
+}
+
+/* Card Steps Transition Container */
+.help-step-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.help-step-container.slide-forward {
+  animation: helpGuideSlideForward 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.help-step-container.slide-backward {
+  animation: helpGuideSlideBackward 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Glass Feature Card */
+.help-glass-card {
+  position: relative;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(133, 67, 30, 0.35);
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 14px -2px rgba(80, 40, 10, 0.12), inset 0 1px 1.5px rgba(255, 255, 255, 0.6);
+}
+
+.help-glass-card:hover {
+  background: rgba(255, 255, 255, 0.42);
+  border-color: rgba(133, 67, 30, 0.65);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px -3px rgba(80, 40, 10, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.75);
+}
+
+/* Dark Command Card */
+.help-dark-card {
+  border: 1px solid rgba(133, 67, 30, 0.45);
+  background: #111111;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+/* Mock UI Navigation Callout */
+.help-mock-nav-pill {
+  border: 1px solid rgba(133, 67, 30, 0.4);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.help-mock-nav-pill.active {
+  background: #111111;
+  color: #FFFFFF;
+  border-color: #000000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Step Tab Header Pill */
+.help-step-tab {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(133, 67, 30, 0.35);
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+}
+
+.help-step-tab:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.help-step-tab.active {
+  background: #111111;
+  color: #FFFFFF !important;
+  border-color: #000000;
+  box-shadow: 0 6px 18px -3px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+.help-step-tab.active .help-step-tab-title {
+  color: #FFFFFF !important;
+}
+
+.help-step-tab.active .help-step-tab-badge {
+  background: rgba(211, 152, 88, 0.3);
+  color: #F7D2A4 !important;
+  border-color: rgba(211, 152, 88, 0.5);
+}

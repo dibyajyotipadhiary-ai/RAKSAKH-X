@@ -4,7 +4,7 @@ echo   Starting India Hazard Intelligence Platform (Rakshak-X)
 echo ========================================================
 echo.
 
-cd /d "%~dp0ZIP"
+cd /d "%~dp0"
 
 echo [1/2] Launching FastAPI Backend on http://localhost:8000 ...
 start "Rakshak-X Backend (FastAPI)" cmd /k "cd backend && .venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"

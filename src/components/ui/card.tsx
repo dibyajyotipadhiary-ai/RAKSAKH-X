@@ -82,12 +82,12 @@ export interface StatCardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const ICON_COLOR_CLASSES: Record<NonNullable<StatCardProps["iconColor"]>, string> = {
-  primary:  "bg-[#85431E]/30 text-[#D39858] border-[#D39858]/30 shadow-sm",
-  critical: "bg-severity-critical-bg text-severity-critical border-severity-critical-border",
-  high:     "bg-severity-high-bg text-severity-high border-severity-high-border",
-  moderate: "bg-severity-moderate-bg text-severity-moderate border-severity-moderate-border",
-  low:      "bg-severity-low-bg text-severity-low border-severity-low-border",
-  info:     "bg-[#85431E]/20 text-[#D39858] border-[#D39858]/25",
+  primary:  "bg-black text-[#E8C89A] border border-black/30 shadow-xs",
+  critical: "bg-red-600 text-white shadow-2xs",
+  high:     "bg-amber-700 text-white shadow-2xs",
+  moderate: "bg-black/10 text-black border border-black/25",
+  low:      "bg-emerald-800 text-white shadow-2xs",
+  info:     "bg-black/10 text-black border border-black/20",
 };
 
 function StatCard({

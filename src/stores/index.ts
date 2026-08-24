@@ -56,12 +56,15 @@ interface UiState {
   crisisCrewOpen: boolean;
   emergencySosOpen: boolean;
   helpGuideOpen: boolean;
+  simpleMode: boolean;
   setTheme: (theme: ThemeMode) => void;
   toggleSidebar: () => void;
   setSidebarMobileOpen: (open: boolean) => void;
   setCrisisCrewOpen: (open: boolean) => void;
   setEmergencySosOpen: (open: boolean) => void;
   setHelpGuideOpen: (open: boolean) => void;
+  setSimpleMode: (simple: boolean) => void;
+  toggleSimpleMode: () => void;
 }
 
 export const useUiStore = create<UiState>()(
@@ -74,6 +77,7 @@ export const useUiStore = create<UiState>()(
         crisisCrewOpen: false,
         emergencySosOpen: false,
         helpGuideOpen: false,
+        simpleMode: false,
 
         setTheme: (theme) => set({ theme }, false, "setTheme"),
 
@@ -95,8 +99,21 @@ export const useUiStore = create<UiState>()(
 
         setHelpGuideOpen: (helpGuideOpen) =>
           set({ helpGuideOpen }, false, "setHelpGuideOpen"),
+
+        setSimpleMode: (simpleMode) =>
+          set({ simpleMode }, false, "setSimpleMode"),
+
+        toggleSimpleMode: () =>
+          set((state) => ({ simpleMode: !state.simpleMode }), false, "toggleSimpleMode"),
       }),
-      { name: "ihi-ui", partialize: (state) => ({ theme: state.theme, sidebarCollapsed: state.sidebarCollapsed }) },
+      {
+        name: "ihi-ui",
+        partialize: (state) => ({
+          theme: state.theme,
+          sidebarCollapsed: state.sidebarCollapsed,
+          simpleMode: state.simpleMode,
+        }),
+      },
     ),
     { name: "UiStore" },
   ),
@@ -158,7 +175,9 @@ export const useAlertsStore = create<AlertsState>()(
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Location Store
+// Location Store & Voice Store
 // ─────────────────────────────────────────────────────────────────────────────
 export * from "./locationStore";
+export * from "./voiceStore";
+
 

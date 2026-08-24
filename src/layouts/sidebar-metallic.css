@@ -1,0 +1,102 @@
+/* =========================================================================
+   RAKSHAK-X SIDEBAR — PREMIUM WHISKEY-SOUR AMBER-GOLD DESIGN SYSTEM
+   Background Gradient: #E5C192 0% -> #D5A36A 48% -> #C2894D 100%
+   Typography: Palatino Linotype (#000000 / #24130A)
+   ========================================================================= */
+
+.rakshak-metallic-sidebar {
+  background: linear-gradient(180deg, #E5C192 0%, #D5A36A 48%, #C2894D 100%);
+  border-right: 1px solid rgba(80, 40, 15, 0.2);
+  box-shadow: 
+    4px 0 20px rgba(80, 40, 15, 0.12),
+    inset -1px 0 1.5px rgba(255, 255, 255, 0.4);
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+}
+
+/* Nav Item Base */
+.rakshak-nav-item {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #24130A;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+}
+
+/* Golden Metallic Light Sweep Animation on Hover */
+.rakshak-nav-item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.25) 20%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.8) 65%,
+    rgba(255, 255, 255, 0.3) 80%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.rakshak-nav-item:hover::after {
+  opacity: 1;
+  animation: gold-metallic-sweep 0.75s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes gold-metallic-sweep {
+  0% {
+    left: -120%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+/* Nav Item Hover State */
+.rakshak-nav-item:hover {
+  background: rgba(255, 255, 255, 0.35);
+  border-color: rgba(80, 40, 15, 0.2);
+  color: #000000;
+  transform: translateX(2px);
+  box-shadow: 
+    0 2px 8px rgba(80, 40, 15, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* Nav Item Active State: Elevated Whiskey Sour surface + Black Text */
+.rakshak-nav-item.is-active {
+  background: linear-gradient(135deg, #FFF6EB 0%, #F3DFCA 50%, #E5C192 100%);
+  border: 1px solid #C2894D;
+  color: #000000;
+  box-shadow: 
+    0 3px 12px rgba(80, 40, 15, 0.18),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+
+/* Section Header Typography */
+.rakshak-section-header {
+  color: #24130A;
+  letter-spacing: 0.12em;
+  font-size: 0.65rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .rakshak-nav-item::after {
+    animation: none !important;
+  }
+  .rakshak-nav-item:hover {
+    transform: none !important;
+  }
+}

@@ -27,11 +27,11 @@ export function LiveMapLoadingState({ onComplete }: LiveMapLoadingStateProps) {
   ];
 
   React.useEffect(() => {
-    const t1 = setTimeout(() => setStage(1), 600);
-    const t2 = setTimeout(() => setStage(2), 1200);
+    const t1 = setTimeout(() => setStage(1), 500);
+    const t2 = setTimeout(() => setStage(2), 1000);
     const t3 = setTimeout(() => {
       onComplete?.();
-    }, 1800);
+    }, 1500);
 
     return () => {
       clearTimeout(t1);
@@ -43,27 +43,30 @@ export function LiveMapLoadingState({ onComplete }: LiveMapLoadingStateProps) {
   const CurrentIcon = stages[stage]?.icon || Radio;
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[520px] w-full rounded-3xl border border-[#85431E]/60 bg-gradient-to-b from-[#E8B478] via-[#D39858] to-[#BA7B3C] p-8 shadow-[inset_0_1px_2px_rgba(255,255,255,0.6),0_16px_36px_rgba(133,67,30,0.35)] backdrop-blur-xl text-center">
+    <div
+      className="flex flex-col items-center justify-center min-h-[520px] w-full rounded-3xl border border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] p-8 shadow-2xl text-center select-none text-black"
+      style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
+    >
       {/* Gold-Plated Icon Sphere */}
-      <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-[#85431E]/70 bg-gradient-to-br from-[#FFF4E5] via-[#E8B478] to-[#D39858] shadow-[inset_0_1px_2px_rgba(255,255,255,0.8),0_6px_16px_rgba(133,67,30,0.3)]">
-        <CurrentIcon className="h-10 w-10 text-black animate-pulse stroke-[2.5]" />
+      <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-black/30 bg-gradient-to-b from-[#E8C89A]/50 via-[#D49D60]/50 to-[#BA7B3C]/50 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.4),0_6px_16px_rgba(80,40,15,0.15)] backdrop-blur-md">
+        <CurrentIcon className="h-10 w-10 text-black animate-pulse stroke-[2.4]" />
         <span className="absolute -top-1 -right-1 flex h-4 w-4">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-600 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-4 w-4 bg-[#85431E]"></span>
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-black opacity-60"></span>
+          <span className="relative inline-flex rounded-full h-4 w-4 bg-black"></span>
         </span>
       </div>
 
       <h3 className="text-sm sm:text-base font-black tracking-widest text-black uppercase mb-2">
         {stages[stage]?.title}
       </h3>
-      <p className="text-xs font-bold text-black/80 mb-6">
+      <p className="text-xs font-bold text-black/85 mb-6">
         {stages[stage]?.detail}
       </p>
 
-      {/* Gold-Plated Progress Bar */}
-      <div className="w-64 max-w-full h-2.5 rounded-full bg-[#BA7B3C]/50 overflow-hidden border border-[#85431E]/60 p-0.5 shadow-inner">
+      {/* Gold Progress Bar */}
+      <div className="w-64 max-w-full h-3 rounded-full bg-black/15 overflow-hidden border border-black/30 p-0.5 shadow-inner">
         <div
-          className="h-full bg-gradient-to-r from-[#FFF4E5] via-[#E8B478] to-[#85431E] transition-all duration-500 rounded-full shadow-xs"
+          className="h-full bg-gradient-to-r from-black via-[#85431E] to-[#BA7B3C] transition-all duration-500 rounded-full shadow-xs"
           style={{ width: `${((stage + 1) / 3) * 100}%` }}
         />
       </div>

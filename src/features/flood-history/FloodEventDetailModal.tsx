@@ -35,8 +35,6 @@ export function FloodEventDetailModal({
   isOpen,
   onClose,
 }: FloodEventDetailModalProps) {
-  if (!event) return null;
-
   const formattedDate = React.useMemo(() => {
     if (!event?.event_date) return "Historical Record";
     try {
@@ -49,6 +47,8 @@ export function FloodEventDetailModal({
       return String(event.event_date);
     }
   }, [event?.event_date]);
+
+  if (!event) return null;
 
   const locationDisplay = [event?.city, event?.district, event?.state, event?.country]
     .filter(Boolean)

@@ -1,6 +1,7 @@
 /* ==========================================================================
-   RAKSHAK-X APPLE LIQUID GLASS NAVBAR STYLES (NORMAL LIGHT WHISKEY SOUR THEME)
-   Colors: Whiskey Sour #D39858 Base, Burnt Coffee #34150F, Honey Garlic #85431E
+   RAKSHAK-X LIQUID GLASS NAVBAR STYLES (OPAQUE GOLD METALLIC WHISKEY SOUR)
+   Base Palette: #E8C89A 0% → #D49D60 48% → #BA7B3C 100%
+   Font: Palatino Linotype | Text: Solid Black (#000000)
    ========================================================================== */
 
 /* Main Liquid Glass Navbar Container */
@@ -10,38 +11,37 @@
   align-items: center;
   justify-content: space-between;
   border-radius: 1.5rem;
-  padding: 0.6rem 0.9rem;
-  background: #D39858;
-  background: linear-gradient(135deg, #E8B478 0%, #D39858 50%, #C28243 100%);
-  backdrop-filter: blur(24px) saturate(190%);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
-  border: 1px solid rgba(133, 67, 30, 0.4);
+  padding: 0.5rem 0.85rem;
+  background: linear-gradient(135deg, #E8C89A 0%, #D49D60 48%, #BA7B3C 100%);
+  border: 1px solid rgba(0, 0, 0, 0.25);
   box-shadow: 
-    0 16px 36px -6px rgba(133, 67, 30, 0.35),
-    0 4px 12px -2px rgba(133, 67, 30, 0.25),
-    inset 0 1px 2px 0 rgba(255, 255, 255, 0.6),
-    inset 0 -1px 1px 0 rgba(133, 67, 30, 0.3);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    0 14px 32px -6px rgba(133, 67, 30, 0.22),
+    0 4px 10px -2px rgba(133, 67, 30, 0.12),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.15);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
   user-select: none;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
   z-index: 20;
 }
 
 @media (min-width: 1200px) {
   .rakshak-liquid-nav {
-    border-radius: 9999px;
+    border-radius: 1.5rem;
   }
 }
 
 .rakshak-liquid-nav:hover {
-  border-color: #85431E;
+  border-color: rgba(0, 0, 0, 0.4);
   box-shadow: 
-    0 20px 42px -6px rgba(133, 67, 30, 0.45),
-    0 6px 16px -2px rgba(133, 67, 30, 0.35),
-    inset 0 1px 2px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -1px 1px 0 rgba(133, 67, 30, 0.4);
+    0 18px 38px -6px rgba(133, 67, 30, 0.28),
+    0 5px 14px -2px rgba(133, 67, 30, 0.18),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.2);
 }
 
-/* Mouse-Following Specular Glare (Clipped inside Glare Overlay) */
+/* Mouse-Following Specular Glare */
 .rakshak-mouse-glare {
   position: absolute;
   inset: 0;
@@ -58,7 +58,7 @@
   height: 240px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, rgba(211, 152, 88, 0.15) 40%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, rgba(212, 157, 96, 0.2) 40%, transparent 70%);
   pointer-events: none;
   transition: transform 0.06s linear, opacity 0.3s ease;
   mix-blend-mode: overlay;
@@ -77,29 +77,30 @@
   z-index: 2;
 }
 
-/* Fluid Spring Active Navigation Pill */
+/* Solid Brushed Gold Navigation Track */
 .rakshak-pill-track {
   position: relative;
   display: flex;
   align-items: center;
-  border-radius: 9999px;
-  background: rgba(232, 180, 120, 0.35);
-  border: 1px solid rgba(133, 67, 30, 0.45);
-  padding: 0.25rem;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  padding: 0.2rem;
   z-index: 5;
-  box-shadow: inset 0 2px 4px rgba(133, 67, 30, 0.25);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
+/* Solid Metallic Gold Active Sliding Pill */
 .rakshak-active-pill {
   position: absolute;
-  top: 0.25rem;
-  bottom: 0.25rem;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #FFF4E5 0%, #E8B478 50%, #D39858 100%);
-  border: 1px solid rgba(133, 67, 30, 0.6);
+  top: 0.2rem;
+  bottom: 0.2rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #E8C89A 0%, #D49D60 50%, #BA7B3C 100%);
+  border: 1.5px solid #000000;
   box-shadow: 
-    0 2px 8px rgba(133, 67, 30, 0.25),
-    inset 0 1px 2px 0 rgba(255, 255, 255, 0.8);
+    0 2px 6px rgba(0, 0, 0, 0.15),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.7);
   transition: left 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
               width 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
               opacity 0.25s ease;
@@ -113,13 +114,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: 9999px;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.75rem;
   font-size: 0.8125rem;
   font-weight: 900;
   letter-spacing: 0.02em;
   color: #000000;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -135,7 +137,7 @@
 }
 
 .rakshak-nav-btn:active {
-  transform: scale(0.92) translateY(0);
+  transform: scale(0.94) translateY(0);
 }
 
 .rakshak-nav-btn.active {
@@ -149,7 +151,7 @@
 }
 
 .rakshak-nav-btn:hover svg {
-  transform: scale(1.12);
+  transform: scale(1.1);
 }
 
 /* Compact pill for smaller buttons / action items */
@@ -160,39 +162,39 @@
   justify-content: center;
   height: 2.25rem;
   padding: 0 0.75rem;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #FFF4E5 0%, #E8B478 50%, #D39858 100%);
-  border: 1px solid rgba(133, 67, 30, 0.6);
+  border-radius: 0.875rem;
+  background: linear-gradient(135deg, #E8C89A 0%, #D49D60 50%, #BA7B3C 100%);
+  border: 1px solid rgba(0, 0, 0, 0.25);
   color: #000000;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
   font-size: 0.75rem;
   font-weight: 900;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
   box-shadow: 
-    0 2px 6px rgba(133, 67, 30, 0.2),
+    0 2px 5px rgba(0, 0, 0, 0.08),
     inset 0 1px 1px rgba(255, 255, 255, 0.7);
 }
 
 .rakshak-action-btn:hover {
-  background: linear-gradient(135deg, #FFFFFF 0%, #F5CE9F 50%, #E2A769 100%);
-  border-color: #85431E;
+  border-color: rgba(0, 0, 0, 0.45);
   color: #000000;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(133, 67, 30, 0.3);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
 .rakshak-action-btn:active {
-  transform: scale(0.92);
+  transform: scale(0.94);
 }
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .rakshak-liquid-nav {
-    padding: 0.5rem 0.6rem;
+    padding: 0.45rem 0.55rem;
     border-radius: 1.25rem;
   }
   .rakshak-nav-btn {
-    padding: 0.35rem 0.55rem;
+    padding: 0.3rem 0.5rem;
     font-size: 0.75rem;
   }
 }
@@ -200,15 +202,12 @@
 /* Secondary Liquid Glass Control Bar */
 .rakshak-secondary-liquid-nav {
   position: relative;
-  background: #D39858;
-  background: linear-gradient(135deg, #E8B478 0%, #D39858 50%, #C28243 100%);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(133, 67, 30, 0.35);
+  background: linear-gradient(135deg, #E8C89A 0%, #D49D60 48%, #BA7B3C 100%);
+  border: 1px solid rgba(0, 0, 0, 0.2);
   box-shadow: 
-    0 12px 30px -6px rgba(133, 67, 30, 0.3),
-    inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    0 12px 30px -6px rgba(133, 67, 30, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
   transition: all 0.25s ease;
 }
-
-

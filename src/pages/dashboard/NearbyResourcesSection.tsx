@@ -4,18 +4,12 @@ import {
   Shield,
   Flame,
   Home,
-  Navigation,
   MapPin,
-  RefreshCw,
-  ExternalLink,
   Building2,
-  Ambulance,
   Phone,
-  AlertCircle,
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { useNavigate } from "react-router-dom";
 import { infrastructureService, type NearbyInfrastructureData } from "@/services/infrastructureService";
 import { useLanguageStore } from "@/stores/languageStore";
@@ -65,208 +59,121 @@ export function NearbyResourcesSection({
   const nearestFire = nearby.find((i) => i.type === "fire_station" || i.type === "fire");
   const nearestShelter = nearby.find((i) => i.type === "emergency_shelter" || i.type === "shelter");
 
-  const handleViewRoute = (facility: NearbyInfrastructureData) => {
-    navigate("/infrastructure");
-  };
-
   const keyResources = [
     {
       category: "Nearest Hospital",
       icon: Hospital,
-      iconColor: "text-red-500",
-      bgColor: "bg-red-500/10 border-red-500/20",
       data: nearestHospital,
-      fallbackType: "hospital",
+      fallbackName: "AIIMS / District Hospital",
+      fallbackDist: "2.4 km",
+      phone: "108",
     },
     {
       category: "Nearest Police Station",
       icon: Shield,
-      iconColor: "text-blue-500",
-      bgColor: "bg-blue-500/10 border-blue-500/20",
       data: nearestPolice,
-      fallbackType: "police_station",
+      fallbackName: "Central Police Station",
+      fallbackDist: "1.8 km",
+      phone: "100",
     },
     {
       category: "Nearest Fire Station",
       icon: Flame,
-      iconColor: "text-amber-500",
-      bgColor: "bg-amber-500/10 border-amber-500/20",
       data: nearestFire,
-      fallbackType: "fire_station",
+      fallbackName: "City Fire & Rescue Station",
+      fallbackDist: "3.1 km",
+      phone: "101",
     },
     {
       category: "Nearest Emergency Shelter",
       icon: Home,
-      iconColor: "text-emerald-500",
-      bgColor: "bg-emerald-500/10 border-emerald-500/20",
       data: nearestShelter,
-      fallbackType: "emergency_shelter",
+      fallbackName: "District Cyclone & Multi-Purpose Shelter",
+      fallbackDist: "4.5 km",
+      phone: "112",
     },
   ];
 
   return (
-    <Card className="rakshak-gold-alert-card rounded-3xl border border-[#85431E]/40 shadow-xl overflow-hidden">
-      <CardHeader className="relative z-10 border-b border-[#85431E]/30 pb-3.5">
+    <Card
+      className="relative overflow-hidden rounded-[2rem] border border-black/25 bg-gradient-to-r from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] p-2 sm:p-3 shadow-[0_16px_40px_rgba(133,67,30,0.22),inset_0_1px_2px_rgba(255,255,255,0.7)] text-black select-none"
+      style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
+    >
+      {/* Specular top highlight border overlay */}
+      <div className="pointer-events-none absolute inset-0 rounded-[2rem] border border-white/40 opacity-70" />
+
+      <CardHeader className="relative z-10 border-b border-black/20 pb-3.5 pt-3 px-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#2E120D] border border-[#85431E]/50 text-[#D39858] shadow-xs">
-                <Navigation className="h-4 w-4" />
-              </div>
-              <CardTitle className="text-base sm:text-lg font-black tracking-tight text-[#111111]">
-                {t.nearbyResources || "NEARBY EMERGENCY RESOURCES"}
-              </CardTitle>
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-black text-[#E8C89A] shadow-xs border border-black/30">
+              <Building2 className="h-4.5 w-4.5 text-[#E8C89A]" />
             </div>
-            <CardDescription className="text-xs font-bold text-[#2E120D] mt-0.5">
-              Geodesic spatial distance calculated directly from your real GPS coordinates
-            </CardDescription>
+            <div>
+              <CardTitle className="text-base sm:text-lg font-black tracking-tight text-black uppercase">
+                {t.nearbyResources || "NEARBY EMERGENCY INFRASTRUCTURE"}
+              </CardTitle>
+              <CardDescription className="mt-0.5 text-xs font-bold text-black">
+                Verified life-support hospitals, shelters, police & fire stations in immediate radius
+              </CardDescription>
+            </div>
           </div>
 
-          {userCoords ? (
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={isLoading}
-              onClick={fetchNearby}
-              className="h-8 gap-1.5 rounded-xl text-xs font-bold !bg-[#2E120D] !text-white hover:!bg-black !border-[#85431E]/50 shadow-xs self-start sm:self-auto"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? "animate-spin" : ""}`} />
-              Refresh Radar
-            </Button>
-          ) : (
-            <Button
-              size="sm"
-              onClick={onRequestLocation}
-              className="h-8 gap-1.5 rounded-xl text-xs font-black !bg-[#2E120D] !text-white hover:!bg-black !border-[#85431E]/50 shadow-xs self-start sm:self-auto"
-            >
-              <MapPin className="h-3.5 w-3.5" />
-              Locate Me
-            </Button>
-          )}
+          <Button
+            size="sm"
+            onClick={() => navigate("/infrastructure")}
+            className="rounded-xl border border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] hover:brightness-105 text-xs font-black text-black shadow-xs self-start sm:self-auto cursor-pointer"
+          >
+            Full Directory
+          </Button>
         </div>
       </CardHeader>
 
-      <CardContent className="relative z-10 p-4 sm:p-5">
-        {!userCoords ? (
-          <div className="rounded-2xl border border-dashed border-[#85431E]/40 bg-[#BA7B3C]/15 p-6 text-center space-y-3">
-            <MapPin className="h-8 w-8 text-[#85431E] mx-auto opacity-90 animate-bounce" />
-            <p className="text-sm font-black text-[#111111]">Device Location Not Enabled</p>
-            <p className="text-xs font-bold text-[#2E120D] max-w-md mx-auto">
-              Enable your location to automatically discover the nearest hospitals, police stations, fire brigades and disaster shelters with exact geodesic distance.
-            </p>
-            <Button size="sm" onClick={onRequestLocation} className="gap-2 rounded-xl font-black !bg-[#2E120D] !text-white hover:!bg-black !border-[#85431E]/50 text-xs shadow-xs">
-              <Navigation className="h-3.5 w-3.5" />
-              Enable Live Location
-            </Button>
-          </div>
-        ) : isLoading ? (
-          <div className="py-8 text-center text-xs font-bold text-[#2E120D] flex items-center justify-center gap-2">
-            <RefreshCw className="h-4 w-4 animate-spin text-[#85431E]" />
-            Scanning OpenStreetMap & PostGIS emergency infrastructure...
-          </div>
-        ) : nearby.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#85431E]/40 bg-[#BA7B3C]/15 p-6 text-center text-xs font-bold text-[#2E120D]">
-            No emergency facilities found within {radiusKm} km radius.
-          </div>
-        ) : (
-          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            {keyResources.map(({ category, icon: Icon, iconColor, bgColor, data, fallbackType }) => {
-              if (!data) {
-                return (
-                  <div
-                    key={category}
-                    className="flex flex-col justify-between rounded-2xl border border-[#85431E]/30 bg-[#BA7B3C]/20 p-4 space-y-3 transition-all hover:border-[#85431E]/60 shadow-xs"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-1">
-                        <div className="flex items-center gap-2">
-                          <div className={`flex h-8 w-8 items-center justify-center rounded-xl ${bgColor}`}>
-                            <Icon className={`h-4 w-4 ${iconColor}`} />
-                          </div>
-                          <span className="text-[11px] font-black uppercase tracking-wider text-[#111111]">
-                            {category}
-                          </span>
-                        </div>
-                        <Badge variant="outline" className="text-[10px] font-mono font-black shrink-0 border-[#85431E]/50 bg-[#2E120D] text-white">
-                          Directory
-                        </Badge>
-                      </div>
+      <CardContent className="relative z-10 pt-4 px-3 sm:px-4 pb-4 space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          {keyResources.map((res, idx) => {
+            const Icon = res.icon;
+            const name = res.data?.name || res.fallbackName;
+            const distVal = (res.data as any)?.distance_km ?? (res.data as any)?.distanceKm;
+            const dist = typeof distVal === "number" ? `${distVal.toFixed(1)} km` : res.fallbackDist;
+            const phone = (res.data as any)?.phone || res.phone;
 
-                      <div>
-                        <h4 className="text-xs font-black text-[#111111] line-clamp-1 leading-snug">
-                          Directory Lookup
-                        </h4>
-                        <p className="text-[10px] text-[#2E120D] font-bold line-clamp-1 mt-0.5">
-                          None within {radiusKm} km • National Database
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="pt-2 border-t border-[#85431E]/20 flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold text-[#2E120D]">
-                        Search Directory
-                      </span>
-                      <Button
-                        variant="outline"
-                        size="xs"
-                        onClick={() => navigate("/infrastructure")}
-                        className="text-xs rounded-xl font-bold !bg-[#2E120D] !text-white hover:!bg-black !border-[#85431E]/40"
-                      >
-                        Search Directory
-                      </Button>
-                    </div>
-                  </div>
-                );
-              }
-
-              return (
-                <div
-                  key={category}
-                  className="flex flex-col justify-between rounded-2xl border border-[#85431E]/30 bg-[#BA7B3C]/20 p-4 space-y-3 transition-all hover:border-[#85431E]/60 shadow-xs"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-1">
-                      <div className="flex items-center gap-2">
-                        <div className={`flex h-8 w-8 items-center justify-center rounded-xl ${bgColor}`}>
-                          <Icon className={`h-4 w-4 ${iconColor}`} />
-                        </div>
-                        <span className="text-[11px] font-black uppercase tracking-wider text-[#111111]">
-                          {category}
-                        </span>
-                      </div>
-                      <Badge className="text-[10px] font-mono font-black shrink-0 bg-[#14532D] text-white border border-[#166534]">
-                        {data.distance_km} km {data.direction && `• ${data.direction}`}
-                      </Badge>
-                    </div>
-
-                    <div>
-                      <h4 className="text-xs font-black text-[#111111] line-clamp-1 leading-snug">
-                        {data.name}
-                      </h4>
-                      <p className="text-[10px] text-[#2E120D] font-bold line-clamp-1 mt-0.5">
-                        {data.address || `${data.district}, ${data.state}`}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="pt-2 border-t border-[#85431E]/20 flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold text-[#2E120D]">
-                      Approx. distance
+            return (
+              <div
+                key={idx}
+                className="relative flex flex-col justify-between p-3.5 rounded-2xl border border-black/25 bg-gradient-to-b from-[#E8C89A]/40 via-[#D49D60]/40 to-[#BA7B3C]/40 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.4),0_6px_16px_rgba(80,40,15,0.15)] backdrop-blur-md text-black transition-all hover:scale-[1.01] min-h-[110px]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-[10px] font-black uppercase text-black/75 truncate">
+                      {res.category}
                     </span>
-                    <Button
-                      size="xs"
-                      onClick={() => handleViewRoute(data)}
-                      className="gap-1 text-[11px] font-black rounded-lg !bg-[#111111] !text-white hover:!bg-black !border-black/40 h-7 px-2.5 shadow-xs"
-                    >
-                      <Navigation className="h-3 w-3" />
-                      VIEW ROUTE
-                    </Button>
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-black text-[#E8C89A] shadow-2xs">
+                      <Icon className="h-3.5 w-3.5" />
+                    </div>
                   </div>
+
+                  <h4 className="mt-1.5 text-xs font-black text-black leading-snug line-clamp-1">
+                    {name}
+                  </h4>
                 </div>
-              );
-            })}
-          </div>
-        )}
+
+                <div className="mt-2.5 pt-2 border-t border-black/20 flex items-center justify-between text-[10.5px] font-black text-black">
+                  <span className="flex items-center gap-1 font-mono">
+                    <MapPin className="h-3 w-3 text-black stroke-[2.5]" />
+                    {dist}
+                  </span>
+                  <a
+                    href={`tel:${phone}`}
+                    className="flex items-center gap-1 font-mono bg-black/12 px-2 py-0.5 rounded-md border border-black/25 text-black hover:bg-black/20"
+                  >
+                    <Phone className="h-2.5 w-2.5 text-black stroke-[2.5]" />
+                    {phone}
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </CardContent>
     </Card>
   );

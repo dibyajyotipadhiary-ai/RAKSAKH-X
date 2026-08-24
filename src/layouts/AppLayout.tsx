@@ -9,6 +9,7 @@ import { useScrollToTop } from "@/hooks/useScrollToTop";
 import { CrisisCrewOverlayModal } from "@/components/dashboard/CrisisCrewOverlayModal";
 import { EmergencySosModal } from "@/components/emergency/EmergencySosModal";
 import { HelpGuideModal } from "@/components/help/HelpGuideModal";
+import { SimpleModeBanner } from "@/components/emergency/SimpleModeBanner";
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -18,19 +19,19 @@ export function AppLayout({ children }: AppLayoutProps) {
   useScrollToTop();
 
   return (
-    <div className="relative flex h-screen overflow-hidden bg-[#D39858] bg-gradient-to-b from-[#E8B478] via-[#D39858] to-[#BA7B3C] text-foreground transition-colors duration-500">
+    <div className="relative flex h-screen overflow-hidden bg-gradient-to-b from-[#E5C192] via-[#D5A36A] to-[#C2894D] text-foreground transition-colors duration-500">
       {/* =========================================================================
-          GLOBAL MOVING AMBIENT LIGHT BLOBS (Whiskey Sour #D39858 & Champagne Highlights)
+          GLOBAL MOVING AMBIENT LIGHT BLOBS (Whiskey Sour & Soft Amber Highlights)
          ========================================================================= */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
-        {/* Blob 1: Light Champagne Gold */}
-        <div className="page3-blob-1 absolute -top-24 left-[10%] h-[550px] w-[550px] rounded-full bg-[#FFE2BE] opacity-35 blur-[140px]" />
+        {/* Blob 1: Soft Cream Whiskey */}
+        <div className="page3-blob-1 absolute -top-24 left-[10%] h-[550px] w-[550px] rounded-full bg-[#FFF6EB] opacity-40 blur-[140px] animate-[luxury-amber-pulse_11s_ease-in-out_infinite]" />
         
-        {/* Blob 2: Warm Amber / Honey Garlic */}
-        <div className="page3-blob-2 absolute top-[35%] right-[8%] h-[500px] w-[500px] rounded-full bg-[#85431E] opacity-25 blur-[160px]" />
+        {/* Blob 2: Warm Amber-Gold */}
+        <div className="page3-blob-2 absolute top-[35%] right-[8%] h-[500px] w-[500px] rounded-full bg-[#E5C192] opacity-35 blur-[160px] animate-[luxury-amber-pulse_13s_ease-in-out_infinite_2s]" />
         
-        {/* Blob 3: Rich Whiskey Sour Glow */}
-        <div className="page3-blob-3 absolute -bottom-24 left-[30%] h-[650px] w-[650px] rounded-full bg-[#F3BA7A] opacity-30 blur-[180px]" />
+        {/* Blob 3: Rich Whiskey Sour */}
+        <div className="page3-blob-3 absolute -bottom-24 left-[30%] h-[650px] w-[650px] rounded-full bg-[#CD965A] opacity-30 blur-[180px] animate-[luxury-amber-pulse_15s_ease-in-out_infinite_4s]" />
       </div>
 
       {/* Desktop sidebar */}
@@ -52,28 +53,32 @@ export function AppLayout({ children }: AppLayoutProps) {
           aria-label="Main content"
         >
           <div className="mx-auto max-w-[1480px] animate-fade-in px-3 py-5 sm:px-6 sm:py-6">
+            {/* Accessible Simple Emergency Mode Quick Grid */}
+            <SimpleModeBanner />
+
             <ErrorBoundary>
               {children}
             </ErrorBoundary>
           </div>
         </main>
 
-        {/* Status bar — Apple Liquid Glass Footer */}
+        {/* Status bar — Whiskey Sour Footer */}
         <footer
-          className="flex h-7 items-center justify-between border-t border-[#85431E]/30 bg-[#2E120D]/90 px-4 backdrop-blur-md"
+          className="flex h-7 items-center justify-between border-t border-black/15 bg-gradient-to-r from-[#E5C192] via-[#D5A36A] to-[#C2894D] px-4 backdrop-blur-md text-black select-none"
+          style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
           aria-label="Status bar"
         >
           <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping-slow" aria-hidden="true" />
-              National Sensor Telemetry: <span className="text-emerald-400 font-bold">ONLINE</span>
+            <span className="flex items-center gap-1.5 text-[10px] font-bold text-black">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-700 animate-ping-slow" aria-hidden="true" />
+              National Sensor Telemetry: <span className="text-black font-black">ONLINE</span>
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-[10px] font-medium text-[#F5E6D3] hidden sm:inline">
+            <span className="text-[10px] font-semibold text-black/80 hidden sm:inline">
               Integrated National Disaster Intelligence Grid
             </span>
-            <span className="text-[10px] font-bold text-[#D39858]">
+            <span className="text-[10px] font-black text-black">
               NDMA • IMD • CWC • NCS
             </span>
           </div>

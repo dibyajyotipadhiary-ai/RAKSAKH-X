@@ -147,21 +147,22 @@ export function NotificationDropdown({
   return (
     <div
       ref={dropdownRef}
-      className="notification-dropdown-panel flex flex-col shadow-2xl text-[#111111]"
+      className="notification-dropdown-panel flex flex-col shadow-2xl text-black"
+      style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
       role="dialog"
       aria-label="Disaster Notifications"
     >
       {/* Header */}
-      <div className="relative z-10 flex items-center justify-between border-b border-[#85431E]/30 px-4 py-3 bg-black/10 backdrop-blur-md">
+      <div className="relative z-10 flex items-center justify-between border-b border-black/20 px-4 py-3 bg-black/10 backdrop-blur-md">
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-black text-[#F7DDBE] border border-[#85431E]/50 shadow-xs">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-black text-[#E8C89A] border border-black/30 shadow-xs">
             <Radio className="h-3.5 w-3.5 text-red-500 animate-pulse" />
           </div>
           <div>
-            <h3 className="text-xs font-black tracking-tight text-[#111111] uppercase">
+            <h3 className="text-xs font-black tracking-tight text-black uppercase">
               DISASTER ALERTS
             </h3>
-            <p className="text-[10px] font-bold text-[#451A03]">
+            <p className="text-[10px] font-bold text-black/75">
               Authoritative Live Feed
             </p>
           </div>
@@ -172,7 +173,7 @@ export function NotificationDropdown({
             <button
               type="button"
               onClick={markAllAsRead}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#85431E]/40 bg-black/10 px-2 py-0.5 text-[10px] font-black text-[#111111] hover:bg-black hover:text-white transition-all cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-black/25 bg-black/10 px-2 py-0.5 text-[10px] font-black text-black hover:bg-black hover:text-[#E8C89A] transition-all cursor-pointer"
               title="Mark all notifications as read"
             >
               <CheckCheck className="h-3 w-3" />
@@ -183,7 +184,7 @@ export function NotificationDropdown({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-[#451A03] hover:bg-black/15 hover:text-black transition-colors cursor-pointer"
+            className="rounded-lg p-1 text-black hover:bg-black/15 transition-colors cursor-pointer"
             aria-label="Close notification panel"
           >
             <X className="h-4 w-4" />
@@ -206,8 +207,8 @@ export function NotificationDropdown({
             <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-emerald-600/20 border border-emerald-600/40 text-emerald-800">
               <ShieldCheck className="h-5 w-5" />
             </div>
-            <p className="text-xs font-black text-[#111111]">No Active Disaster Alerts</p>
-            <p className="text-[11px] font-bold text-[#451A03]">
+            <p className="text-xs font-black text-black">No Active Disaster Alerts</p>
+            <p className="text-[11px] font-bold text-black/75">
               National disaster grids report normal baseline conditions.
             </p>
           </div>
@@ -232,10 +233,10 @@ export function NotificationDropdown({
                 }}
               >
                 {/* Top Row: Type, Authority & Severity Badge */}
-                <div className="flex items-center justify-between gap-2 border-b border-[#85431E]/20 pb-1.5">
+                <div className="flex items-center justify-between gap-2 border-b border-black/15 pb-1.5">
                   <div className="flex items-center gap-1.5">
                     {renderDisasterIcon(notif.disasterType, notif.severity)}
-                    <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#34150F]">
+                    <span className="text-[10px] font-mono font-black uppercase tracking-wider text-black">
                       {notif.source}
                     </span>
                   </div>
@@ -251,30 +252,30 @@ export function NotificationDropdown({
 
                 {/* Title & Location */}
                 <div className="mt-1.5">
-                  <h4 className="text-xs font-black text-[#111111] leading-tight line-clamp-2">
+                  <h4 className="text-xs font-black text-black leading-tight line-clamp-2">
                     {notif.title}
                   </h4>
 
-                  <p className="text-[10px] font-bold text-[#451A03] mt-0.5 flex items-center gap-1 truncate">
+                  <p className="text-[10px] font-bold text-black/80 mt-0.5 flex items-center gap-1 truncate">
                     <span>📍 {notif.district ? `${notif.district}, ` : ""}{notif.state}</span>
                   </p>
                 </div>
 
                 {/* Summary */}
                 {notif.summary && (
-                  <p className="mt-1 text-[11px] text-[#2E120D] line-clamp-2 leading-relaxed font-medium">
+                  <p className="mt-1 text-[11px] text-black/90 line-clamp-2 leading-relaxed font-medium">
                     {notif.summary}
                   </p>
                 )}
 
                 {/* Footer: Timestamp & Action prompt */}
-                <div className="mt-2 pt-1.5 border-t border-[#85431E]/15 flex items-center justify-between text-[10px] font-bold text-[#451A03]">
+                <div className="mt-2 pt-1.5 border-t border-black/15 flex items-center justify-between text-[10px] font-bold text-black/80">
                   <span className="flex items-center gap-1 font-mono">
-                    <Clock className="h-3 w-3 text-[#85431E]" />
+                    <Clock className="h-3 w-3 text-black" />
                     {timeAgo}
                   </span>
 
-                  <span className="inline-flex items-center gap-1 text-[#85431E] font-black group-hover:text-black">
+                  <span className="inline-flex items-center gap-1 text-black font-black group-hover:text-black">
                     <span>View Module</span>
                     <ExternalLink className="h-2.5 w-2.5" />
                   </span>

@@ -828,15 +828,15 @@ export function HelpGuideModal() {
                 </div>
 
                 {/* Golden Safety Rule Callout */}
-                <div className="rounded-2xl border-2 border-red-600/70 bg-gradient-to-r from-[#1C0A07] via-[#2E120D] to-[#1C0A07] p-4 sm:p-5 text-white shadow-xl flex items-center gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-600 text-white shadow-md shadow-red-600/40">
+                <div className="rounded-2xl border-2 border-red-600 bg-gradient-to-r from-red-600 via-red-700 to-rose-700 p-4 sm:p-5 text-white shadow-xl flex items-center gap-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/20 text-white shadow-md">
                     <AlertTriangle className="h-6 w-6 stroke-[2.5]" />
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-base font-black text-amber-300 uppercase tracking-wide">
+                    <h3 className="text-sm sm:text-base font-black text-amber-200 uppercase tracking-wide">
                       MANDATORY DISASTER ACTION PRINCIPLE
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-200 font-semibold mt-0.5 leading-snug">
+                    <p className="text-xs sm:text-sm text-white/95 font-bold mt-0.5 leading-snug">
                       "Always check the alert source, affected location and latest update before taking action."
                     </p>
                   </div>
@@ -893,7 +893,7 @@ export function HelpGuideModal() {
                       </div>
                       <div className="flex items-start gap-2">
                         <span className="font-black text-[#111111] shrink-0">🌐 11-Language Translation:</span>
-                        <span className="font-medium">Translate advisories into Hindi, Odia, Bengali, Tamil, Telugu, and more with audio speech.</span>
+                        <span className="font-medium">Translate advisories instantly into Hindi, Odia, Bengali, Tamil, Telugu, and 7 regional languages.</span>
                       </div>
                       <div className="flex items-start gap-2">
                         <span className="font-black text-[#111111] shrink-0">📤 Official Share:</span>
@@ -914,13 +914,13 @@ export function HelpGuideModal() {
         {/* =========================================================================
             BOTTOM NAVIGATION CONTROLS & PROGRESS DOTS
            ========================================================================= */}
-        <div className="relative z-20 px-5 py-4 sm:px-8 sm:py-4 bg-[#2E120D]/90 border-t border-[#85431E]/40 shrink-0 flex items-center justify-between gap-3 text-white backdrop-blur-md">
+        <div className="relative z-20 px-5 py-4 sm:px-8 sm:py-4 bg-gradient-to-r from-[#E5C192] via-[#D5A36A] to-[#C2894D] border-t border-black/20 shrink-0 flex items-center justify-between gap-3 text-black backdrop-blur-md">
           {/* Left Action: Close Button */}
           <button
             type="button"
             onClick={handleClose}
             aria-label="Close Guide"
-            className="px-3.5 py-1.5 rounded-xl border border-white/20 bg-white/5 text-xs font-bold text-slate-300 hover:bg-white/15 hover:text-white transition-all cursor-pointer"
+            className="px-3.5 py-1.5 rounded-xl border border-black/30 bg-white/60 text-xs font-bold text-black hover:bg-white transition-all cursor-pointer shadow-xs"
           >
             Close
           </button>
@@ -937,8 +937,8 @@ export function HelpGuideModal() {
                   aria-label={`Go to step ${dotIdx + 1}`}
                   className={`transition-all duration-300 rounded-full cursor-pointer ${
                     isDotActive
-                      ? "h-2.5 w-7 bg-gradient-to-r from-[#E8C89A] to-[#D49D60] shadow-sm shadow-amber-500/50"
-                      : "h-2.5 w-2.5 bg-white/25 hover:bg-white/50"
+                      ? "h-2.5 w-7 bg-black shadow-xs"
+                      : "h-2.5 w-2.5 bg-black/25 hover:bg-black/50"
                   }`}
                 />
               );
@@ -952,7 +952,7 @@ export function HelpGuideModal() {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous step"
-                className="flex items-center gap-1 px-3.5 py-1.5 rounded-xl border border-white/20 bg-white/10 text-xs font-bold text-white hover:bg-white/20 transition-all cursor-pointer"
+                className="flex items-center gap-1 px-3.5 py-1.5 rounded-xl border border-black/30 bg-white/60 text-xs font-bold text-black hover:bg-white transition-all cursor-pointer shadow-xs"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span className="hidden sm:inline">Back</span>
@@ -963,7 +963,7 @@ export function HelpGuideModal() {
               type="button"
               onClick={handleNext}
               aria-label={currentStep === 3 ? "Finish Guide" : "Next step"}
-              className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#FFF4E5] via-[#E8B478] to-[#D39858] text-xs font-black text-[#111111] shadow-md shadow-amber-900/40 hover:scale-105 active:scale-95 transition-all border border-[#85431E]/60 cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] text-xs font-black text-black shadow-md hover:scale-105 active:scale-95 transition-all border border-black/30 cursor-pointer"
             >
               <span>{currentStep === 3 ? "Finish" : "Next"}</span>
               <ChevronRight className="h-4 w-4 stroke-[2.5]" />

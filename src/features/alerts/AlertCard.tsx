@@ -107,7 +107,7 @@ export function AlertCard({
 
             {/* Status tag */}
             <span
-              className={`rounded-full border border-[#85431E]/40 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider shadow-xs bg-[#2E120D] text-white`}
+              className={`rounded-full border border-black/30 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider shadow-xs bg-black text-[#E8C89A]`}
             >
               {statusConfig.label}
             </span>
@@ -115,7 +115,7 @@ export function AlertCard({
             {/* Source Provenance tag */}
             {alert.source && (
               <span
-                className="rounded-full border border-[#85431E]/40 px-2 py-0.5 text-[9px] font-mono font-black uppercase tracking-wider shadow-xs bg-[#BA7B3C]/25 text-[#111111]"
+                className="rounded-full border border-black/20 px-2 py-0.5 text-[9px] font-mono font-black uppercase tracking-wider shadow-xs bg-black/10 text-black"
               >
                 {alert.source === "usgs"
                   ? "USGS SEISMIC"
@@ -130,87 +130,87 @@ export function AlertCard({
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#2E120D] font-bold">
+          <div className="flex items-center gap-1.5 text-[10px] font-mono text-black font-bold">
             <span>{alert.id}</span>
             <span>•</span>
-            <time className="text-[#111111] font-black">{formatRelativeTime(alert.updatedAt)}</time>
+            <time className="text-black font-black">{formatRelativeTime(alert.updatedAt)}</time>
           </div>
         </div>
 
         {/* Distance from User Badge if available */}
         {typeof distanceKm === "number" && (
-          <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl border border-[#85431E]/40 bg-[#BA7B3C]/20 px-2.5 py-1 text-xs font-mono font-black text-[#111111]">
-            <Navigation className="h-3.5 w-3.5 text-[#85431E]" />
+          <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl border border-black/25 bg-black/10 px-2.5 py-1 text-xs font-mono font-black text-black">
+            <Navigation className="h-3.5 w-3.5 text-black" />
             <span>{distanceKm.toFixed(1)} km from your location</span>
           </div>
         )}
 
         {/* Title */}
         <div className="mt-3.5 flex items-start gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-[#2E120D] border border-[#85431E]/50 text-[#D39858] shadow-sm group-hover:scale-105 transition-transform">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-black border border-black/40 text-[#E8C89A] shadow-md group-hover:scale-105 transition-transform">
             <HazardIcon className="h-4.5 w-4.5" aria-hidden="true" />
           </div>
           <div>
             <Link
               to={`/alerts/${alert.id}`}
-              className="text-sm sm:text-base font-black text-[#111111] hover:text-black transition-colors leading-snug"
+              className="text-sm sm:text-base font-black text-black hover:text-black/80 transition-colors leading-snug font-serif"
             >
               {alert.title}
             </Link>
-            <p className="mt-1 text-xs text-[#2E120D] flex items-center gap-1 font-bold">
-              <MapPin className="h-3.5 w-3.5 text-[#85431E] shrink-0" />
-              <span className="font-black text-[#111111]">{alert.state}</span>
-              <span className="text-[#2E120D] font-bold">({alert.district})</span>
+            <p className="mt-1 text-xs text-black/80 flex items-center gap-1 font-bold">
+              <MapPin className="h-3.5 w-3.5 text-black shrink-0" />
+              <span className="font-black text-black">{alert.state}</span>
+              <span className="text-black/75 font-bold">({alert.district})</span>
             </p>
           </div>
         </div>
 
         {/* Coordinates preview */}
         {alert.coordinates?.lat && alert.coordinates?.lng && (
-          <div className="mt-2 text-[10px] font-mono text-[#2E120D] font-bold">
-            Location: <span className="text-[#111111] font-black">{alert.coordinates.lat.toFixed(4)}°N, {alert.coordinates.lng.toFixed(4)}°E</span>
+          <div className="mt-2 text-[10px] font-mono text-black/80 font-bold">
+            Location: <span className="text-black font-black">{alert.coordinates.lat.toFixed(4)}°N, {alert.coordinates.lng.toFixed(4)}°E</span>
           </div>
         )}
 
         {/* Summary */}
-        <p className="mt-2.5 text-xs text-[#2E120D] line-clamp-2 leading-relaxed font-bold">
+        <p className="mt-2.5 text-xs text-black/85 line-clamp-2 leading-relaxed font-semibold">
           {alert.summary}
         </p>
 
         {/* Primary Action snippet */}
-        <div className="mt-3 rounded-2xl bg-[#BA7B3C]/20 p-3 border border-[#85431E]/30 text-[11px] text-[#2E120D] font-bold shadow-xs">
-          <strong className="text-[#111111] font-black">Action Directive:</strong>{" "}
-          <span className="text-[#2E120D] font-semibold">{alert.primaryRecommendedAction}</span>
+        <div className="mt-3 rounded-2xl bg-gradient-to-r from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] p-3 border border-black/20 text-[11px] text-black font-bold shadow-inner">
+          <strong className="text-black font-black">Action Directive:</strong>{" "}
+          <span className="text-black font-semibold">{alert.primaryRecommendedAction}</span>
         </div>
       </div>
 
       {/* Footer Metrics & Detail Link */}
-      <div className="relative z-10 mt-4.5 pt-3.5 border-t border-[#85431E]/30 bg-[#BA7B3C]/10 -mx-5 -mb-5 p-4 rounded-b-3xl flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs text-[#2E120D] font-bold">
-          <span className="flex items-center gap-1 font-mono font-black text-[#111111]">
-            <Users className="h-3.5 w-3.5 text-[#85431E]" />
+      <div className="relative z-10 mt-4.5 pt-3.5 border-t border-black/20 bg-black/5 -mx-5 -mb-5 p-4 rounded-b-3xl flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-xs text-black font-bold">
+          <span className="flex items-center gap-1 font-mono font-black text-black">
+            <Users className="h-3.5 w-3.5 text-black" />
             {alert.affectedPopulation}
           </span>
           <span>•</span>
-          <span className="font-mono text-[#2E120D] font-bold">{alert.affectedRadiusKm} km</span>
+          <span className="font-mono text-black font-bold">{alert.affectedRadiusKm} km</span>
           <span>•</span>
-          <span className="text-[#14532D] font-black">{alert.evidenceCount} signals</span>
+          <span className="text-emerald-900 font-black">{alert.evidenceCount} signals</span>
         </div>
 
         <div className="flex items-center gap-2">
           {alert.sourceUrl && (
-            <Button variant="ghost" size="xs" asChild className="text-[11px] font-bold !bg-[#2E120D] !text-white hover:!bg-[#111111] !border-[#85431E]/50 rounded-xl shadow-xs">
+            <Button variant="ghost" size="xs" asChild className="text-[11px] font-black bg-black/10 text-black hover:bg-black/20 border border-black/20 rounded-xl shadow-xs">
               <a href={alert.sourceUrl} target="_blank" rel="noopener noreferrer">
                 Source
-                <ArrowUpRight className="h-3 w-3 ml-0.5 text-[#D39858]" />
+                <ArrowUpRight className="h-3 w-3 ml-0.5 text-black" />
               </a>
             </Button>
           )}
 
-          <Button variant="outline" size="xs" asChild className="gap-1 text-xs rounded-xl font-bold !bg-[#111111] !text-white hover:!bg-black !border-black/40 shadow-xs">
+          <Button variant="outline" size="xs" asChild className="gap-1 text-xs rounded-xl font-black bg-black text-[#E8C89A] hover:bg-black/90 border border-black/40 shadow-md">
             <Link to={`/alerts/${alert.id}`}>
               Full Bulletin
-              <ArrowUpRight className="h-3 w-3 text-[#D39858]" />
+              <ArrowUpRight className="h-3 w-3 text-[#E8C89A]" />
             </Link>
           </Button>
         </div>

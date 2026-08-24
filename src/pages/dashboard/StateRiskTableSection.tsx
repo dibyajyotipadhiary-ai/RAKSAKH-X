@@ -1,13 +1,11 @@
 import * as React from "react";
-import { Globe, Search, Filter, Eye } from "lucide-react";
+import { Globe, Eye } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { DataTable, type ColumnDef } from "@/components/ui/data-table";
-import { SeverityBadge } from "@/components/ui/badge";
 import { SearchBar } from "@/components/ui/search-bar";
 import { FilterBar, FilterChip } from "@/components/ui/filter-bar";
 import { Button } from "@/components/ui/button";
 import type { StateRiskItem } from "@/data/mockDashboardData";
-import type { SeverityLevel } from "@/types";
 
 interface StateRiskTableSectionProps {
   data: StateRiskItem[];
@@ -65,12 +63,12 @@ export function StateRiskTableSection({ data = [], onSelectState }: StateRiskTab
       header: "State / UT",
       cell: (row) => (
         <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#85431E]/50 bg-[#2E120D] font-mono text-xs font-black text-white shadow-sm">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] font-mono text-xs font-black text-black shadow-[inset_0_1px_1px_rgba(255,255,255,0.6),0_2px_4px_rgba(80,40,15,0.15)]">
             {row.code}
           </div>
           <div>
-            <p className="font-bold text-[#111111]">{row.name}</p>
-            <p className="text-[10px] text-[#2E120D] uppercase font-bold">{row.primaryHazard} risk</p>
+            <p className="font-black text-black">{row.name}</p>
+            <p className="text-[10px] text-black/85 uppercase font-bold">{row.primaryHazard} risk</p>
           </div>
         </div>
       ),
@@ -78,14 +76,30 @@ export function StateRiskTableSection({ data = [], onSelectState }: StateRiskTab
     {
       key: "riskLevel",
       header: "Risk Level",
-      cell: (row) => <SeverityBadge severity={row.riskLevel} size="sm" />,
+      cell: (row) => {
+        const isCrit = (row.riskLevel || "").toLowerCase() === "critical";
+        const isHigh = (row.riskLevel || "").toLowerCase() === "high";
+        return (
+          <span
+            className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${
+              isCrit
+                ? "bg-[#8A2B18]/25 text-[#7A1F10] border border-[#8A2B18]/60 shadow-inner"
+                : isHigh
+                ? "bg-amber-700/20 text-amber-950 border border-amber-800/40 shadow-inner"
+                : "bg-black/12 text-black border border-black/25 shadow-inner"
+            }`}
+          >
+            {row.riskLevel}
+          </span>
+        );
+      },
       sortable: true,
     },
     {
       key: "activeAlerts",
       header: "Active Alerts",
       cell: (row) => (
-        <span className="font-mono font-bold text-[#111111]">{row.activeAlerts}</span>
+        <span className="font-mono font-black text-black">{row.activeAlerts}</span>
       ),
       sortable: true,
     },
@@ -94,71 +108,79 @@ export function StateRiskTableSection({ data = [], onSelectState }: StateRiskTab
       header: "Affected Districts",
       cell: (row) => (
         <div className="text-xs">
-          <span className="font-mono font-bold text-[#111111]">{row.affectedDistricts}</span>
-          <span className="text-[#2E120D] font-bold"> / {row.totalDistricts}</span>
+          <span className="font-mono font-black text-black">{row.affectedDistricts}</span>
+          <span className="text-black font-bold"> / {row.totalDistricts}</span>
         </div>
       ),
-      sortable: true,
     },
     {
       key: "affectedPopulation",
-      header: "Population at Risk",
+      header: "Pop. at Risk",
       cell: (row) => (
-        <span className="font-mono text-xs font-bold text-[#111111]">{row.affectedPopulation}</span>
+        <span className="font-mono text-xs font-black text-black">
+          {row.affectedPopulation}
+        </span>
       ),
     },
     {
-      key: "lastUpdated",
-      header: "Last Updated",
+      key: "primaryHazard",
+      header: "Primary Hazard",
       cell: (row) => (
-        <span className="font-mono text-[10px] text-[#2E120D] font-bold">{row.lastUpdated}</span>
+        <span className="capitalize text-xs font-black text-black">
+          {row.primaryHazard}
+        </span>
       ),
     },
     {
-      key: "actions",
-      header: "Action",
-      align: "right",
+      key: "code",
+      header: "",
       cell: (row) => (
         <Button
-          variant="outline"
-          size="xs"
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelectState?.(row);
-          }}
-          className="gap-1 text-xs font-bold rounded-xl !bg-[#111111] !text-white hover:!bg-black !border-black/40 shadow-xs"
+          variant="ghost"
+          size="sm"
+          onClick={() => onSelectState && onSelectState(row)}
+          aria-label={`View details for ${row.name}`}
+          className="rounded-lg border border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] text-black shadow-xs hover:brightness-105 active:scale-95 h-7 px-2 cursor-pointer"
         >
-          <Eye className="h-3 w-3 text-[#D39858]" />
-          View
+          <Eye className="h-3.5 w-3.5 text-black stroke-[2.2]" />
         </Button>
       ),
     },
   ];
 
+  const totalPages = Math.ceil(filteredData.length / pageSize) || 1;
+
   return (
-    <Card id="state-risk-overview-section" className="rakshak-gold-alert-card rounded-3xl border border-[#85431E]/40 shadow-xl overflow-hidden">
-      <CardHeader className="border-b border-[#85431E]/30 pb-4">
+    <Card
+      id="state-risk-overview-section"
+      className="luxury-lightning-panel relative overflow-hidden rounded-[2rem] border border-black/25 bg-gradient-to-r from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] p-2 sm:p-3 shadow-[0_16px_40px_rgba(133,67,30,0.22),inset_0_1px_2px_rgba(255,255,255,0.7)] text-black select-none"
+      style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
+    >
+      {/* Specular top highlight border overlay */}
+      <div className="pointer-events-none absolute inset-0 rounded-[2rem] border border-white/40 opacity-70" />
+
+      <CardHeader className="relative z-10 border-b border-black/20 pb-3.5 pt-3 px-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#2E120D] text-[#D39858] border border-[#85431E]/50 shadow-sm">
-                <Globe className="h-4.5 w-4.5" aria-hidden="true" />
-              </div>
-              <CardTitle className="text-base sm:text-lg font-black tracking-tight text-[#111111]">India State Risk Directory</CardTitle>
-              <span className="rounded-full bg-[#14532D] px-2.5 py-0.5 text-xs font-bold text-white border border-[#166534] shadow-xs">
-                {filteredData.length} States & UTs
-              </span>
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-black text-[#E8C89A] shadow-xs border border-black/30">
+              <Globe className="h-4.5 w-4.5 text-[#E8C89A]" />
             </div>
-            <CardDescription className="mt-1 text-xs font-bold text-[#2E120D]/90">
-              State-wise operational threat matrix, district impact, and emergency alert counters
-            </CardDescription>
+            <div>
+              <CardTitle className="text-base sm:text-lg font-black tracking-tight text-black uppercase">
+                India State & UT Risk Overview
+              </CardTitle>
+              <CardDescription className="text-xs font-bold text-black">
+                Composite hazard vulnerability and active emergency declarations
+              </CardDescription>
+            </div>
           </div>
 
           <div className="w-full sm:w-64">
             <SearchBar
               value={searchQuery}
               onChange={setSearchQuery}
-              placeholder="Search State or UT..."
+              placeholder="Search state, code..."
+              className="bg-black/10 border-black/30 text-black placeholder:text-black/65 font-bold"
               containerClassName="w-full"
             />
           </div>
@@ -172,63 +194,71 @@ export function StateRiskTableSection({ data = [], onSelectState }: StateRiskTab
               setSelectedRisk("all");
               setSearchQuery("");
             }}
-            label="Risk Level Filters"
+            label="Risk Filter"
           >
             <FilterChip
-              label="All States"
+              label="All States & UTs"
               active={selectedRisk === "all"}
               onClick={() => setSelectedRisk("all")}
             />
             <FilterChip
-              label="Critical Risk"
+              label="Critical"
               color="critical"
-              count={safeData.filter((d) => (d?.riskLevel || "").toLowerCase() === "critical").length}
               active={selectedRisk === "critical"}
               onClick={() => setSelectedRisk("critical")}
             />
             <FilterChip
-              label="High Risk"
+              label="High"
               color="high"
-              count={safeData.filter((d) => (d?.riskLevel || "").toLowerCase() === "high").length}
               active={selectedRisk === "high"}
               onClick={() => setSelectedRisk("high")}
             />
             <FilterChip
-              label="Moderate Risk"
+              label="Moderate"
               color="moderate"
-              count={safeData.filter((d) => {
-                const s = (d?.riskLevel || "").toLowerCase();
-                return s === "medium" || s === "moderate";
-              }).length}
               active={selectedRisk === "medium"}
               onClick={() => setSelectedRisk("medium")}
-            />
-            <FilterChip
-              label="Low Risk"
-              color="low"
-              count={safeData.filter((d) => (d?.riskLevel || "").toLowerCase() === "low").length}
-              active={selectedRisk === "low"}
-              onClick={() => setSelectedRisk("low")}
             />
           </FilterBar>
         </div>
       </CardHeader>
 
-      <CardContent className="p-0">
-        <DataTable<StateRiskItem>
-          columns={columns}
-          data={paginatedData}
-          keyField="code"
-          caption="India State Emergency Risk Table"
-          onRowClick={(row) => onSelectState?.(row)}
-          pagination={{
-            page,
-            pageSize,
-            total: filteredData.length,
-            onPageChange: setPage,
-          }}
-          emptyMessage="No state found matching the search/filter criteria."
-        />
+      <CardContent className="relative z-10 p-3 sm:p-4 space-y-3">
+        <div className="overflow-x-auto rounded-2xl border border-black/25 bg-gradient-to-b from-[#E8C89A]/40 via-[#D49D60]/40 to-[#BA7B3C]/40 p-1 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.4),0_6px_16px_rgba(80,40,15,0.12)] backdrop-blur-md text-black">
+          <DataTable
+            data={paginatedData}
+            columns={columns}
+            keyField="code"
+            emptyMessage="No matching states or territories found."
+          />
+        </div>
+
+        {/* Pagination controls */}
+        {totalPages > 1 && (
+          <div className="flex items-center justify-between pt-2 text-xs font-black text-black">
+            <span>Page {page} of {totalPages}</span>
+            <div className="flex items-center gap-1.5">
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="rounded-xl border border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] text-xs font-black text-black shadow-xs hover:brightness-105 disabled:opacity-50 cursor-pointer"
+              >
+                Previous
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                disabled={page >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="rounded-xl border border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] text-xs font-black text-black shadow-xs hover:brightness-105 disabled:opacity-50 cursor-pointer"
+              >
+                Next
+              </Button>
+            </div>
+          </div>
+        )}
       </CardContent>
     </Card>
   );

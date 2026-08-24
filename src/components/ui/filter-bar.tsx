@@ -15,12 +15,12 @@ export interface FilterChipProps extends React.ButtonHTMLAttributes<HTMLButtonEl
 }
 
 const CHIP_COLORS: Record<NonNullable<FilterChipProps["color"]>, { active: string; default: string }> = {
-  default:  { active: "border-primary/40 bg-primary/10 text-primary",                         default: "border-border bg-muted/40 text-muted-foreground hover:border-border-strong hover:text-foreground" },
-  critical: { active: "border-severity-critical-border bg-severity-critical-bg text-severity-critical", default: "border-border bg-muted/40 text-muted-foreground hover:border-severity-critical-border" },
-  high:     { active: "border-severity-high-border bg-severity-high-bg text-severity-high",             default: "border-border bg-muted/40 text-muted-foreground hover:border-severity-high-border" },
-  moderate: { active: "border-severity-moderate-border bg-severity-moderate-bg text-severity-moderate", default: "border-border bg-muted/40 text-muted-foreground hover:border-severity-moderate-border" },
-  low:      { active: "border-severity-low-border bg-severity-low-bg text-severity-low",               default: "border-border bg-muted/40 text-muted-foreground hover:border-severity-low-border" },
-  info:     { active: "border-severity-info-border bg-severity-info-bg text-severity-info",             default: "border-border bg-muted/40 text-muted-foreground hover:border-severity-info-border" },
+  default:  { active: "border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] text-black shadow-xs font-black",                         default: "border-black/20 bg-black/10 text-black hover:border-black/35 font-bold shadow-inner" },
+  critical: { active: "border-[#8A2B18]/60 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#8A2B18]/30 text-[#7A1F10] shadow-xs font-black", default: "border-black/20 bg-black/10 text-black hover:border-[#8A2B18]/40 font-bold shadow-inner" },
+  high:     { active: "border-amber-800/50 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#B45309]/30 text-amber-950 shadow-xs font-black",             default: "border-black/20 bg-black/10 text-black hover:border-amber-800/40 font-bold shadow-inner" },
+  moderate: { active: "border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] text-black shadow-xs font-black", default: "border-black/20 bg-black/10 text-black hover:border-black/35 font-bold shadow-inner" },
+  low:      { active: "border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] text-black shadow-xs font-black",               default: "border-black/20 bg-black/10 text-black hover:border-black/35 font-bold shadow-inner" },
+  info:     { active: "border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] text-black shadow-xs font-black",             default: "border-black/20 bg-black/10 text-black hover:border-black/35 font-bold shadow-inner" },
 };
 
 function FilterChip({

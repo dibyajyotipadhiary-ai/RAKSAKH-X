@@ -127,19 +127,19 @@ export function AlertFilters({
         {/* Search Input */}
         <div className="relative flex-1 max-w-xl">
           <div className="relative flex items-center">
-            <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#D39858]" aria-hidden="true" />
+            <Search className="pointer-events-none absolute left-3.5 h-4 w-4 text-[#85431E]" aria-hidden="true" />
             <input
               type="text"
               value={filters.search}
               onChange={(e) => updateFilter("search", e.target.value)}
               placeholder="Search by disaster title, state, district, or agency (IMD, CWC, NCS)..."
-              className="w-full h-10 rounded-2xl border border-[#85431E]/50 bg-[#2E120D] pl-10 pr-10 text-xs font-bold text-white placeholder:text-[#D9C4B2] shadow-inner focus:border-[#D39858] focus:outline-none focus:ring-2 focus:ring-[#85431E]/40 transition-all duration-300"
+              className="w-full h-10 rounded-2xl border border-black/25 bg-gradient-to-b from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] pl-10 pr-10 text-xs font-bold text-black placeholder:text-black/60 shadow-xs focus:border-black/50 focus:outline-none focus:ring-2 focus:ring-black/10 transition-all duration-300"
             />
             {filters.search && (
               <button
                 type="button"
                 onClick={() => updateFilter("search", "")}
-                className="absolute right-3 rounded-full p-1 text-[#D9C4B2] hover:text-white transition-colors"
+                className="absolute right-3 rounded-full p-1 text-black/70 hover:text-black transition-colors"
                 title="Clear search"
               >
                 <X className="h-3.5 w-3.5" />
@@ -150,24 +150,24 @@ export function AlertFilters({
 
         {/* Right side: Sort Dropdown & Found Counter */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 rounded-2xl border border-[#85431E]/40 bg-[#BA7B3C]/20 px-3 py-1.5 backdrop-blur-md">
-            <ArrowUpDown className="h-3.5 w-3.5 text-[#85431E]" />
-            <span className="text-[11px] font-bold text-[#111111]">Sort:</span>
+          <div className="flex items-center gap-2 rounded-2xl border border-black/25 bg-white/45 px-3 py-1.5 backdrop-blur-md">
+            <ArrowUpDown className="h-3.5 w-3.5 text-black" />
+            <span className="text-[11px] font-bold text-black">Sort:</span>
             <select
               value={filters.sortBy}
               onChange={(e) => updateFilter("sortBy", e.target.value as AlertFilterValues["sortBy"])}
-              className="bg-transparent text-xs font-black text-[#111111] focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs font-black text-black focus:outline-none cursor-pointer"
               aria-label="Sort alerts"
             >
-              <option value="severity" className="bg-[#2E120D] text-white">Highest Severity</option>
-              <option value="newest" className="bg-[#2E120D] text-white">Newest First</option>
-              <option value="oldest" className="bg-[#2E120D] text-white">Oldest First</option>
-              <option value="confidence" className="bg-[#2E120D] text-white">Confidence Score</option>
-              <option value="population" className="bg-[#2E120D] text-white">Population at Risk</option>
+              <option value="severity" className="bg-[#FFF5E6] text-black">Highest Severity</option>
+              <option value="newest" className="bg-[#FFF5E6] text-black">Newest First</option>
+              <option value="oldest" className="bg-[#FFF5E6] text-black">Oldest First</option>
+              <option value="confidence" className="bg-[#FFF5E6] text-black">Confidence Score</option>
+              <option value="population" className="bg-[#FFF5E6] text-black">Population at Risk</option>
             </select>
           </div>
 
-          <div className="flex items-center gap-1.5 rounded-2xl border border-[#166534] bg-[#14532D] px-3 py-1.5 text-xs font-black text-white shadow-xs">
+          <div className="flex items-center gap-1.5 rounded-2xl border border-emerald-800 bg-emerald-700 px-3 py-1.5 text-xs font-black text-white shadow-xs">
             <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
             <span className="font-black tracking-tight">{totalResults}</span>
             <span className="text-[10px] font-bold text-white/90">{t.alerts || "ALERTS"}</span>
@@ -176,14 +176,14 @@ export function AlertFilters({
       </div>
 
       {/* Row 2: Apple-Style Spring Severity Tabs Track */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#85431E]/30 pt-3">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-black/15 pt-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="text-xs font-black uppercase tracking-wider text-[#111111] hidden sm:inline">
+          <span className="text-xs font-black uppercase tracking-wider text-black hidden sm:inline">
             SEVERITY:
           </span>
           <div
             ref={severityTrackRef}
-            className="rakshak-pill-track !p-1.5 !bg-[#2E120D] !border !border-[#85431E]/50 rounded-2xl shadow-xl flex items-center gap-1"
+            className="rakshak-pill-track !p-1.5 !bg-black/10 !border !border-black/20 rounded-2xl shadow-inner flex items-center gap-1"
           >
             {/* Sliding Spring Active Pill */}
             <div
@@ -199,59 +199,59 @@ export function AlertFilters({
               type="button"
               data-severity-id="all"
               onClick={() => updateFilter("severity", "all")}
-              className={`rakshak-nav-btn !px-3.5 !py-1.5 text-xs font-bold transition-colors ${
-                filters.severity === "all" ? "active text-white font-bold" : "text-[#D9C4B2] hover:text-white"
+              className={`rakshak-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all relative z-10 select-none cursor-pointer ${
+                filters.severity === "all" ? "active text-black font-black" : "text-black/80 hover:text-black"
               }`}
             >
-              {t.allAlerts || "All Alerts"}
+              All Severities
             </button>
 
             <button
               type="button"
               data-severity-id="critical"
               onClick={() => updateFilter("severity", "critical")}
-              className={`rakshak-nav-btn !px-3.5 !py-1.5 text-xs font-bold transition-colors ${
-                filters.severity === "critical" ? "active text-white font-bold" : "text-[#D9C4B2] hover:text-white"
+              className={`rakshak-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all relative z-10 select-none cursor-pointer ${
+                filters.severity === "critical" ? "active text-white font-black" : "text-red-950 hover:text-red-700"
               }`}
             >
-              <span className="h-2 w-2 rounded-full bg-[#EF4444] mr-1.5 shadow-[0_0_8px_#ef4444]" />
-              <span className="text-[#EF4444] font-bold">{t.critical || "Critical"}</span>
+              <span className="h-2 w-2 rounded-full bg-red-600 mr-1.5 shadow-[0_0_8px_#dc2626]" />
+              <span className="font-bold">{t.critical || "Critical"}</span>
             </button>
 
             <button
               type="button"
               data-severity-id="high"
               onClick={() => updateFilter("severity", "high")}
-              className={`rakshak-nav-btn !px-3.5 !py-1.5 text-xs font-bold transition-colors ${
-                filters.severity === "high" ? "active text-white font-bold" : "text-[#D9C4B2] hover:text-white"
+              className={`rakshak-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all relative z-10 select-none cursor-pointer ${
+                filters.severity === "high" ? "active text-white font-black" : "text-orange-950 hover:text-orange-700"
               }`}
             >
-              <span className="h-2 w-2 rounded-full bg-[#F97316] mr-1.5 shadow-[0_0_8px_#f97316]" />
-              <span className="text-[#F97316] font-bold">{t.high || "High"}</span>
+              <span className="h-2 w-2 rounded-full bg-orange-500 mr-1.5 shadow-[0_0_8px_#f97316]" />
+              <span className="font-bold">{t.high || "High"}</span>
             </button>
 
             <button
               type="button"
               data-severity-id="medium"
               onClick={() => updateFilter("severity", "medium")}
-              className={`rakshak-nav-btn !px-3.5 !py-1.5 text-xs font-bold transition-colors ${
-                filters.severity === "medium" ? "active text-white font-bold" : "text-[#D9C4B2] hover:text-white"
+              className={`rakshak-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all relative z-10 select-none cursor-pointer ${
+                filters.severity === "medium" ? "active text-black font-black" : "text-amber-950 hover:text-amber-800"
               }`}
             >
-              <span className="h-2 w-2 rounded-full bg-[#F59E0B] mr-1.5 shadow-[0_0_8px_#f59e0b]" />
-              <span className="text-[#F59E0B] font-bold">{t.moderate || "Moderate"}</span>
+              <span className="h-2 w-2 rounded-full bg-amber-500 mr-1.5 shadow-[0_0_8px_#f59e0b]" />
+              <span className="font-bold">{t.moderate || "Medium"}</span>
             </button>
 
             <button
               type="button"
               data-severity-id="low"
               onClick={() => updateFilter("severity", "low")}
-              className={`rakshak-nav-btn !px-3.5 !py-1.5 text-xs font-bold transition-colors ${
-                filters.severity === "low" ? "active text-white font-bold" : "text-[#D9C4B2] hover:text-white"
+              className={`rakshak-pill-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all relative z-10 select-none cursor-pointer ${
+                filters.severity === "low" ? "active text-white font-black" : "text-emerald-950 hover:text-emerald-800"
               }`}
             >
-              <span className="h-2 w-2 rounded-full bg-[#10B981] mr-1.5 shadow-[0_0_8px_#10b981]" />
-              <span className="text-[#10B981] font-bold">{t.low || "Low"}</span>
+              <span className="h-2 w-2 rounded-full bg-emerald-600 mr-1.5 shadow-[0_0_8px_#059669]" />
+              <span className="font-bold">{t.low || "Low"}</span>
             </button>
           </div>
         </div>
@@ -260,9 +260,9 @@ export function AlertFilters({
           <button
             type="button"
             onClick={onClearAll}
-            className="rakshak-action-btn gap-1.5 !bg-[#2E120D] !text-white !border-[#85431E]/50 hover:!bg-black font-bold shadow-xs"
+            className="rakshak-action-btn gap-1.5 bg-gradient-to-b from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] text-black border border-black/30 hover:border-black/50 font-bold shadow-xs cursor-pointer"
           >
-            <RotateCcw className="h-3 w-3 text-[#D39858]" />
+            <RotateCcw className="h-3 w-3 text-black" />
             <span>Reset All Filters</span>
           </button>
         )}
@@ -275,15 +275,15 @@ export function AlertFilters({
           <select
             value={filters.source}
             onChange={(e) => updateFilter("source", e.target.value)}
-            className="w-full h-9 rounded-2xl border border-[#85431E]/50 bg-[#2E120D] px-3 text-xs font-bold text-[#F5E6D3] focus:border-[#D39858] focus:outline-none cursor-pointer transition-all shadow-sm"
+            className="w-full h-9 rounded-2xl border border-black/25 bg-gradient-to-b from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] px-3 text-xs font-bold text-black focus:border-black/50 focus:outline-none cursor-pointer transition-all shadow-xs"
             aria-label="Filter Provenance Source"
           >
-            <option value="all" className="bg-[#2E120D] text-white">All Sources</option>
-            <option value="usgs" className="bg-[#2E120D] text-white">USGS Seismic</option>
-            <option value="nasa_eonet" className="bg-[#2E120D] text-white">NASA EONET</option>
-            <option value="gdacs" className="bg-[#2E120D] text-white">UN GDACS</option>
-            <option value="open_meteo" className="bg-[#2E120D] text-white">Open-Meteo</option>
-            <option value="seed" className="bg-[#2E120D] text-white">Baseline Seed</option>
+            <option value="all" className="bg-[#FFF5E6] text-black">All Sources</option>
+            <option value="usgs" className="bg-[#FFF5E6] text-black">USGS Seismic</option>
+            <option value="nasa_eonet" className="bg-[#FFF5E6] text-black">NASA EONET</option>
+            <option value="gdacs" className="bg-[#FFF5E6] text-black">UN GDACS</option>
+            <option value="open_meteo" className="bg-[#FFF5E6] text-black">Open-Meteo</option>
+            <option value="seed" className="bg-[#FFF5E6] text-black">Baseline Seed</option>
           </select>
         </div>
 
@@ -292,17 +292,17 @@ export function AlertFilters({
           <select
             value={filters.hazardType}
             onChange={(e) => updateFilter("hazardType", e.target.value)}
-            className="w-full h-9 rounded-2xl border border-[#85431E]/50 bg-[#2E120D] px-3 text-xs font-bold text-[#F5E6D3] focus:border-[#D39858] focus:outline-none cursor-pointer transition-all shadow-sm"
+            className="w-full h-9 rounded-2xl border border-black/25 bg-gradient-to-b from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] px-3 text-xs font-bold text-black focus:border-black/50 focus:outline-none cursor-pointer transition-all shadow-xs"
             aria-label="Filter Hazard Category"
           >
-            <option value="all" className="bg-[#2E120D] text-white">All Hazards</option>
-            <option value="cyclone" className="bg-[#2E120D] text-white">Cyclone / Storm</option>
-            <option value="flood" className="bg-[#2E120D] text-white">Flood Inundation</option>
-            <option value="earthquake" className="bg-[#2E120D] text-white">Earthquake</option>
-            <option value="fire" className="bg-[#2E120D] text-white">Wildfire Hotspot</option>
-            <option value="heatwave" className="bg-[#2E120D] text-white">Heatwave</option>
-            <option value="landslide" className="bg-[#2E120D] text-white">Landslide / GLOF</option>
-            <option value="tsunami" className="bg-[#2E120D] text-white">Tsunami</option>
+            <option value="all" className="bg-[#FFF5E6] text-black">All Hazards</option>
+            <option value="cyclone" className="bg-[#FFF5E6] text-black">Cyclone / Storm</option>
+            <option value="flood" className="bg-[#FFF5E6] text-black">Flood Inundation</option>
+            <option value="earthquake" className="bg-[#FFF5E6] text-black">Earthquake</option>
+            <option value="fire" className="bg-[#FFF5E6] text-black">Wildfire Hotspot</option>
+            <option value="heatwave" className="bg-[#FFF5E6] text-black">Heatwave</option>
+            <option value="landslide" className="bg-[#FFF5E6] text-black">Landslide / GLOF</option>
+            <option value="tsunami" className="bg-[#FFF5E6] text-black">Tsunami</option>
           </select>
         </div>
 
@@ -311,12 +311,12 @@ export function AlertFilters({
           <select
             value={filters.state}
             onChange={(e) => updateFilter("state", e.target.value)}
-            className="w-full h-9 rounded-2xl border border-[#85431E]/50 bg-[#2E120D] px-3 text-xs font-bold text-[#F5E6D3] focus:border-[#D39858] focus:outline-none cursor-pointer transition-all shadow-sm"
+            className="w-full h-9 rounded-2xl border border-black/25 bg-gradient-to-b from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] px-3 text-xs font-bold text-black focus:border-black/50 focus:outline-none cursor-pointer transition-all shadow-xs"
             aria-label="Filter State"
           >
-            <option value="all" className="bg-[#2E120D] text-white">All States & Regions</option>
+            <option value="all" className="bg-[#FFF5E6] text-black">All States & Regions</option>
             {INDIAN_STATES.map((s) => (
-              <option key={s.code} value={s.name} className="bg-[#2E120D] text-white">
+              <option key={s.code} value={s.name} className="bg-[#FFF5E6] text-black">
                 {s.name}
               </option>
             ))}
@@ -328,16 +328,16 @@ export function AlertFilters({
           <select
             value={filters.status}
             onChange={(e) => updateFilter("status", e.target.value)}
-            className="w-full h-9 rounded-2xl border border-[#85431E]/50 bg-[#2E120D] px-3 text-xs font-bold text-[#F5E6D3] focus:border-[#D39858] focus:outline-none cursor-pointer transition-all shadow-sm"
+            className="w-full h-9 rounded-2xl border border-black/25 bg-gradient-to-b from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] px-3 text-xs font-bold text-black focus:border-black/50 focus:outline-none cursor-pointer transition-all shadow-xs"
             aria-label="Filter Alert Status"
           >
-            <option value="all" className="bg-[#2E120D] text-white">All Statuses</option>
-            <option value="new" className="bg-[#2E120D] text-white">New</option>
-            <option value="active" className="bg-[#2E120D] text-white">Active</option>
-            <option value="updated" className="bg-[#2E120D] text-white">Updated</option>
-            <option value="escalated" className="bg-[#2E120D] text-white">Escalated</option>
-            <option value="resolved" className="bg-[#2E120D] text-white">Resolved</option>
-            <option value="expired" className="bg-[#2E120D] text-white">Expired</option>
+            <option value="all" className="bg-[#FFF5E6] text-black">All Statuses</option>
+            <option value="new" className="bg-[#FFF5E6] text-black">New</option>
+            <option value="active" className="bg-[#FFF5E6] text-black">Active</option>
+            <option value="updated" className="bg-[#FFF5E6] text-black">Updated</option>
+            <option value="escalated" className="bg-[#FFF5E6] text-black">Escalated</option>
+            <option value="resolved" className="bg-[#FFF5E6] text-black">Resolved</option>
+            <option value="expired" className="bg-[#FFF5E6] text-black">Expired</option>
           </select>
         </div>
 
@@ -346,12 +346,12 @@ export function AlertFilters({
           <select
             value={filters.minConfidence}
             onChange={(e) => updateFilter("minConfidence", Number(e.target.value))}
-            className="w-full h-9 rounded-2xl border border-[#85431E]/50 bg-[#2E120D] px-3 text-xs font-bold text-[#F5E6D3] focus:border-[#D39858] focus:outline-none cursor-pointer transition-all shadow-sm"
+            className="w-full h-9 rounded-2xl border border-black/25 bg-gradient-to-b from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] px-3 text-xs font-bold text-black focus:border-black/50 focus:outline-none cursor-pointer transition-all shadow-xs"
             aria-label="Filter Minimum Confidence"
           >
-            <option value={0} className="bg-[#2E120D] text-white">Any Confidence</option>
-            <option value={80} className="bg-[#2E120D] text-white">≥ 80% Confidence</option>
-            <option value={90} className="bg-[#2E120D] text-white">≥ 90% Very High</option>
+            <option value={0} className="bg-[#FFF5E6] text-black">Any Confidence</option>
+            <option value={80} className="bg-[#FFF5E6] text-black">≥ 80% Confidence</option>
+            <option value={90} className="bg-[#FFF5E6] text-black">≥ 90% Very High</option>
           </select>
         </div>
 
@@ -360,18 +360,17 @@ export function AlertFilters({
           <select
             value={filters.timeframe}
             onChange={(e) => updateFilter("timeframe", e.target.value)}
-            className="w-full h-9 rounded-2xl border border-[#85431E]/50 bg-[#2E120D] px-3 text-xs font-bold text-[#F5E6D3] focus:border-[#D39858] focus:outline-none cursor-pointer transition-all shadow-sm"
+            className="w-full h-9 rounded-2xl border border-black/25 bg-gradient-to-b from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] px-3 text-xs font-bold text-black focus:border-black/50 focus:outline-none cursor-pointer transition-all shadow-xs"
             aria-label="Filter Timeframe"
           >
-            <option value="all" className="bg-[#2E120D] text-white">All Timeframes</option>
-            <option value="1h" className="bg-[#2E120D] text-white">Past 1 Hour</option>
-            <option value="6h" className="bg-[#2E120D] text-white">Past 6 Hours</option>
-            <option value="24h" className="bg-[#2E120D] text-white">Past 24 Hours</option>
-            <option value="7d" className="bg-[#2E120D] text-white">Past 7 Days</option>
+            <option value="all" className="bg-[#FFF5E6] text-black">All Timeframes</option>
+            <option value="1h" className="bg-[#FFF5E6] text-black">Past 1 Hour</option>
+            <option value="6h" className="bg-[#FFF5E6] text-black">Past 6 Hours</option>
+            <option value="24h" className="bg-[#FFF5E6] text-black">Past 24 Hours</option>
+            <option value="7d" className="bg-[#FFF5E6] text-black">Past 7 Days</option>
           </select>
         </div>
       </div>
     </div>
   );
 }
-

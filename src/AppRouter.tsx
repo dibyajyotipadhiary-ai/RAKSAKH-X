@@ -21,11 +21,16 @@ const InfrastructurePage = lazy(() => import("@/pages/InfrastructurePage"));
 const CrowdReportsPage = lazy(() => import("@/pages/CrowdReportsPage"));
 const FloodHistoryPage = lazy(() => import("@/pages/FloodHistoryPage"));
 const AnalyticsPage = lazy(() => import("@/pages/AnalyticsPage"));
+const SimulatorPage = lazy(() => import("@/pages/SimulatorPage"));
+const ReliefInventoryPage = lazy(() => import("@/pages/ReliefInventoryPage"));
 const AuthoritiesPage = lazy(() => import("@/pages/AuthoritiesPage"));
 const SettingsPage = lazy(() => import("@/pages/SettingsPage"));
 const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
 const LiveMapPage = lazy(() => import("@/pages/LiveMapPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+const ResourceDeploymentPage = lazy(() => import("@/pages/ResourceDeploymentPage"));
+const RescueTeamDispatchPage = lazy(() => import("@/pages/RescueTeamDispatchPage"));
+const ShelterCapacityPage = lazy(() => import("@/pages/ShelterCapacityPage"));
 const RakshakIntroAuth = lazy(() =>
   import("@/components/intro/RakshakIntroAuth").then((m) => ({ default: m.RakshakIntroAuth }))
 );
@@ -133,10 +138,34 @@ export function AppRouter() {
           }
         />
         <Route
+          path="/shelters"
+          element={
+            <AppLayout>
+              <ShelterCapacityPage />
+            </AppLayout>
+          }
+        />
+        <Route
           path="/crowd-reports"
           element={
             <AppLayout>
               <CrowdReportsPage />
+            </AppLayout>
+          }
+        />
+        <Route
+          path="/resources"
+          element={
+            <AppLayout>
+              <ResourceDeploymentPage />
+            </AppLayout>
+          }
+        />
+        <Route
+          path="/rescue-dispatch"
+          element={
+            <AppLayout>
+              <RescueTeamDispatchPage />
             </AppLayout>
           }
         />
@@ -153,6 +182,22 @@ export function AppRouter() {
           element={
             <AppLayout>
               <AnalyticsPage />
+            </AppLayout>
+          }
+        />
+        <Route
+          path="/simulator"
+          element={
+            <AppLayout>
+              <SimulatorPage />
+            </AppLayout>
+          }
+        />
+        <Route
+          path="/relief-inventory"
+          element={
+            <AppLayout>
+              <ReliefInventoryPage />
             </AppLayout>
           }
         />

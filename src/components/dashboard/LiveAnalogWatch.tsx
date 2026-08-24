@@ -68,7 +68,7 @@ export function LiveAnalogWatch({ size = 180, className = "" }: LiveAnalogWatchP
         ctx.fillStyle = rimGradient;
         ctx.fill();
 
-        // Outer Specular Highlight Ring (Honey Garlic / Bronze)
+        // Outer Specular Highlight Ring (Bronze / Black)
         ctx.strokeStyle = "#85431E";
         ctx.lineWidth = 2;
         ctx.stroke();
@@ -98,104 +98,98 @@ export function LiveAnalogWatch({ size = 180, className = "" }: LiveAnalogWatchP
 
         // 3. Tick Marks (12 Major Hour Markers + 60 Minute Pips)
         for (let i = 0; i < 60; i++) {
-          const angle = (i * Math.PI) / 30 - Math.PI / 2;
-          const isHour = i % 5 === 0;
-          const isCardinal = i % 15 === 0;
+          const angle = (i * Math.PI) / 30;
+          const isMajor = i % 5 === 0;
 
-          const innerR = isCardinal
-            ? radius * 0.72
-            : isHour
-            ? radius * 0.78
-            : radius * 0.86;
-          const outerR = radius * 0.9;
+          const rInner = radius - (isMajor ? 12 : 7);
+          const rOuter = radius - 5;
 
-          const x1 = cx + Math.cos(angle) * innerR;
-          const y1 = cy + Math.sin(angle) * innerR;
-          const x2 = cx + Math.cos(angle) * outerR;
-          const y2 = cy + Math.sin(angle) * outerR;
+          const x1 = cx + Math.sin(angle) * rInner;
+          const y1 = cy - Math.cos(angle) * rInner;
+          const x2 = cx + Math.sin(angle) * rOuter;
+          const y2 = cy - Math.cos(angle) * rOuter;
 
           ctx.beginPath();
           ctx.moveTo(x1, y1);
           ctx.lineTo(x2, y2);
-
-          if (isCardinal) {
-            ctx.strokeStyle = "#111111";
-            ctx.lineWidth = 2.8;
-          } else if (isHour) {
-            ctx.strokeStyle = "#2E120D";
-            ctx.lineWidth = 2.0;
-          } else {
-            ctx.strokeStyle = "rgba(52, 21, 15, 0.45)";
-            ctx.lineWidth = 1.2;
-          }
+          ctx.strokeStyle = isMajor ? "#111111" : "#85431E";
+          ctx.lineWidth = isMajor ? 2.2 : 1;
+          ctx.lineCap = "round";
           ctx.stroke();
         }
 
-        // Hour Numbers for 12, 3, 6, 9
-        ctx.font = "bold 11px Inter, sans-serif";
+        // 4. Roman / Numeric Numerals for 12, 3, 6, 9
+        ctx.fillStyle = "#111111";
+        ctx.font = `bold ${Math.max(10, Math.round(radius * 0.16))}px 'Palatino Linotype', 'Book Antiqua', Palatino, serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = "#111111";
-        ctx.fillText("12", cx, cy - radius * 0.62);
-        ctx.fillText("3", cx + radius * 0.62, cy);
-        ctx.fillText("6", cx, cy + radius * 0.62);
-        ctx.fillText("9", cx - radius * 0.62, cy);
 
-        // Subtle Branding inside Clock Face
-        ctx.font = "bold 7px Inter, sans-serif";
+        const numR = radius * 0.72;
+        ctx.fillText("12", cx, cy - numR);
+        ctx.fillText("3", cx + numR, cy);
+        ctx.fillText("6", cx, cy + numR);
+        ctx.fillText("9", cx - numR, cy);
+
+        // Center Brand Emblem
+        ctx.font = `bold ${Math.max(7, Math.round(radius * 0.08))}px 'Palatino Linotype', 'Book Antiqua', Palatino, serif`;
         ctx.fillStyle = "#34150F";
-        ctx.fillText("NEOC SYNC", cx, cy - radius * 0.28);
+        ctx.fillText("RAKSHAK-X", cx, cy - radius * 0.32);
 
-        // 4. Hour Hand
-        const hourAngle = (h * Math.PI) / 6 - Math.PI / 2;
-        const hourLen = radius * 0.48;
-        const hourBackLen = radius * 0.12;
-
+        // 5. Hour Hand
         ctx.save();
+        ctx.beginPath();
+        const hAngle = ((h % 12) * Math.PI) / 6;
+        const hLen = radius * 0.52;
+        const hBack = radius * 0.12;
+
+        ctx.moveTo(cx - Math.sin(hAngle) * hBack, cy + Math.cos(hAngle) * hBack);
+        ctx.lineTo(cx + Math.sin(hAngle) * hLen, cy - Math.cos(hAngle) * hLen);
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
         ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
         ctx.shadowBlur = 4;
-        ctx.beginPath();
-        ctx.moveTo(cx - Math.cos(hourAngle) * hourBackLen, cy - Math.sin(hourAngle) * hourBackLen);
-        ctx.lineTo(cx + Math.cos(hourAngle) * hourLen, cy + Math.sin(hourAngle) * hourLen);
-        ctx.strokeStyle = "#111111";
-        ctx.lineWidth = 3.8;
-        ctx.lineCap = "round";
+        ctx.shadowOffsetX = 1;
+        ctx.shadowOffsetY = 2;
         ctx.stroke();
         ctx.restore();
 
-        // 5. Minute Hand
-        const minAngle = (m * Math.PI) / 30 - Math.PI / 2;
-        const minLen = radius * 0.68;
-        const minBackLen = radius * 0.14;
-
+        // 6. Minute Hand
         ctx.save();
+        ctx.beginPath();
+        const mAngle = (m * Math.PI) / 30;
+        const mLen = radius * 0.74;
+        const mBack = radius * 0.14;
+
+        ctx.moveTo(cx - Math.sin(mAngle) * mBack, cy + Math.cos(mAngle) * mBack);
+        ctx.lineTo(cx + Math.sin(mAngle) * mLen, cy - Math.cos(mAngle) * mLen);
+        ctx.strokeStyle = "#222222";
+        ctx.lineWidth = 2.8;
+        ctx.lineCap = "round";
         ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
         ctx.shadowBlur = 5;
-        ctx.beginPath();
-        ctx.moveTo(cx - Math.cos(minAngle) * minBackLen, cy - Math.sin(minAngle) * minBackLen);
-        ctx.lineTo(cx + Math.cos(minAngle) * minLen, cy + Math.sin(minAngle) * minLen);
-        ctx.strokeStyle = "#2E120D";
-        ctx.lineWidth = 2.6;
-        ctx.lineCap = "round";
+        ctx.shadowOffsetX = 1.5;
+        ctx.shadowOffsetY = 2.5;
         ctx.stroke();
         ctx.restore();
 
-        // 6. Smooth Sweeping Second Hand
-        const secAngle = (s * Math.PI) / 30 - Math.PI / 2;
-        const secLen = radius * 0.82;
-        const secBackLen = radius * 0.2;
-
+        // 7. Second Hand (Deep Red / Bronze with counterweight pip)
         ctx.save();
         ctx.beginPath();
-        ctx.moveTo(cx - Math.cos(secAngle) * secBackLen, cy - Math.sin(secAngle) * secBackLen);
-        ctx.lineTo(cx + Math.cos(secAngle) * secLen, cy + Math.sin(secAngle) * secLen);
+        const sAngle = (s * Math.PI) / 30;
+        const sLen = radius * 0.82;
+        const sBack = radius * 0.22;
+
+        ctx.moveTo(cx - Math.sin(sAngle) * sBack, cy + Math.cos(sAngle) * sBack);
+        ctx.lineTo(cx + Math.sin(sAngle) * sLen, cy - Math.cos(sAngle) * sLen);
         ctx.strokeStyle = "#85431E";
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.5;
+        ctx.lineCap = "round";
         ctx.stroke();
 
-        const pipR = radius * 0.58;
-        const pipX = cx + Math.cos(secAngle) * pipR;
-        const pipY = cy + Math.sin(secAngle) * pipR;
+        // Second Hand Counterweight Pip
+        const pipX = cx - Math.sin(sAngle) * (sBack * 0.65);
+        const pipY = cy + Math.cos(sAngle) * (sBack * 0.65);
         ctx.beginPath();
         ctx.arc(pipX, pipY, 2.5, 0, Math.PI * 2);
         ctx.fillStyle = "#85431E";
@@ -251,13 +245,14 @@ export function LiveAnalogWatch({ size = 180, className = "" }: LiveAnalogWatchP
 
   return (
     <div
-      className={`rakshak-gold-alert-card relative flex flex-col items-center justify-center rounded-3xl p-4 sm:p-5 border border-[#85431E]/40 shadow-xl backdrop-blur-xl transition-all duration-300 hover:border-[#85431E]/70 group ${className}`}
+      className={`relative flex flex-col items-center justify-center rounded-3xl p-4 sm:p-5 border border-black/25 bg-gradient-to-br from-[#FFF0D9] via-[#F5D2A0] to-[#E2B887] shadow-[inset_0_1px_2px_rgba(255,255,255,0.7),0_8px_25px_rgba(133,67,30,0.18)] transition-all duration-300 group select-none text-black ${className}`}
+      style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
       aria-label="Command Center Precision Clock"
     >
-      {/* Clock Face Header Pill — Gold Plated */}
-      <div className="relative z-10 flex items-center gap-1.5 mb-2.5 px-3 py-1 rounded-full bg-[#BA7B3C]/30 border border-[#85431E]/50 text-[10px] font-black uppercase tracking-wider text-[#111111] shadow-xs">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#14532D] animate-ping" />
-        <span className="text-[#111111] font-black">COMMAND CLOCK</span>
+      {/* Clock Face Header Pill */}
+      <div className="relative z-10 flex items-center gap-1.5 mb-2 px-3 py-0.5 rounded-full bg-black/10 border border-black/20 text-[9.5px] font-black uppercase tracking-wider text-black shadow-2xs">
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-800 animate-ping" />
+        <span className="text-black font-black">COMMAND CLOCK</span>
       </div>
 
       {/* Analog Canvas */}
@@ -269,17 +264,17 @@ export function LiveAnalogWatch({ size = 180, className = "" }: LiveAnalogWatchP
         />
       </div>
 
-      {/* Digital Time & Date Readout — Gold Plated Readout Well */}
-      <div className="relative z-10 mt-3 text-center w-full rounded-2xl p-2.5 bg-[#BA7B3C]/25 border border-[#85431E]/40 shadow-inner">
-        <div className="font-mono text-lg sm:text-xl font-black tracking-tight text-[#111111] flex items-center justify-center gap-1">
+      {/* Digital Time & Date Readout */}
+      <div className="relative z-10 mt-2 text-center w-full rounded-xl p-2 bg-black/10 border border-black/15 shadow-inner text-black">
+        <div className="font-mono text-base sm:text-lg font-black tracking-tight text-black flex items-center justify-center gap-1">
           <span>{digitalTime}</span>
         </div>
-        <div className="text-[11px] font-bold text-[#2E120D] tracking-wide mt-0.5">
+        <div className="text-[10.5px] font-bold text-black tracking-wide mt-0.5">
           {dateStr}
         </div>
-        <div className="text-[9px] font-mono font-black text-[#34150F] mt-1 flex items-center justify-center gap-1">
-          <Clock className="h-2.5 w-2.5 text-[#85431E]" />
-          <span className="truncate max-w-[130px]">{timezoneStr}</span>
+        <div className="text-[9px] font-mono font-bold text-black/80 mt-0.5 flex items-center justify-center gap-1">
+          <Clock className="h-2.5 w-2.5 text-black" />
+          <span className="truncate max-w-[160px]">{timezoneStr}</span>
         </div>
       </div>
     </div>

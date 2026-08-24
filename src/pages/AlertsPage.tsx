@@ -267,17 +267,17 @@ export default function AlertsPage() {
         />
 
         {/* 2. NATIONAL EMERGENCY ALERT Header */}
-        <div className="rakshak-gold-alert-card relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-3xl p-5 sm:p-6 shadow-xl border border-[#85431E]/40 overflow-hidden">
+        <div className="rakshak-gold-alert-card relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-3xl p-5 sm:p-6 shadow-xl border border-black/25 overflow-hidden">
           <div className="relative z-10 flex items-center gap-3.5">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#2E120D] border border-[#85431E]/50 text-[#D39858] shadow-md">
-              <Bell className="h-6 w-6 text-[#D39858] alert-bell-animated" aria-hidden="true" />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-black border border-black/40 text-[#E8C89A] shadow-md">
+              <Bell className="h-6 w-6 text-[#E8C89A] alert-bell-animated" aria-hidden="true" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-xl font-black tracking-tight text-[#111111] sm:text-2xl">
+                <h1 className="text-xl font-black tracking-tight text-black sm:text-2xl font-serif">
                   {t.nationalEmergencyAlert || "NATIONAL EMERGENCY ALERT"}
                 </h1>
-                <span className="rounded-full bg-[#14532D] px-2.5 py-0.5 text-[10px] font-bold text-white border border-[#166534] shadow-xs">
+                <span className="rounded-full bg-emerald-800 px-2.5 py-0.5 text-[10px] font-black text-white border border-emerald-900 shadow-xs">
                   {t.indiaPriority || "INDIA PRIORITY"}
                 </span>
 
@@ -285,12 +285,12 @@ export default function AlertsPage() {
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-mono font-bold border shadow-xs ${
                     connectionStatus === "CONNECTED"
-                      ? "bg-[#14532D] text-white border-[#166534]"
+                      ? "bg-emerald-800 text-white border-emerald-900"
                       : connectionStatus === "CONNECTING"
                       ? "bg-amber-500 text-black border-amber-600"
                       : connectionStatus === "ERROR"
-                      ? "bg-[#7F1D1D] text-white border-[#991B1B]"
-                      : "bg-[#2E120D] text-white border-[#85431E]/50"
+                      ? "bg-red-700 text-white border-red-800"
+                      : "bg-black text-[#E8C89A] border-black/40"
                   }`}
                 >
                   {connectionStatus === "CONNECTED" && <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />}

@@ -167,60 +167,62 @@ export default function AuthoritiesPage() {
   const pendingReports = safeCrowdReports.filter((r) => (r?.status || "").toLowerCase() === "pending");
   const reviewReports = safeCrowdReports.filter((r) => (r?.status || "").toLowerCase() === "under_review");
   const falseReports = safeCrowdReports.filter((r) => (r?.status || "").toLowerCase() === "rejected");
-
   return (
-    <div className="space-y-6 pb-16">
+    <div
+      className="rakshak-page3-container space-y-6 pb-16 select-none"
+      style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
+    >
       {/* Console Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-severity-critical-border bg-card p-5 shadow-lg">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-3xl border border-black/25 bg-gradient-to-r from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] p-5 sm:p-6 shadow-xl text-black">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl gradient-saffron text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-black text-[#E8C89A] border border-black/30 shadow-md">
             <Shield className="h-6 w-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-black font-serif">
                 Authority Command & Control Console
               </h1>
-              <span className="rounded bg-severity-critical/20 px-2 py-0.5 text-[10px] font-bold text-severity-critical uppercase border border-severity-critical/30">
+              <span className="rounded-full bg-red-700 px-2.5 py-0.5 text-[10px] font-black text-white uppercase tracking-wider shadow-sm">
                 RESTRICTED EOC ACCESS
               </span>
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs sm:text-sm font-extrabold text-black/85 mt-0.5">
               National Disaster Management Authority (NDMA) Officer Operations & Audit Enforcement Grid
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
-          <span className="flex items-center gap-1.5 text-severity-low">
-            <CheckCircle2 className="h-4 w-4" />
-            Authenticated Officer ID: NDMA-OFFICER-4821
+        <div className="flex items-center gap-2 text-xs font-mono font-black text-black">
+          <span className="flex items-center gap-1.5 rounded-full bg-black/10 border border-black/20 px-3 py-1">
+            <CheckCircle2 className="h-4 w-4 text-emerald-800" />
+            Officer ID: NDMA-OFFICER-4821
           </span>
         </div>
       </div>
 
       {/* Main Console Tabs */}
       <Tabs defaultValue="active_alerts" className="w-full">
-        <TabsList className="w-full justify-start border-b border-border bg-muted/20 p-1 flex-wrap h-auto gap-1">
-          <TabsTrigger value="active_alerts" icon={<ShieldAlert className="h-3.5 w-3.5" />}>
+        <TabsList className="w-full justify-start border border-black/20 bg-gradient-to-r from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] p-1.5 rounded-2xl flex-wrap h-auto gap-1.5 shadow-sm">
+          <TabsTrigger value="active_alerts" icon={<ShieldAlert className="h-3.5 w-3.5" />} className="font-bold text-black data-[state=active]:bg-black data-[state=active]:text-[#E8C89A]">
             Active Alerts ({activeAlerts.length})
           </TabsTrigger>
-          <TabsTrigger value="pending_reports" icon={<Clock className="h-3.5 w-3.5" />}>
+          <TabsTrigger value="pending_reports" icon={<Clock className="h-3.5 w-3.5" />} className="font-bold text-black data-[state=active]:bg-black data-[state=active]:text-[#E8C89A]">
             Pending Reports ({pendingReports.length})
           </TabsTrigger>
-          <TabsTrigger value="review_reports" icon={<FileText className="h-3.5 w-3.5" />}>
+          <TabsTrigger value="review_reports" icon={<FileText className="h-3.5 w-3.5" />} className="font-bold text-black data-[state=active]:bg-black data-[state=active]:text-[#E8C89A]">
             Under Review ({reviewReports.length})
           </TabsTrigger>
-          <TabsTrigger value="false_reports" icon={<XCircle className="h-3.5 w-3.5" />}>
+          <TabsTrigger value="false_reports" icon={<XCircle className="h-3.5 w-3.5" />} className="font-bold text-black data-[state=active]:bg-black data-[state=active]:text-[#E8C89A]">
             False Reports ({falseReports.length})
           </TabsTrigger>
-          <TabsTrigger value="expired_alerts" icon={<Clock className="h-3.5 w-3.5" />}>
+          <TabsTrigger value="expired_alerts" icon={<Clock className="h-3.5 w-3.5" />} className="font-bold text-black data-[state=active]:bg-black data-[state=active]:text-[#E8C89A]">
             Expired Alerts ({expiredAlerts.length})
           </TabsTrigger>
-          <TabsTrigger value="anomalies" icon={<ServerOff className="h-3.5 w-3.5" />}>
+          <TabsTrigger value="anomalies" icon={<ServerOff className="h-3.5 w-3.5" />} className="font-bold text-black data-[state=active]:bg-black data-[state=active]:text-[#E8C89A]">
             System Anomalies ({anomalies.length})
           </TabsTrigger>
-          <TabsTrigger value="audit_logs" icon={<Activity className="h-3.5 w-3.5" />}>
+          <TabsTrigger value="audit_logs" icon={<Activity className="h-3.5 w-3.5" />} className="font-bold text-black data-[state=active]:bg-black data-[state=active]:text-[#E8C89A]">
             Audit Stream ({auditLogs.length})
           </TabsTrigger>
         </TabsList>
@@ -229,27 +231,27 @@ export default function AuthoritiesPage() {
         <TabsContent value="active_alerts" className="mt-4 space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             {activeAlerts.map((alert) => (
-              <Card key={alert.id} className="border-border p-4 space-y-3">
+              <div key={alert.id} className="liquid-glass rounded-3xl p-5 border border-black/20 shadow-lg space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <SeverityBadge severity={alert.severity} size="sm" />
-                    <span className="font-mono text-xs font-bold text-foreground">{alert.id}</span>
+                    <span className="font-mono text-xs font-black text-black">{alert.id}</span>
                   </div>
-                  <span className="text-[10px] text-muted-foreground font-mono">{alert.state}</span>
+                  <span className="text-[10px] text-black/75 font-mono font-bold">{alert.state}</span>
                 </div>
 
-                <p className="text-sm font-bold text-foreground leading-snug">{alert.title}</p>
-                <p className="text-xs text-muted-foreground line-clamp-2">{alert.summary}</p>
+                <p className="text-sm font-black text-black leading-snug font-serif">{alert.title}</p>
+                <p className="text-xs text-black/80 font-medium line-clamp-2">{alert.summary}</p>
 
                 {/* Officer Actions Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-3">
-                  <span className="text-[10px] text-muted-foreground font-mono">Issued by: {alert.issuedBy}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/20 pt-3">
+                  <span className="text-[10px] text-black/70 font-mono font-bold">Issued by: {alert.issuedBy}</span>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <Button
                       variant="destructive"
                       size="xs"
                       onClick={() => openActionModal(alert.id, "Alert", "escalate_alert", "Escalate Alert Level")}
-                      className="text-xs"
+                      className="text-xs bg-red-700 hover:bg-red-800 text-white font-black"
                     >
                       Escalate
                     </Button>
@@ -257,7 +259,7 @@ export default function AuthoritiesPage() {
                       variant="outline"
                       size="xs"
                       onClick={() => openActionModal(alert.id, "Alert", "resolve_alert", "Resolve Alert")}
-                      className="text-xs"
+                      className="text-xs font-black bg-gradient-to-r from-[#FFF5E6] to-[#FFE8CC] text-black border-black/30"
                     >
                       Resolve
                     </Button>
@@ -265,13 +267,13 @@ export default function AuthoritiesPage() {
                       variant="ghost"
                       size="xs"
                       onClick={() => openActionModal(alert.id, "Alert", "expire_alert", "Expire Alert")}
-                      className="text-xs text-muted-foreground"
+                      className="text-xs text-black/70 hover:text-black font-bold"
                     >
                       Expire
                     </Button>
                   </div>
                 </div>
-              </Card>
+              </div>
             ))}
           </div>
         </TabsContent>
@@ -280,21 +282,21 @@ export default function AuthoritiesPage() {
         <TabsContent value="pending_reports" className="mt-4 space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             {pendingReports.map((report) => (
-              <Card key={report.id} className="border-border p-4 space-y-3">
+              <div key={report.id} className="liquid-glass rounded-3xl p-5 border border-black/20 shadow-lg space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-primary">{report.id}</span>
-                  <span className="text-[10px] font-bold uppercase text-severity-moderate">Pending Review</span>
+                  <span className="font-mono text-xs font-black text-black">{report.id}</span>
+                  <span className="text-[10px] font-black uppercase text-amber-800">Pending Review</span>
                 </div>
-                <p className="text-sm font-bold text-foreground">{report.title}</p>
-                <p className="text-xs text-muted-foreground">{report.location} ({report.state})</p>
+                <p className="text-sm font-black text-black font-serif">{report.title}</p>
+                <p className="text-xs text-black/80 font-medium">{report.location} ({report.state})</p>
 
-                <div className="flex items-center justify-between border-t border-border/50 pt-3">
-                  <span className="text-xs text-muted-foreground">Reporter: {report.reporterRole}</span>
+                <div className="flex items-center justify-between border-t border-black/20 pt-3">
+                  <span className="text-xs text-black/70 font-bold">Reporter: {report.reporterRole}</span>
                   <div className="flex items-center gap-2">
                     <Button
-                      variant="success"
                       size="xs"
                       onClick={() => openActionModal(report.id, "Report", "confirm_report", "Confirm & Verify Report")}
+                      className="bg-emerald-800 hover:bg-emerald-900 text-white font-black text-xs"
                     >
                       Confirm Report
                     </Button>
@@ -302,12 +304,13 @@ export default function AuthoritiesPage() {
                       variant="destructive"
                       size="xs"
                       onClick={() => openActionModal(report.id, "Report", "reject_report", "Reject False Report")}
+                      className="bg-red-700 hover:bg-red-800 text-white font-black text-xs"
                     >
                       Reject
                     </Button>
                   </div>
                 </div>
-              </Card>
+              </div>
             ))}
           </div>
         </TabsContent>
@@ -316,18 +319,18 @@ export default function AuthoritiesPage() {
         <TabsContent value="review_reports" className="mt-4 space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             {reviewReports.map((report) => (
-              <Card key={report.id} className="border-border p-4 space-y-3">
+              <div key={report.id} className="liquid-glass rounded-3xl p-5 border border-black/20 shadow-lg space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-primary">{report.id}</span>
-                  <span className="text-[10px] font-bold uppercase text-severity-info">Under Review</span>
+                  <span className="font-mono text-xs font-black text-black">{report.id}</span>
+                  <span className="text-[10px] font-black uppercase text-blue-800">Under Review</span>
                 </div>
-                <p className="text-sm font-bold text-foreground">{report.title}</p>
-                <p className="text-xs text-muted-foreground">{report.description}</p>
-                <div className="flex items-center justify-end gap-2 pt-2">
+                <p className="text-sm font-black text-black font-serif">{report.title}</p>
+                <p className="text-xs text-black/80 font-medium">{report.description}</p>
+                <div className="flex items-center justify-end gap-2 pt-2 border-t border-black/20">
                   <Button
-                    variant="success"
                     size="xs"
                     onClick={() => openActionModal(report.id, "Report", "confirm_report", "Confirm Report")}
+                    className="bg-emerald-800 hover:bg-emerald-900 text-white font-black text-xs"
                   >
                     Confirm
                   </Button>
@@ -335,11 +338,12 @@ export default function AuthoritiesPage() {
                     variant="destructive"
                     size="xs"
                     onClick={() => openActionModal(report.id, "Report", "reject_report", "Reject Report")}
+                    className="bg-red-700 hover:bg-red-800 text-white font-black text-xs"
                   >
                     Reject
                   </Button>
                 </div>
-              </Card>
+              </div>
             ))}
           </div>
         </TabsContent>
@@ -348,14 +352,14 @@ export default function AuthoritiesPage() {
         <TabsContent value="false_reports" className="mt-4 space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             {falseReports.map((report) => (
-              <Card key={report.id} className="border-border p-4 space-y-2 opacity-75">
+              <div key={report.id} className="liquid-glass rounded-3xl p-5 border border-black/20 shadow-md space-y-2 opacity-85">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-severity-critical">{report.id}</span>
-                  <span className="text-[10px] font-bold uppercase text-severity-critical">Rejected False Alarm</span>
+                  <span className="font-mono text-xs font-black text-red-700">{report.id}</span>
+                  <span className="text-[10px] font-black uppercase text-red-700">Rejected False Alarm</span>
                 </div>
-                <p className="text-sm font-bold text-foreground">{report.title}</p>
-                <p className="text-xs text-muted-foreground">{report.description}</p>
-              </Card>
+                <p className="text-sm font-black text-black font-serif">{report.title}</p>
+                <p className="text-xs text-black/80">{report.description}</p>
+              </div>
             ))}
           </div>
         </TabsContent>
@@ -364,13 +368,13 @@ export default function AuthoritiesPage() {
         <TabsContent value="expired_alerts" className="mt-4 space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             {expiredAlerts.map((alert) => (
-              <Card key={alert.id} className="border-border p-4 space-y-2 opacity-75">
+              <div key={alert.id} className="liquid-glass rounded-3xl p-5 border border-black/20 shadow-md space-y-2 opacity-85">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-muted-foreground">{alert.id}</span>
-                  <span className="text-[10px] font-bold uppercase text-severity-low">Status: {alert.status}</span>
+                  <span className="font-mono text-xs font-bold text-black/70">{alert.id}</span>
+                  <span className="text-[10px] font-black uppercase text-emerald-800">Status: {alert.status}</span>
                 </div>
-                <p className="text-sm font-bold text-foreground">{alert.title}</p>
-              </Card>
+                <p className="text-sm font-black text-black font-serif">{alert.title}</p>
+              </div>
             ))}
           </div>
         </TabsContent>
@@ -378,13 +382,13 @@ export default function AuthoritiesPage() {
         {/* 6. System Anomalies */}
         <TabsContent value="anomalies" className="mt-4 space-y-3">
           {anomalies.map((anm) => (
-            <Card key={anm.id} className="border-border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div key={anm.id} className="liquid-glass rounded-3xl p-5 border border-black/20 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <SeverityBadge severity={anm.severity} size="sm" />
-                  <span className="font-mono text-xs font-bold text-foreground">{anm.source}</span>
+                  <span className="font-mono text-xs font-black text-black">{anm.source}</span>
                 </div>
-                <p className="text-xs text-muted-foreground">{anm.description}</p>
+                <p className="text-xs text-black/80 font-semibold">{anm.description}</p>
               </div>
               <Button
                 variant="outline"
@@ -392,19 +396,21 @@ export default function AuthoritiesPage() {
                 onClick={() => {
                   toast.success(`Anomaly ${anm.id} marked under investigation`);
                 }}
+                className="bg-gradient-to-r from-[#FFF5E6] to-[#FFE8CC] text-black font-black border-black/30 hover:border-black/50"
               >
                 Investigate Telemetry
               </Button>
-            </Card>
+            </div>
           ))}
         </TabsContent>
 
         {/* 7. Immutable Audit Stream */}
         <TabsContent value="audit_logs" className="mt-4">
-          <AuditLogTable logs={auditLogs} />
+          <div className="liquid-glass rounded-3xl p-5 border border-black/20 shadow-xl overflow-hidden">
+            <AuditLogTable logs={auditLogs} />
+          </div>
         </TabsContent>
       </Tabs>
-
       {/* Action Reason Confirmation Modal */}
       {modalTarget && (
         <ActionReasonModal

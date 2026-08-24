@@ -26,7 +26,7 @@ export const DEFAULT_MAP_STYLE: StyleSpecification = {
   ],
 };
 
-// 2. Satellite Aerial (ESRI World Imagery)
+// 2. Satellite Aerial with Permanent Road & Vector Reference Overlays
 export const SATELLITE_MAP_STYLE: StyleSpecification = {
   version: 8,
   sources: {
@@ -38,12 +38,44 @@ export const SATELLITE_MAP_STYLE: StyleSpecification = {
       tileSize: 256,
       attribution: "Tiles © Esri — Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community",
     },
+    "esri-reference-boundaries": {
+      type: "raster",
+      tiles: [
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+      ],
+      tileSize: 256,
+      attribution: "Boundaries © Esri",
+    },
+    "carto-vector-labels": {
+      type: "raster",
+      tiles: [
+        "https://a.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png",
+        "https://b.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png",
+        "https://c.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png",
+      ],
+      tileSize: 256,
+      attribution: "© CARTO, © OpenStreetMap",
+    },
   },
   layers: [
     {
       id: "base-satellite-layer",
       type: "raster",
       source: "esri-satellite",
+      minzoom: 0,
+      maxzoom: 20,
+    },
+    {
+      id: "base-boundaries-layer",
+      type: "raster",
+      source: "esri-reference-boundaries",
+      minzoom: 0,
+      maxzoom: 20,
+    },
+    {
+      id: "base-vector-labels-layer",
+      type: "raster",
+      source: "carto-vector-labels",
       minzoom: 0,
       maxzoom: 20,
     },

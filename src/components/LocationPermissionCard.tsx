@@ -50,20 +50,21 @@ export function LocationPermissionCard({
   if (isLoading) {
     return (
       <div
-        className={`rakshak-gold-alert-card relative overflow-hidden rounded-3xl border border-[#85431E]/40 p-5 shadow-2xl transition-all ${className}`}
+        className={`relative overflow-hidden rounded-[2rem] border border-black/20 bg-gradient-to-r from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] p-4 sm:p-5 shadow-lg select-none text-black ${className}`}
+        style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
       >
         <div className="relative z-10 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#2E120D] border border-[#85431E]/50 text-[#D39858] shadow-sm">
-              <RefreshCw className="h-5 w-5 animate-spin text-[#D39858]" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-black text-[#E8C89A] border border-black/30 shadow-xs">
+              <RefreshCw className="h-5 w-5 animate-spin text-[#E8C89A]" />
             </div>
             <div className="space-y-0.5">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-black uppercase tracking-wider text-[#85431E] animate-pulse">
+                <span className="text-xs font-black uppercase tracking-wider text-black">
                   DETECTING YOUR LOCATION...
                 </span>
               </div>
-              <p className="text-xs text-[#2E120D] font-bold">
+              <p className="text-xs text-black/80 font-bold">
                 Querying browser GPS & device hardware telemetry for high-accuracy geo-positioning.
               </p>
             </div>
@@ -77,23 +78,27 @@ export function LocationPermissionCard({
   if (permissionStatus === "prompt" && !coords) {
     return (
       <div
-        className={`rakshak-gold-alert-card relative overflow-hidden rounded-3xl border border-[#85431E]/40 p-5 shadow-2xl transition-all ${className}`}
+        className={`relative overflow-hidden rounded-[2rem] border border-black/25 bg-gradient-to-r from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] p-4 sm:p-5 shadow-[0_16px_40px_rgba(133,67,30,0.22),inset_0_1px_2px_rgba(255,255,255,0.7)] select-none text-black ${className}`}
+        style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
       >
+        {/* Specular top highlight border overlay */}
+        <div className="pointer-events-none absolute inset-0 rounded-[2rem] border border-white/40 opacity-70" />
+
         <div className="relative z-10 flex items-start justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#2E120D] border border-[#85431E]/50 text-[#D39858] shadow-sm">
-              <MapPin className="h-5 w-5 animate-bounce text-[#D39858]" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-black text-[#E8C89A] border border-black/30 shadow-xs">
+              <MapPin className="h-5 w-5 animate-bounce text-[#E8C89A]" />
             </div>
             <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <h3 className="text-base font-black tracking-tight text-[#111111]">
-                  Enable <span className="text-[#14532D] font-black live-text">Live</span> Location
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="text-base font-black tracking-tight text-black uppercase">
+                  Enable Live Location
                 </h3>
-                <span className="rounded-full bg-[#14532D] px-2.5 py-0.5 text-[10px] font-black text-white border border-[#166534] shadow-xs">
+                <span className="rounded-full bg-black/12 px-2.5 py-0.5 text-[10px] font-black text-black border border-black/25 shadow-inner">
                   REAL DEVICE GPS
                 </span>
               </div>
-              <p className="text-xs text-[#2E120D] font-bold leading-relaxed max-w-xl">
+              <p className="text-xs text-black font-bold leading-relaxed max-w-xl">
                 RAKSHAK-X needs your location to provide nearby disaster intelligence, shelters, alerts and emergency assistance.
               </p>
             </div>
@@ -106,7 +111,7 @@ export function LocationPermissionCard({
                 setDismissed(true);
                 onDismiss();
               }}
-              className="rounded-xl p-1 text-[#2E120D] hover:bg-black/10 hover:text-black cursor-pointer"
+              className="rounded-xl p-1 text-black/70 hover:bg-black/10 hover:text-black cursor-pointer"
               aria-label="Dismiss"
             >
               <X className="h-4 w-4" />
@@ -114,9 +119,9 @@ export function LocationPermissionCard({
           )}
         </div>
 
-        <div className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#85431E]/30 pt-3">
-          <div className="flex items-center gap-2 text-[11px] text-[#2E120D] font-bold font-mono">
-            <Shield className="h-3.5 w-3.5 text-[#14532D]" />
+        <div className="relative z-10 mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-black/20 pt-3">
+          <div className="flex items-center gap-1.5 text-[11px] text-black font-bold font-mono">
+            <Shield className="h-3.5 w-3.5 text-black" />
             <span>Browser Geolocation API (Never shared or mocked)</span>
           </div>
 
@@ -128,7 +133,7 @@ export function LocationPermissionCard({
                 setDismissed(true);
                 if (onDismiss) onDismiss();
               }}
-              className="h-8 rounded-xl px-3.5 text-xs font-bold !bg-[#2E120D] !text-white hover:!bg-[#111111] !border-[#85431E]/50 shadow-xs cursor-pointer"
+              className="h-8 rounded-xl px-3.5 text-xs font-black border border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] text-black hover:brightness-105 shadow-xs cursor-pointer"
             >
               Not Now
             </Button>
@@ -136,12 +141,12 @@ export function LocationPermissionCard({
               size="sm"
               disabled={isLoading}
               onClick={() => requestLocation(true)}
-              className="h-8 gap-1.5 rounded-xl px-4 text-xs font-bold shadow-xs !bg-[#111111] !text-white hover:!bg-black !border-black/40 cursor-pointer"
+              className="h-8 gap-1.5 rounded-xl px-4 text-xs font-black shadow-xs bg-black text-[#E8C89A] hover:bg-black/90 cursor-pointer"
             >
               {isLoading ? (
-                <RefreshCw className="h-3.5 w-3.5 animate-spin text-[#D39858]" />
+                <RefreshCw className="h-3.5 w-3.5 animate-spin text-[#E8C89A]" />
               ) : (
-                <Navigation className="h-3.5 w-3.5 text-[#D39858]" />
+                <Navigation className="h-3.5 w-3.5 text-[#E8C89A]" />
               )}
               Allow Location
             </Button>
@@ -155,18 +160,21 @@ export function LocationPermissionCard({
   if (permissionStatus === "denied") {
     return (
       <div
-        className={`rakshak-gold-alert-card relative overflow-hidden rounded-3xl border border-[#7F1D1D]/40 p-5 shadow-xl ${className}`}
+        className={`relative overflow-hidden rounded-[2rem] border border-black/25 bg-gradient-to-r from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] p-4 sm:p-5 shadow-[0_16px_40px_rgba(133,67,30,0.22),inset_0_1px_2px_rgba(255,255,255,0.7)] select-none text-black ${className}`}
+        style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
       >
+        <div className="pointer-events-none absolute inset-0 rounded-[2rem] border border-white/40 opacity-70" />
+
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#7F1D1D] border border-[#991B1B] text-white">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-red-700 text-white shadow-xs">
               <AlertTriangle className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-sm font-black text-[#111111]">
+              <h3 className="text-sm font-black text-black uppercase">
                 LOCATION ACCESS DENIED
               </h3>
-              <p className="text-xs text-[#2E120D] font-bold mt-0.5 max-w-lg">
+              <p className="text-xs text-black font-bold mt-0.5 max-w-lg">
                 Enable location permission in your browser settings to access nearby disaster intelligence.
               </p>
             </div>
@@ -175,9 +183,9 @@ export function LocationPermissionCard({
           <Button
             size="sm"
             onClick={() => requestLocation(true)}
-            className="gap-1.5 rounded-xl font-bold text-xs shrink-0 !bg-[#111111] !text-white hover:!bg-black !border-black/40 shadow-xs cursor-pointer self-start sm:self-auto"
+            className="gap-1.5 rounded-xl font-black text-xs shrink-0 bg-black text-[#E8C89A] hover:bg-black/90 shadow-xs cursor-pointer self-start sm:self-auto"
           >
-            <Navigation className="h-3.5 w-3.5 text-[#D39858]" />
+            <Navigation className="h-3.5 w-3.5 text-[#E8C89A]" />
             TRY AGAIN
           </Button>
         </div>
@@ -189,18 +197,21 @@ export function LocationPermissionCard({
   if (permissionStatus === "unavailable" || (error && !coords)) {
     return (
       <div
-        className={`rakshak-gold-alert-card relative overflow-hidden rounded-3xl border border-[#85431E]/40 p-5 shadow-xl ${className}`}
+        className={`relative overflow-hidden rounded-[2rem] border border-black/25 bg-gradient-to-r from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] p-4 sm:p-5 shadow-[0_16px_40px_rgba(133,67,30,0.22),inset_0_1px_2px_rgba(255,255,255,0.7)] select-none text-black ${className}`}
+        style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
       >
+        <div className="pointer-events-none absolute inset-0 rounded-[2rem] border border-white/40 opacity-70" />
+
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#2E120D] border border-[#85431E]/50 text-[#D39858]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-black text-[#E8C89A] shadow-xs">
               <Compass className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-sm font-black text-[#111111]">
+              <h3 className="text-sm font-black text-black uppercase">
                 LOCATION UNAVAILABLE
               </h3>
-              <p className="text-xs text-[#2E120D] font-bold mt-0.5">
+              <p className="text-xs text-black font-bold mt-0.5">
                 Your device location could not be determined. Check device location services and browser permissions.
               </p>
             </div>
@@ -210,9 +221,9 @@ export function LocationPermissionCard({
             variant="outline"
             size="sm"
             onClick={() => requestLocation(true)}
-            className="gap-1.5 rounded-xl font-bold text-xs shrink-0 !bg-[#111111] !text-white hover:!bg-black !border-black/40 shadow-xs cursor-pointer self-start sm:self-auto"
+            className="gap-1.5 rounded-xl font-black text-xs shrink-0 border border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] hover:brightness-105 text-black shadow-xs cursor-pointer self-start sm:self-auto"
           >
-            <RefreshCw className="h-3.5 w-3.5 text-[#D39858]" />
+            <RefreshCw className="h-3.5 w-3.5 text-black" />
             TRY AGAIN
           </Button>
         </div>
@@ -226,37 +237,38 @@ export function LocationPermissionCard({
 
     return (
       <div
-        className={`rakshak-gold-alert-card relative overflow-hidden rounded-3xl border border-[#85431E]/40 p-4.5 shadow-xl transition-all ${className}`}
+        className={`relative overflow-hidden rounded-[2rem] border border-black/25 bg-gradient-to-r from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] p-3.5 sm:p-4 shadow-[0_16px_40px_rgba(133,67,30,0.22),inset_0_1px_2px_rgba(255,255,255,0.7)] transition-all select-none text-black ${className}`}
+        style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
       >
+        <div className="pointer-events-none absolute inset-0 rounded-[2rem] border border-white/40 opacity-70" />
+
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#2E120D] border border-[#85431E]/50 text-[#D39858] shadow-sm">
-              <CheckCircle2 className="h-5 w-5" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-black text-[#E8C89A] shadow-xs border border-black/30">
+              <CheckCircle2 className="h-5 w-5 text-[#E8C89A]" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-black uppercase tracking-wider text-[#14532D] flex items-center gap-1">
-                  <span className="h-2 w-2 rounded-full bg-[#166534] animate-ping" />
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs font-black uppercase tracking-wider text-black flex items-center gap-1">
+                  <span className="h-2 w-2 rounded-full bg-emerald-800 animate-ping" />
                   ● LOCATION VERIFIED
                 </span>
-                <span
-                  className="text-[10px] font-mono font-black rounded-full px-2 py-0.5 bg-[#BA7B3C]/20 border border-[#85431E]/30 text-[#111111]"
-                >
-                  LOCATION ACCURACY: {accuracyLabel}
+                <span className="text-[10px] font-mono font-black rounded-full px-2.5 py-0.5 bg-black/12 border border-black/25 text-black shadow-inner">
+                  ACCURACY: {accuracyLabel}
                 </span>
                 {isWatching && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#14532D] px-2 py-0.5 text-[9px] font-black text-white border border-[#166534]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-black/12 px-2.5 py-0.5 text-[9px] font-black text-black border border-black/25 shadow-inner">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-800 animate-pulse" />
                     LIVE TRACKING
                   </span>
                 )}
               </div>
 
-              <div className="text-sm font-black text-[#111111] mt-0.5">
+              <div className="text-sm font-black text-black mt-0.5">
                 {areaInfo?.district && areaInfo?.state ? (
                   <span>
                     {areaInfo.locality && `${areaInfo.locality}, `}
-                    {areaInfo.district}, <span className="text-[#85431E] font-black">{areaInfo.state}</span>
+                    {areaInfo.district}, <span className="text-black font-black">{areaInfo.state}</span>
                     {areaInfo.country && ` • ${areaInfo.country}`}
                   </span>
                 ) : (
@@ -266,9 +278,9 @@ export function LocationPermissionCard({
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-mono text-[#2E120D] font-bold mt-1">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-mono text-black font-bold mt-0.5">
                 <span>
-                  Coords: <strong className="text-[#111111] font-black">{coords.latitude.toFixed(5)}°N, {coords.longitude.toFixed(5)}°E</strong>
+                  Coords: <strong className="text-black font-black">{coords.latitude.toFixed(5)}°N, {coords.longitude.toFixed(5)}°E</strong>
                 </span>
                 <span>•</span>
                 <span>Source: {source}</span>
@@ -287,22 +299,22 @@ export function LocationPermissionCard({
               variant="outline"
               size="sm"
               onClick={() => toggleFollowMode()}
-              className={`h-8 gap-1.5 rounded-xl text-xs font-black !border-[#85431E]/60 !bg-gradient-to-r !from-[#FFF4E5] !via-[#E8B478] !to-[#D39858] !text-[#111111] shadow-[inset_0_1px_2px_rgba(255,255,255,0.7),0_2px_6px_rgba(133,67,30,0.2)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer ${
-                isWatching ? "!border-[#166534] !bg-gradient-to-r !from-emerald-200 !via-emerald-400 !to-emerald-500 !text-emerald-950" : ""
+              className={`h-8 gap-1.5 rounded-xl text-xs font-black border border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] hover:brightness-105 text-black shadow-xs active:scale-95 transition-all cursor-pointer ${
+                isWatching ? "border-black bg-black text-[#E8C89A]" : ""
               }`}
             >
-              <Radio className={`h-3.5 w-3.5 ${isWatching ? "text-emerald-900 animate-pulse" : "text-[#451A03]"}`} />
-              {isWatching ? "Stop Tracking" : "Live Location Track"}
+              <Radio className={`h-3.5 w-3.5 ${isWatching ? "text-[#E8C89A] animate-pulse" : "text-black"}`} />
+              {isWatching ? "Stop Tracking" : "Live Track"}
             </Button>
 
             {onFocusMap && (
               <Button
                 size="sm"
                 onClick={onFocusMap}
-                className="h-8 gap-1.5 rounded-xl text-xs font-black !border-[#85431E]/60 !bg-gradient-to-r !from-[#FFF4E5] !via-[#E8B478] !to-[#D39858] !text-[#111111] shadow-[inset_0_1px_2px_rgba(255,255,255,0.7),0_2px_6px_rgba(133,67,30,0.2)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
+                className="h-8 gap-1.5 rounded-xl text-xs font-black border border-black/30 bg-gradient-to-b from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] hover:brightness-105 text-black shadow-xs active:scale-95 transition-all cursor-pointer"
               >
-                <Navigation className="h-3.5 w-3.5 text-[#451A03]" />
-                Center on Map
+                <Navigation className="h-3.5 w-3.5 text-black" />
+                Center Map
               </Button>
             )}
           </div>

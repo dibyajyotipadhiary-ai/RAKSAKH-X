@@ -201,30 +201,30 @@ export function EmergencySosModal() {
             <span>EMERGENCY SOS SERVICES</span>
           </h2>
 
-          <p className="text-xs sm:text-sm font-black tracking-wide text-[#34150F] max-w-lg">
+          <p className="text-xs sm:text-sm font-black tracking-wide text-black max-w-lg">
             Immediate 24/7 Central Dispatch • Direct Telephony Link to State & National Response Forces
           </p>
 
-          <div className="w-full max-w-xs h-0.5 my-1 bg-gradient-to-r from-transparent via-[#85431E] to-transparent" />
+          <div className="w-full max-w-xs h-0.5 my-1 bg-gradient-to-r from-transparent via-black/30 to-transparent" />
         </div>
 
         {/* Primary Action: High-Priority CALL 112 Banner */}
-        <div className="relative z-20 mb-4 overflow-hidden rounded-2xl border border-red-600/60 bg-gradient-to-r from-[#1C0A07] via-[#2E120D] to-[#1C0A07] p-4 sm:p-5 shadow-xl text-white">
+        <div className="relative z-20 mb-4 overflow-hidden rounded-2xl border border-red-600 bg-red-600 p-4 sm:p-5 shadow-xl text-white">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 text-center sm:text-left">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-600 text-white shadow-lg shadow-red-600/40 border border-red-400/40 animate-pulse">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-black/20 text-white shadow-lg border border-white/40 animate-pulse">
                 <PhoneCall className="h-6 w-6 stroke-[2.5]" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                  <span className="text-base sm:text-lg font-black tracking-tight text-white">
+                  <span className="text-base sm:text-lg font-black tracking-tight text-white uppercase">
                     UNIFIED EMERGENCY HELPLINE
                   </span>
-                  <span className="rounded-md bg-red-600/30 border border-red-500/40 px-2 py-0.5 text-[10px] font-mono font-black text-red-300">
+                  <span className="rounded-md bg-white/20 border border-white/40 px-2 py-0.5 text-[10px] font-mono font-black text-white">
                     DIAL 112
                   </span>
                 </div>
-                <p className="text-xs text-[#F7DDBE]/85 font-medium mt-0.5">
+                <p className="text-xs text-white/90 font-bold mt-0.5">
                   Single Pan-India Integrated Disaster, Police, Fire & Medical Network
                 </p>
               </div>
@@ -243,32 +243,32 @@ export function EmergencySosModal() {
                   badge: "PRIMARY SOS",
                 })
               }
-              className="emergency-call-112-btn inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-black text-white shadow-lg shadow-red-600/50 hover:bg-red-700 transition-all hover:scale-105 active:scale-95 border border-red-400/50 cursor-pointer shrink-0"
+              className="emergency-call-112-btn inline-flex items-center gap-2 rounded-xl bg-black text-[#E8C89A] px-5 py-3 text-sm font-black shadow-lg hover:bg-black/90 transition-all hover:scale-105 active:scale-95 border border-black/40 cursor-pointer shrink-0"
               aria-label="Call 112 Unified Emergency"
             >
-              <Phone className="h-4 w-4 stroke-[3]" />
+              <Phone className="h-4 w-4 stroke-[3] text-[#E8C89A]" />
               <span>CALL 112 NOW</span>
             </button>
           </div>
         </div>
 
         {/* Real Device Location Transmission Card */}
-        <div className="relative z-20 mb-6 rounded-2xl border border-[#85431E]/40 bg-[#85431E]/20 p-3.5 sm:p-4 text-xs">
+        <div className="relative z-20 mb-4 rounded-2xl border border-black/25 bg-gradient-to-b from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] p-3.5 sm:p-4 text-xs text-black">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#2E120D] text-[#D39858] border border-[#85431E]/50">
-                <MapPin className="h-4 w-4 text-[#D39858]" />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-black text-[#E8C89A] border border-black/30">
+                <MapPin className="h-4 w-4 text-[#E8C89A]" />
               </div>
               <div>
-                <div className="flex items-center gap-2 font-black text-[#111111]">
+                <div className="flex items-center gap-2 font-black text-black">
                   <span>YOUR PHYSICAL GPS TELEMETRY</span>
                   {userLocation.coords && (
-                    <span className="text-[10px] font-mono text-[#14532D] font-bold">
+                    <span className="text-[10px] font-mono text-emerald-900 font-bold">
                       (ACCURACY: ±{userLocation.accuracy ?? 15}m)
                     </span>
                   )}
                 </div>
-                <div className="text-[11px] font-mono font-bold text-[#2E120D] mt-0.5">
+                <div className="text-[11px] font-mono font-bold text-black/85 mt-0.5">
                   {userLocation.coords ? (
                     <span>
                       {userLocation.coords.latitude.toFixed(6)}°N, {userLocation.coords.longitude.toFixed(6)}°E
@@ -284,16 +284,16 @@ export function EmergencySosModal() {
             <button
               type="button"
               onClick={handleCopyLocation}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#85431E]/60 bg-gradient-to-r from-[#FFF4E5] via-[#E8B478] to-[#D39858] px-3.5 py-1.5 text-xs font-black text-[#111111] shadow-sm hover:scale-105 active:scale-95 transition-all cursor-pointer self-start sm:self-auto"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-black/30 bg-black text-[#E8C89A] px-3.5 py-1.5 text-xs font-black shadow-xs hover:scale-105 active:scale-95 transition-all cursor-pointer self-start sm:self-auto"
             >
               {userLocation.coords ? (
                 <>
-                  <Copy className="h-3.5 w-3.5" />
+                  <Copy className="h-3.5 w-3.5 text-[#E8C89A]" />
                   <span>Copy Coordinates</span>
                 </>
               ) : (
                 <>
-                  <Navigation className="h-3.5 w-3.5" />
+                  <Navigation className="h-3.5 w-3.5 text-[#E8C89A]" />
                   <span>Acquire GPS</span>
                 </>
               )}
@@ -302,52 +302,52 @@ export function EmergencySosModal() {
         </div>
 
         {/* 4 Individual Service Cards Grid */}
-        <div className="relative z-20 grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+        <div className="relative z-20 grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
           {EMERGENCY_SERVICES.map((srv) => {
             const Icon = srv.icon;
             return (
               <div
                 key={srv.id}
-                className="emergency-service-card rounded-2xl p-4 flex flex-col justify-between"
+                className="rounded-2xl p-3.5 border border-black/25 bg-gradient-to-b from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] shadow-xs text-black flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2 border-b border-[#85431E]/25 pb-2.5">
-                    <div className="flex items-center gap-2.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1C0A07] text-red-500 border border-[#85431E]/40 shadow-xs">
-                        <Icon className="h-5 w-5 text-red-500 stroke-[2.5]" />
+                  <div className="flex items-start justify-between gap-2 border-b border-black/15 pb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-black text-[#E8C89A] shadow-xs">
+                        <Icon className="h-4 w-4 text-[#E8C89A] stroke-[2.5]" />
                       </div>
                       <div>
-                        <h3 className="text-sm sm:text-base font-black text-[#111111] leading-tight">
+                        <h3 className="text-xs sm:text-sm font-black text-black leading-tight">
                           {srv.name}
                         </h3>
-                        <p className="text-[10px] font-bold text-[#451A03] mt-0.5">
+                        <p className="text-[10px] font-bold text-black/75">
                           {srv.category}
                         </p>
                       </div>
                     </div>
 
-                    <span className="font-mono text-base sm:text-lg font-black text-red-800 bg-red-500/15 border border-red-600/30 px-2 py-0.5 rounded-lg shadow-xs">
+                    <span className="font-mono text-sm sm:text-base font-black text-white bg-red-600 px-2 py-0.5 rounded-lg shadow-2xs">
                       {srv.number}
                     </span>
                   </div>
 
-                  <p className="text-xs text-[#2E120D] font-medium leading-relaxed mt-2.5">
+                  <p className="text-xs text-black/85 font-bold leading-relaxed mt-2">
                     {srv.description}
                   </p>
                 </div>
 
-                <div className="mt-3.5 pt-2.5 border-t border-[#85431E]/20 flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-mono font-bold text-[#451A03]">
+                <div className="mt-3 pt-2 border-t border-black/15 flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono font-black text-black/80">
                     {srv.badge}
                   </span>
 
                   <button
                     type="button"
                     onClick={() => handleInitiateCall(srv)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#1C0A07] px-3.5 py-1.5 text-xs font-black text-[#F7DDBE] hover:bg-[#34150F] hover:text-white transition-all shadow-sm border border-[#85431E] cursor-pointer active:scale-95"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 text-white px-3 py-1 text-xs font-black hover:bg-red-700 transition-all shadow-xs border border-red-700 cursor-pointer active:scale-95"
                     aria-label={`Call ${srv.name} at ${srv.number}`}
                   >
-                    <Phone className="h-3 w-3 text-red-400 stroke-[2.5]" />
+                    <Phone className="h-3 w-3 text-white stroke-[2.5]" />
                     <span>CALL {srv.number}</span>
                   </button>
                 </div>
@@ -357,7 +357,7 @@ export function EmergencySosModal() {
         </div>
 
         {/* Desktop / Device Helper Advice */}
-        <div className="relative z-20 flex items-start gap-2 rounded-xl bg-black/10 border border-[#85431E]/30 p-3 text-[11px] font-medium text-[#2E120D]">
+        <div className="relative z-20 flex items-start gap-2 rounded-xl bg-black/10 border border-black/20 p-2.5 text-[11px] font-bold text-black">
           <HelpCircle className="h-4 w-4 text-[#85431E] shrink-0 mt-0.5" />
           <p className="leading-snug">
             <strong>Direct Telephony Notice:</strong> On Android & iOS smartphones, tapping Call will directly launch your native phone dialer with the emergency helpline prefilled. On desktop computers, your system VoIP / dialer application will be triggered.

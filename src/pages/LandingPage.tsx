@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 const coreCapabilities = [
   {
@@ -60,7 +59,6 @@ export default function LandingPage() {
           <span className="text-base font-black tracking-tight text-foreground">RAKSHAK-X</span>
         </div>
         <div className="flex items-center gap-3">
-          <ThemeToggle compact />
           <Button variant="outline" size="sm" asChild className="rounded-xl">
             <Link to="/dashboard">EOC Console</Link>
           </Button>

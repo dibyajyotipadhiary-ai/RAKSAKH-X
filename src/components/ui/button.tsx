@@ -18,29 +18,29 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // ── Neomorphic Honey Garlic Primary ──
+        // ── Gold Metallic Primary ──
         default:
-          "bg-gradient-to-b from-[#9A5025] to-[#85431E] hover:from-[#A85829] hover:to-[#914921] text-white border border-[#D39858]/45 shadow-[0_6px_16px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(211,152,88,0.4)] hover:shadow-[0_8px_20px_rgba(0,0,0,0.7),0_0_12px_rgba(211,152,88,0.3)] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-[inset_0_3px_6px_rgba(0,0,0,0.7)]",
+          "bg-gradient-to-r from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] text-black font-black border border-black/30 shadow-[0_4px_12px_rgba(133,67,30,0.2),inset_0_1px_1.5px_rgba(255,255,255,0.85)] hover:from-[#FFFFFF] hover:to-[#FFE2BE] hover:border-black/50 hover:-translate-y-0.5 active:translate-y-0.5",
         destructive:
           "bg-severity-critical/90 hover:bg-severity-critical text-white shadow-md shadow-severity-critical/25 border-t-white/30 hover:-translate-y-0.5 active:translate-y-0",
         success:
           "bg-severity-low/90 hover:bg-severity-low text-white shadow-md shadow-severity-low/25 border-t-white/30 hover:-translate-y-0.5 active:translate-y-0",
-        // ── Outlined Neomorphic Glass ──
+        // ── Outlined Gold Glass ──
         outline:
-          "liquid-glass text-foreground hover:border-[#D39858]/60 hover:bg-[#85431E]/20 hover:-translate-y-0.5 active:translate-y-0 shadow-sm",
+          "liquid-glass text-black font-bold border border-black/25 hover:border-black/50 hover:bg-black/5 hover:-translate-y-0.5 active:translate-y-0 shadow-sm",
         "outline-primary":
-          "liquid-glass border-[#D39858]/40 bg-[#85431E]/25 text-[#D39858] hover:bg-[#85431E]/40 hover:border-[#D39858]/70 hover:-translate-y-0.5 active:translate-y-0",
+          "border border-black/40 bg-black text-[#E8C89A] hover:bg-black/90 hover:border-black/60 hover:-translate-y-0.5 active:translate-y-0 shadow-md font-black",
         // ── Ghost ──
         ghost:
-          "bg-transparent text-foreground hover:bg-[#85431E]/20 hover:text-[#D39858]",
+          "bg-transparent text-black font-bold hover:bg-black/10 hover:text-black",
         "ghost-destructive":
           "bg-transparent text-severity-critical hover:bg-severity-critical-bg",
         // ── Secondary Glass ──
         secondary:
-          "liquid-glass-subtle text-foreground hover:bg-[#85431E]/30 hover:border-[#D39858]/50 hover:-translate-y-0.5 active:translate-y-0",
+          "liquid-glass-subtle text-black font-bold border border-black/20 hover:bg-black/5 hover:border-black/40 hover:-translate-y-0.5 active:translate-y-0",
         // ── Link ──
         link:
-          "text-[#D39858] underline-offset-4 hover:underline p-0 h-auto",
+          "text-black font-bold underline-offset-4 hover:underline p-0 h-auto",
       },
       size: {
         xs:    "h-7  px-2.5 text-xs gap-1   rounded-lg [&_svg]:size-3",

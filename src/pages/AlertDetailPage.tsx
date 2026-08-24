@@ -202,26 +202,26 @@ export default function AlertDetailPage() {
           </CardHeader>
           <CardContent className="p-0">
             {/* Embedded interactive GIS preview representation */}
-            <div className="relative h-72 w-full bg-slate-950/80 flex flex-col items-center justify-center overflow-hidden">
+            <div className="relative h-72 w-full bg-gradient-to-br from-[#FFF4E5] via-[#E8B478] to-[#D39858] flex flex-col items-center justify-center overflow-hidden border-b border-black/20">
               {/* Concentric affected radius circles */}
-              <div className="absolute h-60 w-60 rounded-full border border-severity-critical/30 bg-severity-critical/10 animate-pulse" />
-              <div className="absolute h-40 w-40 rounded-full border border-severity-critical/50 bg-severity-critical/20" />
-              <div className="absolute h-20 w-20 rounded-full border-2 border-severity-critical bg-severity-critical/30" />
+              <div className="absolute h-60 w-60 rounded-full border border-red-600/30 bg-red-600/10 animate-pulse" />
+              <div className="absolute h-40 w-40 rounded-full border border-red-600/50 bg-red-600/15" />
+              <div className="absolute h-20 w-20 rounded-full border-2 border-red-600 bg-red-600/25" />
               
               {/* Focal epicenter point */}
               <div className="relative z-10 flex flex-col items-center gap-1">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-severity-critical text-white font-black text-xs ring-4 ring-severity-critical/40 shadow-lg">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red-600 text-white font-black text-xs ring-4 ring-red-600/40 shadow-lg">
                   !
                 </span>
-                <span className="rounded-full bg-black/80 px-2.5 py-0.5 font-mono text-[10px] text-white border border-white/20">
+                <span className="rounded-full bg-black px-3 py-0.5 font-mono text-[10px] text-[#E8C89A] font-black border border-black shadow-md">
                   {alert.coordinates.lat}°N, {alert.coordinates.lng}°E
                 </span>
               </div>
 
               {/* Location Badge */}
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl bg-black/80 px-3.5 py-2 text-xs text-white backdrop-blur-md border border-white/15 shadow-md">
-                <span className="font-semibold">{alert.district}, {alert.state}</span>
-                <span className="text-emerald-400 flex items-center gap-1 font-mono font-bold text-[10px]">
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-2xl bg-black px-4 py-2 text-xs text-[#E8C89A] border border-black/40 shadow-xl">
+                <span className="font-black text-white font-serif">{alert.district}, {alert.state}</span>
+                <span className="text-emerald-400 flex items-center gap-1.5 font-mono font-black text-[10px]">
                   ● Live Coordinates Verified
                 </span>
               </div>

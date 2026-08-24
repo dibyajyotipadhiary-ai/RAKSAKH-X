@@ -55,7 +55,7 @@ function ProgressBar({
         </div>
       )}
       <div
-        className={cn("w-full overflow-hidden rounded-full bg-[#1C0A07] shadow-[inset_1.5px_1.5px_3px_rgba(0,0,0,0.85),inset_-1px_-1px_2px_rgba(133,67,30,0.15),0_0.5px_0_rgba(211,152,88,0.15)] border border-[#D39858]/15", PROGRESS_HEIGHT[size], className)}
+        className={cn("w-full overflow-hidden rounded-full bg-black/15 shadow-[inset_1.5px_1.5px_3px_rgba(0,0,0,0.35),0_0.5px_0_rgba(255,255,255,0.6)] border border-black/20", PROGRESS_HEIGHT[size], className)}
         role="progressbar"
         aria-valuenow={indeterminate ? undefined : clamped}
         aria-valuemin={0}
@@ -119,17 +119,17 @@ function ConfidenceMeter({ value, label = "Confidence", showValue = true, size =
   return (
     <div className={cn("flex flex-col gap-2", className)} {...props}>
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-muted-foreground">{label}</span>
+        <span className="text-xs font-bold text-black/75">{label}</span>
         {showValue && (
           <span className={cn("text-xs font-mono font-bold", textCls)}>
-            {clamped}% <span className="font-normal text-muted-foreground">({confidenceLabel})</span>
+            {clamped}% <span className="font-bold text-black/60">({confidenceLabel})</span>
           </span>
         )}
       </div>
 
       {/* Segmented bar */}
       <div
-        className="flex gap-1 p-1 rounded-xl bg-[#1C0A07] shadow-[inset_2px_2px_5px_rgba(0,0,0,0.8),inset_-1px_-1px_3px_rgba(133,67,30,0.15)] border border-[#D39858]/15"
+        className="flex gap-1 p-1 rounded-xl bg-black/15 shadow-[inset_1.5px_1.5px_3px_rgba(0,0,0,0.35)] border border-black/20"
         role="meter"
         aria-valuenow={clamped}
         aria-valuemin={0}
@@ -142,7 +142,7 @@ function ConfidenceMeter({ value, label = "Confidence", showValue = true, size =
             className={cn(
               "flex-1 rounded-sm transition-all duration-300",
               segSize,
-              i < filled ? fillCls : "bg-[#250E0A] opacity-40",
+              i < filled ? fillCls : "bg-black/15 opacity-40",
             )}
             aria-hidden="true"
           />

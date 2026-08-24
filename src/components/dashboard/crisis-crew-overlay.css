@@ -1,5 +1,5 @@
 /* =========================================================================
-   CRISIS CREW : APPLE-STYLE FULL GOLD-PLATED INTERACTIVE OVERLAY
+   CRISIS CREW : OFFICIAL RAKSHAK-X COMMAND CREDENTIAL OVERLAY (COMPACT & CLEAN)
    ========================================================================= */
 
 @keyframes crewOverlayBackdropIn {
@@ -10,19 +10,15 @@
   }
   100% {
     opacity: 1;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 }
 
 @keyframes crewOverlayScaleIn {
   0% {
     opacity: 0;
-    transform: scale(0.92) translateY(24px);
-  }
-  65% {
-    opacity: 1;
-    transform: scale(1.01) translateY(-2px);
+    transform: scale(0.96) translateY(12px);
   }
   100% {
     opacity: 1;
@@ -30,84 +26,48 @@
   }
 }
 
-@keyframes crewLightningEdge {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes crewLightningSlideForward {
+@keyframes crewSlideForward {
   0% {
     opacity: 0;
-    transform: translateX(28px) scale(0.98);
+    transform: translateX(14px);
   }
   100% {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(0);
   }
 }
 
-@keyframes crewLightningSlideBackward {
+@keyframes crewSlideBackward {
   0% {
     opacity: 0;
-    transform: translateX(-28px) scale(0.98);
+    transform: translateX(-14px);
   }
   100% {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(0);
   }
 }
 
-@keyframes crewLightStreak {
-  0% {
-    left: -120%;
-    opacity: 0;
-  }
-  30% {
-    opacity: 0.65;
-  }
-  70% {
-    opacity: 0.65;
-  }
-  100% {
-    left: 200%;
-    opacity: 0;
-  }
-}
-
-@keyframes crewActivePulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(133, 67, 30, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.6);
-  }
-  50% {
-    box-shadow: 0 0 16px 2px rgba(133, 67, 30, 0.35), inset 0 1px 3px rgba(255, 255, 255, 0.8);
-  }
-}
-
-/* Backdrop */
+/* Modal Backdrop */
 .crisis-crew-backdrop {
-  animation: crewOverlayBackdropIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: crewOverlayBackdropIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Main Panel */
+/* Modal Container — Official Luxury Whisky-Gold Gradient (Static, Clean, Compact) */
 .crisis-crew-panel {
   position: relative;
   background: linear-gradient(135deg, #E8C89A 0%, #D49D60 48%, #BA7B3C 100%);
-  border: 1.5px solid rgba(133, 67, 30, 0.45);
+  border: 1.5px solid rgba(0, 0, 0, 0.4);
   box-shadow: 
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.65),
-    0 25px 65px -12px rgba(46, 18, 13, 0.65),
-    0 8px 24px -4px rgba(133, 67, 30, 0.3);
-  animation: crewOverlayScaleIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.6),
+    0 20px 50px -10px rgba(0, 0, 0, 0.65),
+    0 6px 20px -4px rgba(186, 123, 60, 0.4);
+  animation: crewOverlayScaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
 }
 
-/* Subtle edge lightning glow border */
+/* Static Fine Gold Accent Rim */
 .crisis-crew-panel::before {
   content: "";
   position: absolute;
@@ -115,112 +75,178 @@
   border-radius: inherit;
   padding: 2px;
   background: linear-gradient(
-    90deg,
-    rgba(255, 226, 190, 0.6),
-    rgba(133, 67, 30, 0.8),
+    135deg,
+    rgba(255, 240, 215, 0.8),
+    rgba(0, 0, 0, 0.4),
     rgba(255, 255, 255, 0.9),
-    rgba(211, 152, 88, 0.9),
-    rgba(133, 67, 30, 0.8),
-    rgba(255, 226, 190, 0.6)
+    rgba(186, 123, 60, 0.8)
   );
-  background-size: 300% 300%;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-  animation: crewLightningEdge 6s ease infinite;
   z-index: 20;
 }
 
-/* Surface light reflection */
-.crisis-crew-panel::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.08) 25%,
-    rgba(255, 255, 255, 0.38) 50%,
-    rgba(255, 255, 255, 0.08) 75%,
-    transparent 100%
-  );
-  pointer-events: none;
-  transform: skewX(-25deg);
-  animation: goldMetalSweep 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  z-index: 10;
+/* Header & Typography Styles - All Palatino Linotype Black */
+.credential-badge-text {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
 }
 
-/* Apple-Style Name Bracket Card */
-.crew-name-bracket {
+.credential-main-title {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+.credential-subtitle {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
+}
+
+/* 6 Member Cards */
+.crew-member-card {
   position: relative;
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid rgba(133, 67, 30, 0.35);
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 2px 8px -1px rgba(80, 40, 10, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 
+    0 2px 8px -1px rgba(0, 0, 0, 0.1),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.7);
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
 }
 
-.crew-name-bracket:hover {
-  background: rgba(255, 255, 255, 0.38);
-  border-color: rgba(133, 67, 30, 0.65);
+.crew-member-card:hover {
+  background: rgba(255, 255, 255, 0.45);
+  border-color: rgba(0, 0, 0, 0.4);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px -2px rgba(80, 40, 10, 0.22), inset 0 1px 1.5px rgba(255, 255, 255, 0.7);
+  box-shadow: 
+    0 5px 14px -2px rgba(0, 0, 0, 0.18),
+    inset 0 1px 2px rgba(255, 255, 255, 0.85);
 }
 
-.crew-name-bracket.active {
-  background: #111111;
-  color: #FFFFFF !important;
+/* Active Member Card */
+.crew-member-card.active {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid #000000;
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 
+    0 6px 18px -3px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+}
+
+.crew-member-card.active .card-member-name {
+  color: #000000;
+  font-weight: 800;
+}
+
+.crew-member-card.active .card-member-role {
+  background: #000000;
+  color: #E8C89A;
   border-color: #000000;
-  transform: scale(1.03);
-  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.2);
 }
 
-.crew-name-bracket.active .crew-bracket-name {
-  color: #FFFFFF !important;
+.card-number-badge {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
 }
 
-.crew-name-bracket.active .crew-bracket-role-tag {
-  background: rgba(211, 152, 88, 0.25);
-  color: #F7D2A4 !important;
-  border-color: rgba(211, 152, 88, 0.4);
+.card-member-name {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
 }
 
-/* Detail Card Lightning Sweep */
-.crew-detail-container {
+.card-member-role {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
+}
+
+/* Strict Photo Preservation: untouched image presentation */
+.member-photo-frame img {
+  filter: none !important;
+  image-rendering: auto;
+  transform: translateZ(0);
+}
+
+/* Member Detail Panel */
+.crew-detail-panel {
   position: relative;
-  overflow: hidden;
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
+  box-shadow: 
+    0 10px 25px -4px rgba(0, 0, 0, 0.15),
+    inset 0 1px 2px rgba(255, 255, 255, 0.7);
 }
 
-.crew-detail-container.slide-forward {
-  animation: crewLightningSlideForward 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.crew-detail-panel.slide-forward {
+  animation: crewSlideForward 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.crew-detail-container.slide-backward {
-  animation: crewLightningSlideBackward 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.crew-detail-panel.slide-backward {
+  animation: crewSlideBackward 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.crew-lightning-streak {
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.15) 30%,
-    rgba(255, 255, 255, 0.65) 50%,
-    rgba(211, 152, 88, 0.4) 70%,
-    transparent 100%
-  );
-  transform: skewX(-25deg);
-  pointer-events: none;
-  animation: crewLightStreak 0.55s ease-out forwards;
-  z-index: 15;
+.panel-member-name {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
 }
+
+.panel-member-role {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
+}
+
+.panel-section-label {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
+}
+
+.panel-line-number {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
+}
+
+.panel-description-text {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
+}
+
+.panel-portrait-name {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
+}
+
+.panel-portrait-role {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
+}
+
+/* Navigation Buttons */
+.crew-nav-btn {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  color: #000000;
+}
+
+/* Custom Minimal Scrollbar for Crew Overlay */
+.crisis-crew-panel::-webkit-scrollbar {
+  width: 5px;
+}
+
+.crisis-crew-panel::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+}
+
+.crisis-crew-panel::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 6px;
+}
+
+.crisis-crew-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+

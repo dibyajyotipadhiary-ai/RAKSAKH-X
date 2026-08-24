@@ -16,11 +16,12 @@ import { NearbyResourcesSection } from "./dashboard/NearbyResourcesSection";
 import { NearestCriticalSituation } from "./dashboard/NearestCriticalSituation";
 import { FloodSituationOverviewSection } from "./dashboard/FloodSituationOverviewSection";
 import { LiveMultiHazardCommandGrid } from "./dashboard/LiveMultiHazardCommandGrid";
+import { FamilySafetyRiskPanel } from "./dashboard/FamilySafetyRiskPanel";
 
 import { dashboardService, type DashboardData } from "@/services/dashboardService";
 import type { DashboardAlert, StateRiskItem } from "@/data/mockDashboardData";
 import { toast } from "@/stores/toastStore";
-import { RefreshCw, Globe, Flag, MapPin } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { AnimatedHourglassSvg } from "@/components/ui/hourglass-loader";
 import { alertService } from "@/services/alertService";
 import { socketService } from "@/services/socketService";
@@ -45,13 +46,13 @@ function DashboardApiLoadingText() {
   return (
     <div className="flex flex-col items-center justify-center space-y-1.5 select-none animate-pulse">
       <p
-        className="text-base sm:text-lg font-bold tracking-wider text-center"
+        className="text-base sm:text-lg font-black tracking-wider text-center"
         style={{
-          fontFamily: '"Palatino Linotype", Palatino, "Book Antiqua", serif',
+          fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif",
           color: "#000000",
         }}
       >
-        <span>COLLECTING DATA FROM APIs</span>
+        <span>SYNCHRONIZING WITH NATIONAL HAZARD APIS</span>
         <span className="inline-block w-6 text-left font-mono">{dots}</span>
       </p>
     </div>
@@ -83,7 +84,6 @@ export default function DashboardPage() {
       setRequestState("success");
     } catch (err: any) {
       console.error("Dashboard real data fetch failed:", err);
-      // Only transition to error state if we do not already have data
       setError(err?.message || "Failed to synchronize with National Hazard Grid APIs");
       setRequestState("error");
     } finally {
@@ -117,31 +117,16 @@ export default function DashboardPage() {
     };
   }, [fetchDashboardData]);
 
-  // India-First Priority & Region filtering
+  // Region filtering
   const filteredAlerts = React.useMemo(() => {
     if (!data?.alerts || !Array.isArray(data.alerts)) return [];
 
     let list = data.alerts.filter(Boolean);
 
-    // Filter by Scope (India by default vs World)
-    if (dataScope === "india") {
-      list = list.filter((a) => {
-        const s = (a?.state || "").toLowerCase();
-        const d = (a?.district || "").toLowerCase();
-        return (
-          !s.includes("satellite target") &&
-          !s.includes("global sector") &&
-          !s.includes("international") &&
-          !s.includes("mid-atlantic") &&
-          !d.includes("global sector")
-        );
-      });
-    }
-
     if (selectedRegion === "ALL") return list;
 
     return list.filter((a) => {
-      const s = (a?.state || "");
+      const s = a?.state || "";
       if (selectedRegion === "WB") return s.includes("West Bengal");
       if (selectedRegion === "DL") return s.includes("Delhi");
       if (selectedRegion === "UT") return s.includes("Uttarakhand");
@@ -152,7 +137,7 @@ export default function DashboardPage() {
       if (selectedRegion === "KL") return s.includes("Kerala");
       return true;
     });
-  }, [data?.alerts, selectedRegion, dataScope]);
+  }, [data?.alerts, selectedRegion]);
 
   const filteredStateData = React.useMemo(() => {
     if (!data?.stateRiskData || !Array.isArray(data.stateRiskData)) return [];
@@ -170,7 +155,7 @@ export default function DashboardPage() {
   };
 
   const handleExportReport = () => {
-    toast.info("Generating SitRep PDF", {
+    toast.info("Generating Situation Report PDF", {
       description: "National Disaster Intelligence Report (NDMA-EOC-2026)",
     });
   };
@@ -224,11 +209,14 @@ export default function DashboardPage() {
 
   if (requestState === "error" && !data) {
     return (
-      <div className="rounded-xl border border-destructive/50 bg-destructive/10 p-6 text-center space-y-3">
-        <p className="text-sm font-semibold text-destructive">{error || "Failed to synchronize with National Hazard Grid APIs"}</p>
+      <div
+        className="rounded-[2rem] border border-black/30 bg-gradient-to-r from-[#E8C89A] via-[#D49D60] to-[#BA7B3C] p-6 text-center space-y-3 text-black"
+        style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
+      >
+        <p className="text-sm font-black text-black">{error || "Failed to synchronize with National Hazard Grid APIs"}</p>
         <button
           onClick={() => fetchDashboardData()}
-          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+          className="inline-flex items-center gap-2 rounded-xl bg-black text-[#E8C89A] px-4 py-2 text-xs font-black hover:bg-black/90 shadow-md cursor-pointer"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           Retry Connection
@@ -238,23 +226,21 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="rakshak-page3-container relative -mx-3 -my-5 sm:-mx-6 sm:-my-6 p-3 sm:p-6 space-y-6 pb-14 overflow-hidden">
+    <div
+      className="rakshak-dashboard-container relative -mx-3 -my-5 sm:-mx-6 sm:-my-6 p-3 sm:p-5 space-y-4 pb-12 overflow-hidden text-black select-none"
+      style={{ fontFamily: "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" }}
+    >
       {/* =========================================================================
-          PAGE 3: MOVING AMBIENT LIGHT BLOBS (Whiskey Sour #D39858 & Honey Garlic #85431E)
+          AMBIENT CHAMPAGNE & WHISKEY SOUR GLOW BLOBS (LUXURY BREATHING)
          ========================================================================= */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
-        {/* Blob 1: Honey Garlic #85431E */}
-        <div className="page3-blob-1 absolute -top-24 left-[5%] h-[540px] w-[540px] rounded-full bg-[#85431E] opacity-25 blur-[130px]" />
-        
-        {/* Blob 2: Whiskey Sour #D39858 */}
-        <div className="page3-blob-2 absolute top-[35%] right-[5%] h-[480px] w-[480px] rounded-full bg-[#D39858] opacity-20 blur-[150px]" />
-        
-        {/* Blob 3: Deep Bronze #34150F */}
-        <div className="page3-blob-3 absolute -bottom-20 left-[25%] h-[600px] w-[600px] rounded-full bg-[#34150F] opacity-25 blur-[170px]" />
+        <div className="absolute -top-24 left-[5%] h-[540px] w-[540px] rounded-full bg-[#FFE2BE] opacity-35 blur-[140px] animate-[luxury-amber-pulse_10s_ease-in-out_infinite]" />
+        <div className="absolute top-[35%] right-[5%] h-[480px] w-[480px] rounded-full bg-[#BA7B3C] opacity-25 blur-[160px] animate-[luxury-amber-pulse_12s_ease-in-out_infinite_2s]" />
+        <div className="absolute -bottom-20 left-[25%] h-[600px] w-[600px] rounded-full bg-[#D49D60] opacity-30 blur-[180px] animate-[luxury-amber-pulse_14s_ease-in-out_infinite_4s]" />
       </div>
 
-      <div className="relative z-10 space-y-6">
-        {/* 1. Futuristic Command Hero with Analog Watch, National Branding & 3D Rotating Globe */}
+      <div className="relative z-10 space-y-4">
+        {/* 1. Command Clock + RAKSHAK-X + Global Monitor Hero Section */}
         <ErrorBoundary>
           <DashboardHeroSection
             alerts={data?.alerts || []}
@@ -262,127 +248,132 @@ export default function DashboardPage() {
           />
         </ErrorBoundary>
 
-      {/* 2. Apple-Inspired Liquid Glass Operations Toolbar */}
-      <ErrorBoundary>
-        <DashboardLiquidGlassNav
-          selectedRegion={selectedRegion}
-          onRegionChange={setSelectedRegion}
-          dataScope={dataScope}
-          onScopeChange={setDataScope}
-          onRefresh={handleRefresh}
-          isRefreshing={isRefreshing}
-          onExportReport={handleExportReport}
-          lastUpdatedTime={data?.metrics?.lastSyncTime}
-        />
-      </ErrorBoundary>
-
-      {/* Live Data Feeds Health & Ingestion Telemetry */}
-      <ErrorBoundary>
-        <DataSourceStatusPanel />
-      </ErrorBoundary>
-
-      {/* Live Device Location & Permission Banner */}
-      <ErrorBoundary>
-        <LocationPermissionCard
-          location={userLocation}
-          onFocusMap={handleFocusMapOnUser}
-        />
-      </ErrorBoundary>
-
-      {/* ⚠️ Nearest Critical Situation Relative to User */}
-      <ErrorBoundary>
-        <NearestCriticalSituation
-          alerts={data?.alerts || []}
-          userCoords={userLocation.coords}
-          onSelectAlert={(alert) => setSelectedAlertModal(alert)}
-        />
-      </ErrorBoundary>
-
-      {/* 🏥 Nearby Emergency Infrastructure Panel */}
-      <ErrorBoundary>
-        <NearbyResourcesSection
-          userCoords={userLocation.coords}
-          onRequestLocation={() => userLocation.requestLocation(true)}
-        />
-      </ErrorBoundary>
-
-      {/* National Situation Overview Banner */}
-      <ErrorBoundary>
-        <SituationOverviewBanner
-          title={data?.activeSituationTitle}
-          summary={data?.activeSituationSummary}
-          onFocusCriticalAlerts={handleFocusCriticalAlerts}
-          onFocusStateTable={handleFocusStateTable}
-        />
-      </ErrorBoundary>
-
-      {/* 6 Key National Metrics */}
-      {data?.metrics && (
+        {/* 2. Live Data Grid + All India National Grid + Navigation Strip */}
         <ErrorBoundary>
-          <NationalMetricsGrid
-            metrics={data.metrics}
-            onFilterCritical={handleFocusCriticalAlerts}
+          <DashboardLiquidGlassNav
+            selectedRegion={selectedRegion}
+            onRegionChange={setSelectedRegion}
+            dataScope={dataScope}
+            onScopeChange={setDataScope}
+            onRefresh={handleRefresh}
+            isRefreshing={isRefreshing}
+            onExportReport={handleExportReport}
+            lastUpdatedTime={data?.metrics?.lastSyncTime}
           />
         </ErrorBoundary>
-      )}
 
-      {/* Real-time Multi-Hazard Telemetry Command Hub */}
-      <ErrorBoundary>
-        <LiveMultiHazardCommandGrid />
-      </ErrorBoundary>
-
-      {/* Section 2: Active Critical Alerts Feed */}
-      <ErrorBoundary>
-        <CriticalAlertsSection
-          alerts={filteredAlerts}
-          onSelectAlert={(alert) => setSelectedAlertModal(alert)}
-          onAcknowledgeAlert={handleAcknowledgeAlert}
-        />
-      </ErrorBoundary>
-
-      {/* Section 2.5: Flood Situation & Historical Evidence Preview */}
-      <ErrorBoundary>
-        <FloodSituationOverviewSection />
-      </ErrorBoundary>
-
-      {/* Section 3: Visual Analytics (Recharts - Hazards over time, Category distribution, State risk) */}
-      <ErrorBoundary>
-        <AnalyticsChartsSection
-          hazardsOverTime={data?.hazardsOverTime}
-          hazardsByCategory={data?.hazardsByCategory}
-          stateRiskDistribution={data?.stateRiskDistribution}
-        />
-      </ErrorBoundary>
-
-      {/* Section 4: India State & UT Risk Table */}
-      <ErrorBoundary>
-        <StateRiskTableSection
-          data={filteredStateData}
-          onSelectState={(state: StateRiskItem) => {
-            toast.info(`Selected ${state.name}`, {
-              description: `Primary hazard: ${state.primaryHazard.toUpperCase()} | Active Alerts: ${state.activeAlerts}`,
-            });
-          }}
-        />
-      </ErrorBoundary>
-
-      {/* Grid Row: Crowd Reports + Infrastructure Exposure */}
-      <div className="grid gap-6 lg:grid-cols-2">
+        {/* 2.5. Family Safety & Risk Panel (Citizen Location & Perimeter Safety) */}
         <ErrorBoundary>
-          <CrowdReportsSection
-            reports={data?.crowdReports || []}
-            onViewAll={() => toast.info("Opening Crowd Reports directory")}
+          <FamilySafetyRiskPanel alerts={data?.alerts || []} />
+        </ErrorBoundary>
+
+        {/* 3. Live Data Feeds Health & Ingestion Telemetry */}
+        <ErrorBoundary>
+          <DataSourceStatusPanel />
+        </ErrorBoundary>
+
+        {/* 4. Live Device Location & Permission Banner */}
+        <ErrorBoundary>
+          <LocationPermissionCard
+            location={userLocation}
+            onFocusMap={handleFocusMapOnUser}
           />
         </ErrorBoundary>
-        <ErrorBoundary>
-          <InfrastructureExposureSection sectors={data?.infraExposure || []} />
-        </ErrorBoundary>
-      </div>
 
-      {/* Section 7: National Recent Events Timeline */}
-      <ErrorBoundary>
-        <RecentEventsTimeline events={data?.recentTimelineEvents} />
-      </ErrorBoundary>
+        {/* 5. ⚠️ Nearest Critical Situation Relative to User */}
+        <ErrorBoundary>
+          <NearestCriticalSituation
+            alerts={data?.alerts || []}
+            userCoords={userLocation.coords}
+            onSelectAlert={(alert) => setSelectedAlertModal(alert)}
+          />
+        </ErrorBoundary>
+
+        {/* 6. 🏥 Nearby Emergency Infrastructure Panel */}
+        <ErrorBoundary>
+          <NearbyResourcesSection
+            userCoords={userLocation.coords}
+            onRequestLocation={() => userLocation.requestLocation(true)}
+          />
+        </ErrorBoundary>
+
+        {/* 7. National Situation Overview Banner */}
+        <ErrorBoundary>
+          <SituationOverviewBanner
+            title={data?.activeSituationTitle}
+            summary={data?.activeSituationSummary}
+            onFocusCriticalAlerts={handleFocusCriticalAlerts}
+            onFocusStateTable={handleFocusStateTable}
+          />
+        </ErrorBoundary>
+
+        {/* 8. 6 Key National Metrics Grid */}
+        {data?.metrics && (
+          <ErrorBoundary>
+            <NationalMetricsGrid
+              metrics={data.metrics}
+              onFilterCritical={handleFocusCriticalAlerts}
+            />
+          </ErrorBoundary>
+        )}
+
+        {/* 9. Real-time Multi-Hazard Telemetry Command Hub */}
+        <ErrorBoundary>
+          <LiveMultiHazardCommandGrid />
+        </ErrorBoundary>
+
+        {/* 10. Active Critical Alerts Feed */}
+        <ErrorBoundary>
+          <CriticalAlertsSection
+            alerts={filteredAlerts}
+            onSelectAlert={(alert) => setSelectedAlertModal(alert)}
+            onAcknowledgeAlert={handleAcknowledgeAlert}
+          />
+        </ErrorBoundary>
+
+        {/* 11. Flood Situation & Historical Evidence Preview */}
+        <ErrorBoundary>
+          <FloodSituationOverviewSection />
+        </ErrorBoundary>
+
+        {/* 12. Visual Analytics Charts */}
+        <ErrorBoundary>
+          <AnalyticsChartsSection
+            hazardsOverTime={data?.hazardsOverTime}
+            hazardsByCategory={data?.hazardsByCategory}
+            stateRiskDistribution={data?.stateRiskDistribution}
+          />
+        </ErrorBoundary>
+
+        {/* 13. India State & UT Risk Table */}
+        <ErrorBoundary>
+          <StateRiskTableSection
+            data={filteredStateData}
+            onSelectState={(state: StateRiskItem) => {
+              toast.info(`Selected ${state.name}`, {
+                description: `Primary hazard: ${state.primaryHazard.toUpperCase()} | Active Alerts: ${state.activeAlerts}`,
+              });
+            }}
+          />
+        </ErrorBoundary>
+
+        {/* 14. Crowd Reports + Infrastructure Exposure Grid */}
+        <div className="grid gap-4 lg:grid-cols-2">
+          <ErrorBoundary>
+            <CrowdReportsSection
+              reports={data?.crowdReports || []}
+              onViewAll={() => navigate("/crowd-reports")}
+            />
+          </ErrorBoundary>
+          <ErrorBoundary>
+            <InfrastructureExposureSection sectors={data?.infraExposure || []} />
+          </ErrorBoundary>
+        </div>
+
+        {/* 15. National Recent Events Timeline */}
+        <ErrorBoundary>
+          <RecentEventsTimeline events={data?.recentTimelineEvents} />
+        </ErrorBoundary>
 
         {/* Alert Details Modal */}
         <AlertDetailModal

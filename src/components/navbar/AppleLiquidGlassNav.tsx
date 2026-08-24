@@ -149,7 +149,7 @@ export function AppleLiquidDashboardNav({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       aria-label="Apple Liquid Glass Command Toolbar"
-      className="rakshak-liquid-nav relative z-20 flex flex-wrap items-center justify-between gap-3 p-2.5 sm:p-3"
+      className="luxury-lightning-panel rakshak-liquid-nav relative z-20 flex flex-wrap items-center justify-between gap-3 p-2.5 sm:p-3"
     >
       {/* 1. Mouse-following glare overlay */}
       <div className="rakshak-mouse-glare" style={{ opacity: glarePos.opacity }}>
@@ -303,7 +303,7 @@ export function AppleLiquidDashboardNav({
               style={{ color: "#000000" }}
             >
               <SlidersHorizontal className="h-3.5 w-3.5 stroke-[2.5]" style={{ color: "#000000" }} />
-              <span className="max-w-[130px] truncate sm:max-w-[180px] font-black" style={{ color: "#000000" }}>
+              <span className="max-w-[140px] truncate sm:max-w-[200px] font-black" style={{ color: "#000000" }}>
                 {selectedRegionName}
               </span>
               <ChevronDown className="h-3 w-3 stroke-[2.5] opacity-90" style={{ color: "#000000" }} />
@@ -1262,7 +1262,7 @@ export function AppleLiquidAuthNav({
         {/* 22 OFFICIAL SCHEDULED LANGUAGES */}
         <select
           id="languageSelect"
-          className="rakshak-action-btn appearance-none bg-slate-900/90 text-xs font-bold text-slate-200 cursor-pointer pr-4"
+          className="rakshak-action-btn appearance-none bg-gradient-to-r from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] text-xs font-black text-black border border-black/30 rounded-xl px-3 py-1 cursor-pointer pr-4 shadow-sm"
           aria-label="Select language"
           value={currentLanguage}
           onChange={(e) => onLanguageChange(e.target.value)}

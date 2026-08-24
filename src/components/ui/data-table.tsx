@@ -75,20 +75,20 @@ function DataTable<T extends object = any>({
   };
 
   return (
-    <div className={cn("flex flex-col gap-0 overflow-hidden rounded-xl border border-[#85431E]/40", className)}>
+    <div className={cn("flex flex-col gap-0 overflow-hidden rounded-2xl border border-black/25 bg-gradient-to-b from-[#E8C89A]/40 via-[#D49D60]/40 to-[#BA7B3C]/40 backdrop-blur-md shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.4),0_6px_16px_rgba(80,40,15,0.12)] text-black", className)}>
       {/* Table */}
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-sm" role="grid" aria-label={caption}>
+        <table className="w-full border-collapse text-sm select-none" role="grid" aria-label={caption}>
           {caption && <caption className="sr-only">{caption}</caption>}
 
           <thead className={cn(stickyHeader && "sticky top-0 z-10")}>
-            <tr className="border-b border-[#85431E]/40 bg-[#BA7B3C]/20">
+            <tr className="border-b border-black/25 bg-black/15 backdrop-blur-md">
               {columns.map((col) => (
                 <th
                   key={String(col.key)}
                   scope="col"
                   className={cn(
-                    "px-4 py-3 text-left text-[10px] font-bold uppercase tracking-wider text-[#2E120D]",
+                    "px-4 py-3 text-left text-[10.5px] font-black uppercase tracking-wider text-black",
                     col.align === "center" && "text-center",
                     col.align === "right"  && "text-right",
                     col.width,
@@ -103,8 +103,8 @@ function DataTable<T extends object = any>({
                     <button
                       onClick={() => handleSort(String(col.key))}
                       className={cn(
-                        "inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                        "hover:text-[#111111] transition-colors font-bold",
+                        "inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black",
+                        "hover:text-black transition-colors font-black cursor-pointer",
                       )}
                       aria-label={`Sort by ${col.header}`}
                     >
@@ -125,7 +125,7 @@ function DataTable<T extends object = any>({
           <tbody>
             {isLoading ? (
               Array.from({ length: 5 }).map((_, i) => (
-                <tr key={i} className="border-b border-[#85431E]/30">
+                <tr key={i} className="border-b border-black/15">
                   {columns.map((col) => (
                     <td key={String(col.key)} className="px-4 py-3">
                       <div className="h-4 rounded bg-black/10 animate-pulse" style={{ width: `${60 + (i * 7) % 30}%` }} />
@@ -135,7 +135,7 @@ function DataTable<T extends object = any>({
               ))
             ) : data.length === 0 ? (
               <tr>
-                <td colSpan={columns.length} className="px-4 py-12 text-center text-sm font-bold text-[#2E120D]">
+                <td colSpan={columns.length} className="px-4 py-12 text-center text-sm font-black text-black">
                   {emptyMessage}
                 </td>
               </tr>
@@ -149,17 +149,17 @@ function DataTable<T extends object = any>({
                   role={onRowClick ? "button" : "row"}
                   aria-label={onRowClick ? `View row ${rowIdx + 1}` : undefined}
                   className={cn(
-                    "border-b border-[#85431E]/30 transition-colors duration-100",
+                    "border-b border-black/15 transition-colors duration-150",
                     "last:border-b-0",
-                    onRowClick && "cursor-pointer hover:bg-black/5 focus-visible:outline-none focus-visible:bg-black/5",
-                    !onRowClick && "hover:bg-black/5",
+                    onRowClick && "cursor-pointer hover:bg-black/8 focus-visible:outline-none focus-visible:bg-black/10",
+                    !onRowClick && "hover:bg-black/8",
                   )}
                 >
                   {columns.map((col) => (
                     <td
                       key={String(col.key)}
                       className={cn(
-                        "px-4 py-3 text-sm text-[#111111] font-semibold",
+                        "px-4 py-3 text-sm text-black font-semibold",
                         col.align === "center" && "text-center",
                         col.align === "right"  && "text-right",
                         col.width,
@@ -179,11 +179,11 @@ function DataTable<T extends object = any>({
 
       {/* Pagination */}
       {pagination && (
-        <div className="flex items-center justify-between border-t border-[#85431E]/30 bg-[#BA7B3C]/20 px-4 py-3">
-          <p className="text-xs text-[#2E120D] font-bold">
-            Showing <span className="font-black text-[#111111]">{(pagination.page - 1) * pagination.pageSize + 1}</span>–
-            <span className="font-black text-[#111111]">{Math.min(pagination.page * pagination.pageSize, pagination.total)}</span>
-            {" "}of <span className="font-black text-[#111111]">{pagination.total}</span>
+        <div className="flex items-center justify-between border-t border-black/20 bg-black/8 px-4 py-3">
+          <p className="text-xs text-black font-bold">
+            Showing <span className="font-black text-black">{(pagination.page - 1) * pagination.pageSize + 1}</span>–
+            <span className="font-black text-black">{Math.min(pagination.page * pagination.pageSize, pagination.total)}</span>
+            {" "}of <span className="font-black text-black">{pagination.total}</span>
           </p>
           <div className="flex items-center gap-1">
             <Button
@@ -192,11 +192,11 @@ function DataTable<T extends object = any>({
               onClick={() => pagination.onPageChange(pagination.page - 1)}
               disabled={pagination.page <= 1}
               aria-label="Previous page"
-              className="text-[#111111] hover:bg-black/10"
+              className="text-black hover:bg-black/10"
             >
               <ChevronLeft className="h-4 w-4" />
             </Button>
-            <span className="min-w-[3.5rem] text-center text-xs font-bold text-[#111111] bg-black/10 px-2 py-0.5 rounded-md border border-black/20">
+            <span className="min-w-[3.5rem] text-center text-xs font-black text-black bg-black/12 px-2 py-0.5 rounded-md border border-black/25 shadow-inner">
               {pagination.page} / {Math.ceil(pagination.total / pagination.pageSize)}
             </span>
             <Button
@@ -205,7 +205,7 @@ function DataTable<T extends object = any>({
               onClick={() => pagination.onPageChange(pagination.page + 1)}
               disabled={pagination.page >= Math.ceil(pagination.total / pagination.pageSize)}
               aria-label="Next page"
-              className="text-[#111111] hover:bg-black/10"
+              className="text-black hover:bg-black/10"
             >
               <ChevronRight className="h-4 w-4" />
             </Button>

@@ -64,9 +64,9 @@ const CAUSE_COLORS = [
 function CustomAnalyticsTooltip({ active, payload, label, unit }: any) {
   if (active && Array.isArray(payload) && payload.length > 0) {
     return (
-      <div className="rounded-2xl border border-[#D39858]/30 bg-[#34150F]/95 p-3.5 shadow-2xl backdrop-blur-2xl text-xs space-y-1.5 min-w-[170px] select-none">
+      <div className="rounded-2xl border border-black/30 bg-gradient-to-br from-[#FFF5E6] via-[#FFE8CC] to-[#F5D2A0] p-3.5 shadow-2xl backdrop-blur-2xl text-xs space-y-1.5 min-w-[170px] select-none text-black">
         {label && (
-          <p className="font-extrabold text-[#F5E6D3] border-b border-[#D39858]/20 pb-1 mb-1 tracking-wide">
+          <p className="font-black text-black border-b border-black/20 pb-1 mb-1 tracking-wide font-serif">
             {label}
           </p>
         )}
@@ -80,11 +80,11 @@ function CustomAnalyticsTooltip({ active, payload, label, unit }: any) {
               : (entry.value ?? 0);
           return (
             <div key={`tip-${index}`} className="flex items-center justify-between gap-3">
-              <span className="flex items-center gap-1.5 font-medium text-[#D9C4B2]">
+              <span className="flex items-center gap-1.5 font-bold text-black/80">
                 <span className="h-2 w-2 rounded-full shadow-sm" style={{ backgroundColor: color }} />
                 {name}:
               </span>
-              <span className="font-mono font-black text-white">
+              <span className="font-mono font-black text-black">
                 {val} {unit || ""}
               </span>
             </div>

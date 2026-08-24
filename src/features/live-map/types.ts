@@ -17,7 +17,16 @@ export type HazardCategory =
   | "Urban Flood"
   | "Drought"
   | "Avalanche"
+  | "Weather"
   | "Other";
+
+export interface DisasterMapAlertWeather {
+  temperature?: number;
+  condition?: string;
+  rainProbability?: number;
+  windSpeedKmph?: number;
+  humidity?: number;
+}
 
 export interface DisasterMapAlert {
   id: string;
@@ -43,6 +52,9 @@ export interface DisasterMapAlert {
   sourceUrl?: string;
   sourceEventId?: string;
   polygonCoordinates?: [number, number][];
+  weatherContext?: DisasterMapAlertWeather;
+  capAreaDesc?: string;
+  capCategory?: string;
   isMockOrDemo?: boolean;
 }
 
@@ -50,6 +62,8 @@ export type MapBaseStyle = "default" | "satellite" | "terrain";
 
 export interface MapLayerToggles {
   disasterAlerts: boolean;
+  sachetCapAlerts: boolean;
+  imdForecast: boolean;
   weatherRadar: boolean;
   seismicEvents: boolean;
   waterLevels: boolean;
